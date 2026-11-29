@@ -8,7 +8,7 @@ adds a dependency or vendor, or touches personal or health data.
 - File names are `NNN-short-title.md`, numbered in order, matching the
   backend repository's `docs/adrs/`.
 - New records use the [MADR 4.0](https://adr.github.io/madr/) sections in
-  [`template.md`](template.md). Write them with `/healthalyst-sdlc:write-adr`.
+  [`template.md`](template.md). Write them with `/ai-native-sdlc:write-adr`.
 - A record is accepted when its pull request merges. Never rewrite an
   accepted record; supersede it with a new one and link both ways.
 

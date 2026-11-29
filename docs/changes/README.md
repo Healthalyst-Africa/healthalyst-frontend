@@ -6,11 +6,11 @@ GitHub issue: `docs/changes/<issue-number>-<short-name>/`, for example
 [delivery lifecycle](https://github.com/Healthalyst-Africa/.github/blob/main/engineering/software-development-lifecycle.md)
 produced, so anyone can see why the code is the way it is.
 
-| File        | Stage  | Written with                     | Accepted by                     |
-| ----------- | ------ | -------------------------------- | ------------------------------- |
-| `intent.md` | Plan   | `/healthalyst-sdlc:write-intent` | The product owner               |
-| `spec.md`   | Design | `/healthalyst-sdlc:write-spec`   | The lead developer              |
-| `plan.md`   | Build  | `/healthalyst-sdlc:write-plan`   | The developer who will build it |
+| File        | Stage  | Written with                   | Accepted by                     |
+| ----------- | ------ | ------------------------------ | ------------------------------- |
+| `intent.md` | Plan   | `/ai-native-sdlc:write-intent` | The product owner               |
+| `spec.md`   | Design | `/ai-native-sdlc:write-spec`   | The lead developer              |
+| `plan.md`   | Build  | `/ai-native-sdlc:write-plan`   | The developer who will build it |
 
 Each file starts with a status line: `Draft`, `Accepted`, `Superseded` or
 `Closed`. Acceptance is a merged pull request or a commit that changes the

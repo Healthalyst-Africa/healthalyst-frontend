@@ -1,6 +1,6 @@
 // PostToolUse hook: formats the one file Claude just edited with this
 // repository's Prettier, so formatting never reaches review. Lint, types and
-// tests run in /healthalyst-sdlc:verify-change, the pre-push hook and CI.
+// tests run in /ai-native-sdlc:verify-change, the pre-push hook and CI.
 
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
