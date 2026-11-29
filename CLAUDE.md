@@ -10,13 +10,13 @@ like code. The organisation's lifecycle is in the
 ## How work flows
 
 1. A change starts as a GitHub issue from the **Change request** form.
-2. `/healthalyst-sdlc:write-intent`, `/healthalyst-sdlc:write-spec` and, in
-   plan mode, `/healthalyst-sdlc:write-plan` write
+2. `/ai-native-sdlc:write-intent`, `/ai-native-sdlc:write-spec` and, in
+   plan mode, `/ai-native-sdlc:write-plan` write
    `docs/changes/<issue-number>-<slug>/{intent,spec,plan}.md`. Each needs a
    person's acceptance before the next. Small fixes skip to the plan.
 3. Nothing is built without an accepted `plan.md`. If the work departs from
    it, update `plan.md` in the same commit.
-4. `/healthalyst-sdlc:verify-change` proves the work, then a pull request goes
+4. `/ai-native-sdlc:verify-change` proves the work, then a pull request goes
    into `dev`. `main` only takes `dev` and is what Vercel deploys.
 
 Architecture decisions go in `docs/adrs/`. Read `docs/incidents/` before

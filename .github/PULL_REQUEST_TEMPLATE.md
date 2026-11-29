@@ -32,7 +32,7 @@ if none changed. -->
 "Claude review" check fails until this box is ticked and the findings are
 written, or until someone other than the author approves the latest commit.
 Review the diff against REVIEW.md's bug, security and policy passes, or run
-/healthalyst-sdlc:verify-change and the security-reviewer agent locally.
+/ai-native-sdlc:verify-change and the security-reviewer agent locally.
 A person ticks this box, never an assistant. -->
 
 - [ ] I reviewed this change against REVIEW.md and recorded the findings below.

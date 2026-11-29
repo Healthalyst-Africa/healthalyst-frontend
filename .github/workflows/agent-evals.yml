@@ -80,7 +80,7 @@ jobs:
         run: |
           npm install --global "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
           claude plugin marketplace add Healthalyst-Africa/claude-plugins
-          claude plugin install healthalyst-sdlc@healthalyst --scope user
+          claude plugin install ai-native-sdlc@ai-native-plugins --scope user
 
       - name: Run the evals
         if: steps.key.outputs.available == 'true'

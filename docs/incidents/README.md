@@ -5,7 +5,7 @@ and repeated review findings. Read these before diagnosing a failure: the
 same cause often returns.
 
 - Name each review `<yyyy-mm-dd>-<short-name>.md`, dated when the incident
-  started. Write it with `/healthalyst-sdlc:review-incident`.
+  started. Write it with `/ai-native-sdlc:review-incident`.
 - Open a GitHub issue labelled `incident` for every production incident. The
   delivery metrics use these issues to measure change fail rate and recovery
   time.

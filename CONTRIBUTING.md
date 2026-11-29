@@ -34,7 +34,7 @@ Work follows HealthAlyst's AI-native delivery lifecycle
 ### Claude Code setup
 
 The repository's `.claude/settings.json` registers the HealthAlyst plugin,
-which provides the lifecycle skills (`/healthalyst-sdlc:write-intent`,
+which provides the lifecycle skills (`/ai-native-sdlc:write-intent`,
 `write-spec`, `write-plan`, `verify-change`, `write-adr`, `open-pull-request`,
 `prepare-release` and `review-incident`), a fresh-context `verifier`, a
 `security-reviewer`, and hooks that keep secrets unread and stop pushes or
@@ -42,7 +42,7 @@ merges that skip review. Install it once per machine:
 
 ```sh
 claude plugin marketplace add Healthalyst-Africa/claude-plugins
-claude plugin install healthalyst-sdlc@healthalyst --scope project
+claude plugin install ai-native-sdlc@ai-native-plugins --scope project
 ```
 
 Never put patient records, personal details or credentials in a prompt,
