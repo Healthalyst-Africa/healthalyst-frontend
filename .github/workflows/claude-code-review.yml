@@ -31,10 +31,13 @@ jobs:
       github.event.pull_request.draft == false &&
       github.event.pull_request.head.repo.full_name == github.repository
     permissions:
+      # Only the shared workflow's re-run job uses actions: write, to clear
+      # the earlier failed gate run once a review approves.
+      actions: write
       contents: read
       issues: read
       pull-requests: write
       id-token: write
-    uses: Healthalyst-Africa/.github/.github/workflows/claude-code-review.yml@e93dc9866aa6b513ccbe3a4708b076767483990d # main, 2026-11-29
+    uses: Healthalyst-Africa/.github/.github/workflows/claude-code-review.yml@7fcb718faa9979f59d9a1834bb4c24c1ea1603c0 # main, 2026-11-30
     secrets:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

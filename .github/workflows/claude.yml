@@ -38,6 +38,6 @@ jobs:
       issues: write
       pull-requests: write
       id-token: write
-    uses: Healthalyst-Africa/.github/.github/workflows/claude-mention.yml@e93dc9866aa6b513ccbe3a4708b076767483990d # main, 2026-11-29
+    uses: Healthalyst-Africa/.github/.github/workflows/claude-mention.yml@7fcb718faa9979f59d9a1834bb4c24c1ea1603c0 # main, 2026-11-30
     secrets:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
