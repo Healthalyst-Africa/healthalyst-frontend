@@ -1,0 +1,24 @@
+name: Close linked issues
+
+# GitHub only closes the issues a pull request names with "Closes #123",
+# "Fixes #123" or "Resolves #123" when it merges into the default branch
+# (main). Pull requests here merge into dev, so this closes those issues when
+# the pull request merges into dev, with a comment naming it.
+#
+# Pinned to a reviewed commit of Healthalyst-Africa/.github. To update, review
+# that repository's changes, then replace the SHA and its comment.
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [dev]
+
+permissions:
+  contents: read
+
+jobs:
+  close:
+    if: github.event.pull_request.merged == true
+    permissions:
+      issues: write
+    uses: Healthalyst-Africa/.github/.github/workflows/close-linked-issues.yml@8b8660c19ca0e6ca7500c165fc252344e8b15815 # .github#4, 2026-12-01
