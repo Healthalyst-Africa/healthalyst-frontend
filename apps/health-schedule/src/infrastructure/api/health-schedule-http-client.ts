@@ -6,7 +6,7 @@ type HealthScheduleHttpClient = ReturnType<typeof createProductHttpClient>;
 let browserHealthScheduleHttpClient: HealthScheduleHttpClient | undefined;
 
 /**
- * The one client for the HealthSchedule API. It sends the HealthAlyst access
+ * The one client for the HealthSchedule API. It sends the Okrena Health access
  * token as a bearer token and renews it through the Platform API; it never
  * sends cookies. The address is the API's origin or this app's proxy path.
  */

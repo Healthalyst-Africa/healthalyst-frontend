@@ -55,7 +55,7 @@ export function StaffForgotPasswordForm() {
   return (
     <StaffAuthLayout
       title="Forgot your password?"
-      description="Enter your HealthAlyst staff email address and we will send reset instructions if it matches an account."
+      description="Enter your Okrena Health staff email address and we will send reset instructions if it matches an account."
       headingReference={headingReference}
       footer={<StaffSignInLink />}
     >

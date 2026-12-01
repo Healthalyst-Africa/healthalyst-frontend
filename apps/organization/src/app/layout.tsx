@@ -29,9 +29,9 @@ export const metadata: Metadata = {
   // Phone numbers stay plain text unless a page links them on purpose.
   formatDetection: { telephone: false },
   // Each page names itself, so the browser tab says where the person is.
-  title: { default: "HealthAlyst", template: "%s | HealthAlyst" },
+  title: { default: "Okrena Health", template: "%s | Okrena Health" },
   description:
-    "Register your healthcare organisation, sign in, and manage access to HealthAlyst products.",
+    "Register your healthcare organisation, sign in, and manage access to Okrena Health products.",
   robots: { index: false, follow: false },
 };
 

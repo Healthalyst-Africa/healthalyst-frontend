@@ -6,7 +6,7 @@ import { ORGANIZATION_ROUTES } from "~/config/routes";
 import { PartnerInvitationLanding } from "~/features/partner-network/components/partner-invitation-landing";
 
 export const metadata: Metadata = {
-  title: { absolute: "Join a partner on HealthAlyst | HealthAlyst" },
+  title: { absolute: "Join a partner on Okrena Health | Okrena Health" },
   robots: { index: false, follow: false },
 };
 
@@ -26,9 +26,9 @@ export default async function PartnerInvitationRoute({
 
   return (
     <OrganizationRegistrationLayout
-      pageTitle="You are invited to work together on HealthAlyst"
+      pageTitle="You are invited to work together on Okrena Health"
       showcaseLabel="About partner invitations"
-      showcaseLede="Register your facility and create the first administrator account. Once HealthAlyst approves it, the partnership request is waiting for you to accept."
+      showcaseLede="Register your facility and create the first administrator account. Once Okrena Health approves it, the partnership request is waiting for you to accept."
       footerContent={
         <div className="flex flex-col items-center gap-3">
           <p className="text-center text-xs leading-5 text-muted-foreground">

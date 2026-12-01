@@ -36,7 +36,7 @@ const LINK_CLASS_NAME =
 const OWN_INVITATION_ERROR_CODE = "OWN_INVITATION";
 
 /**
- * Accepts the invitation for an organisation already on HealthAlyst. The
+ * Accepts the invitation for an organisation already on Okrena Health. The
  * request it creates is then accepted on the partners page, with the
  * data-sharing agreement.
  */
@@ -82,7 +82,7 @@ function AcceptAsSignedInOrganization({
     return (
       <NoticeBanner
         tone="information"
-        title="Is your organisation already on HealthAlyst?"
+        title="Is your organisation already on Okrena Health?"
       >
         <Link className={LINK_CLASS_NAME} href={ORGANIZATION_ROUTES.signIn}>
           Sign in
@@ -126,7 +126,7 @@ function AcceptAsSignedInOrganization({
       {isOwnInvitation
         ? "Your organisation sent this invitation, so it cannot accept it."
         : (acceptanceMutation.error?.message ??
-          "Your organisation is already on HealthAlyst, so you do not need to register again.")}
+          "Your organisation is already on Okrena Health, so you do not need to register again.")}
     </NoticeBanner>
   );
 }
@@ -134,7 +134,7 @@ function AcceptAsSignedInOrganization({
 /**
  * Opened from a partner invitation email. New organisations register with
  * details filled in from the invitation; organisations already on
- * HealthAlyst accept it instead.
+ * Okrena Health accept it instead.
  */
 export function PartnerInvitationLanding({
   invitationToken,

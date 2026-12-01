@@ -145,7 +145,7 @@ export function OrganizationProfileSection({
         <SectionHeading
           headingIdentifier="profile-heading"
           heading="Organisation details"
-          description="How your organisation appears to patients and partners on HealthAlyst."
+          description="How your organisation appears to patients and partners on Okrena Health."
         />
         {canEdit && profile && !isEditing && (
           <ActionButton
@@ -265,7 +265,7 @@ export function OrganizationProfileSection({
           <CheckboxField
             id="profile-directory-listed"
             name="directoryListed"
-            label="List this organisation in the HealthAlyst directory"
+            label="List this organisation in the Okrena Health directory"
             description="Other organisations can find you to send referrals."
             defaultChecked={profile.directoryListed}
           />
@@ -321,7 +321,7 @@ export function OrganizationProfileSection({
                 value: profile.facilityLicenceNo,
               },
               {
-                label: "HealthAlyst directory",
+                label: "Okrena Health directory",
                 value: profile.directoryListed ? "Listed" : "Not listed",
               },
             ]}

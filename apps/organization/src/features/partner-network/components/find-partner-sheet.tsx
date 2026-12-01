@@ -172,7 +172,7 @@ export function FindPartnerSheet({
         open={open}
         onOpenChange={onOpenChange}
         title="Find a partner"
-        description="Organisations on HealthAlyst that accept referrals. Choose one to send a partnership request."
+        description="Organisations on Okrena Health that accept referrals. Choose one to send a partnership request."
       >
         <div className="flex flex-col gap-4">
           <FilterBar
@@ -236,8 +236,8 @@ export function FindPartnerSheet({
                 ? "No organisations match"
                 : "No organisations are listed yet",
               description: isFiltered
-                ? "Try another name, service or state. You can also invite an organisation that is not on HealthAlyst."
-                : "You can invite an organisation that is not on HealthAlyst.",
+                ? "Try another name, service or state. You can also invite an organisation that is not on Okrena Health."
+                : "You can invite an organisation that is not on Okrena Health.",
             }}
           />
         </div>

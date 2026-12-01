@@ -11,7 +11,7 @@ import { useSignInPlace } from "~/features/sign-in/hooks/use-sign-in-place";
 
 /**
  * What a signed-out person sees. Phones, tablets and the installed app sign
- * in on HealthSchedule's own page. A desktop browser goes to the HealthAlyst
+ * in on HealthSchedule's own page. A desktop browser goes to the Okrena Health
  * account hub, which signs them in and sends them back here.
  */
 export function SignedOutEntry() {
@@ -30,7 +30,7 @@ export function SignedOutEntry() {
       <StatusPageLayout>
         <StateNotice tone="error" title="Sign-in is not set up">
           <p>
-            The HealthAlyst account address is not configured. Set
+            The Okrena Health account address is not configured. Set
             NEXT_PUBLIC_HEALTHALYST_ORGANIZATION_APP_URL.
           </p>
         </StateNotice>
@@ -43,8 +43,8 @@ export function SignedOutEntry() {
       markSource={BRAND_MARK_SOURCE}
       label={
         isLeavingForHub
-          ? "Opening HealthAlyst sign-in"
-          : "Checking your HealthAlyst sign-in"
+          ? "Opening Okrena Health sign-in"
+          : "Checking your Okrena Health sign-in"
       }
     />
   );

@@ -101,7 +101,7 @@ export function EditMemberAccessDialog({
       open={open}
       onOpenChange={changeOpen}
       title={`Edit ${describeFullName(member)}`}
-      description="Changes apply the next time they use HealthAlyst."
+      description="Changes apply the next time they use Okrena Health."
       submitLabel="Save changes"
       submittingLabel="Saving changes"
       isSubmitting={updateMutation.isPending}

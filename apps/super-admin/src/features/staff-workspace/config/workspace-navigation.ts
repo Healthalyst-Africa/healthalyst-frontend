@@ -28,7 +28,7 @@ export const WORKSPACE_NAVIGATION = [
     icon: ReviewIcon,
   },
   {
-    label: "HealthAlyst staff",
+    label: "Okrena Health staff",
     href: APPLICATION_ROUTES.staff,
     icon: PlatformStaffIcon,
     roles: ["SUPER_ADMIN"],

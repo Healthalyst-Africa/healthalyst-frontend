@@ -17,7 +17,7 @@ import {
 } from "@healthalyst/icons";
 
 export const UNEXPECTED_TEAM_RESPONSE =
-  "We received an unexpected team response from HealthAlyst. Contact HealthAlyst for help.";
+  "We received an unexpected team response from Okrena Health. Contact Okrena Health for help.";
 
 export const TEAM_ENDPOINTS = {
   staff: "/v1/staff",
@@ -75,12 +75,12 @@ export const TEAM_FIELD_LIMITS = {
  */
 export const EMAIL_CHANGE_REFUSALS: Readonly<Record<string, string>> = {
   EMAIL_IN_USE:
-    "Another HealthAlyst account already uses that email address. Choose a different one.",
+    "Another Okrena Health account already uses that email address. Choose a different one.",
   EMAIL_UNCHANGED: "That is already their sign-in email address.",
   MEMBER_NOT_ACTIVE:
     "Only active members can have their email changed. For an invitation, cancel it and invite the new address.",
   EMAIL_CHANGE_NOT_ALLOWED:
-    "They also work in another organisation or for HealthAlyst, so HealthAlyst support has to change their email. Contact HealthAlyst support.",
+    "They also work in another organisation or for Okrena Health, so Okrena Health support has to change their email. Contact Okrena Health support.",
   EMAIL_CHANGE_LIMIT:
     "This email has been changed 3 times today, which is the limit. Try again tomorrow.",
 };
@@ -240,7 +240,7 @@ export const PERMISSION_AREAS = [
   { prefix: "triage", label: "Triage" },
 ] as const;
 
-/** Whether a role came with HealthAlyst or was made by the organisation. */
+/** Whether a role came with Okrena Health or was made by the organisation. */
 export const ROLE_TYPE_TAGS = {
   preset: { label: "Preset", tone: "neutral", icon: LockedIcon },
   custom: { label: "Custom", tone: "information", icon: CustomIcon },

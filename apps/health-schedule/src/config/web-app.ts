@@ -6,7 +6,7 @@ export const WEB_APP_CONFIGURATION = {
   name: "HealthSchedule",
   shortName: "HealthSchedule",
   description:
-    "Patient scheduling and clinical operations for hospitals and clinics, part of HealthAlyst.",
+    "Patient scheduling and clinical operations for hospitals and clinics, part of Okrena Health.",
   /** Brand green; also the browser and title bar colour when installed. */
   themeColour: "#145A46",
   backgroundColour: "#FFFFFF",

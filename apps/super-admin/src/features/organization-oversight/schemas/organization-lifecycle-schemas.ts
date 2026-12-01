@@ -43,6 +43,6 @@ export const ownerAssignmentFormSchema = schemaLibrary.object({
       `Keep the reason to ${OWNER_RECOVERY.reasonMaximumLength} characters or fewer.`
     ),
   confirmed: schemaLibrary.literal(true, {
-    error: "Confirm that you verified the request outside HealthAlyst.",
+    error: "Confirm that you verified the request outside Okrena Health.",
   }),
 });

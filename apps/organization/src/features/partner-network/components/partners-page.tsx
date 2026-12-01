@@ -214,7 +214,7 @@ function PartnersWorkspace({
               setIsInviting(true);
             }}
           >
-            Invite an organisation not on HealthAlyst
+            Invite an organisation not on Okrena Health
           </ActionButton>
         </div>
       )}
@@ -280,7 +280,7 @@ function PartnersWorkspace({
         <SectionHeading
           headingIdentifier="partner-invitations-heading"
           heading="Invitations"
-          description="Organisations you invited to join HealthAlyst as partners."
+          description="Organisations you invited to join Okrena Health as partners."
         />
         <DataTable
           accessibleLabel="Partner invitations"
@@ -303,7 +303,7 @@ function PartnersWorkspace({
             illustration: <EmptySearchIllustration />,
             title: "No invitations sent",
             description:
-              "Invite an organisation that is not on HealthAlyst to work with you.",
+              "Invite an organisation that is not on Okrena Health to work with you.",
           }}
         />
       </section>

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { SplitPanelLayout } from "@healthalyst/ui/components/split-panel-layout";
-import HealthAlystBrand from "~/components/ui/healthalyst-brand";
+import OkrenaHealthBrand from "~/components/ui/okrena-health-brand";
 
 type OrganizationCenteredLayoutProperties = {
   /** The page heading for assistive technology; the visible one is in the content. */
@@ -10,7 +10,7 @@ type OrganizationCenteredLayoutProperties = {
 };
 
 /**
- * A single centred panel under the HealthAlyst brand, for every account page
+ * A single centred panel under the Okrena Health brand, for every account page
  * and step other than sign-in and registration, which keep the showcase.
  */
 export default function OrganizationCenteredLayout({
@@ -25,7 +25,7 @@ export default function OrganizationCenteredLayout({
       showcaseVisible={false}
       showcase={null}
       showcaseLabel={pageTitle}
-      compactHeader={<HealthAlystBrand />}
+      compactHeader={<OkrenaHealthBrand />}
       footer={footerContent}
     >
       {children}

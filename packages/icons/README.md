@@ -1,6 +1,6 @@
 # `@healthalyst/icons`
 
-Shared React icons for HealthAlyst frontend applications and the shared UI
+Shared React icons for Okrena Health frontend applications and the shared UI
 package. The package currently uses Tabler Icons and exposes a small semantic
 API so product code does not depend on the vendor's icon names.
 

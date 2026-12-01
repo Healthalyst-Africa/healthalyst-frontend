@@ -38,7 +38,7 @@ export const TURNSTILE_STATUS_MESSAGES = {
 
 export const TURNSTILE_FAILURE_MESSAGES = {
   "site-not-allowed":
-    "The human check is not set up for this web address. Please contact HealthAlyst support.",
+    "The human check is not set up for this web address. Please contact Okrena Health support.",
   "browser-not-supported":
     "This browser cannot complete the human check. Update it or use another browser.",
   "device-clock":

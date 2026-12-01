@@ -67,7 +67,7 @@ export function toPlatformApiError(
 
   if (error instanceof PlatformApiConfigurationError) {
     return new PlatformApiError(
-      "The HealthAlyst service is not configured. Contact support if this continues.",
+      "The Okrena Health service is not configured. Contact support if this continues.",
       "PLATFORM_API_CONFIGURATION_MISSING",
       null,
       null,
@@ -84,8 +84,8 @@ export function toPlatformApiError(
     const isTimeout =
       error.code === "ECONNABORTED" || error.code === "ETIMEDOUT";
     const message = isTimeout
-      ? "HealthAlyst took too long to respond. Try again."
-      : "We could not connect to HealthAlyst. Check your connection and try again.";
+      ? "Okrena Health took too long to respond. Try again."
+      : "We could not connect to Okrena Health. Check your connection and try again.";
 
     return new PlatformApiError(message, null, null, null, {}, error);
   }

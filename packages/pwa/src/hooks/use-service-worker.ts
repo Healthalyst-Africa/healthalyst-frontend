@@ -4,10 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Serwist } from "@serwist/window";
 
-/** Where every HealthAlyst app serves its built service worker. */
+/** Where every Okrena Health app serves its built service worker. */
 const SERVICE_WORKER_ADDRESS = "/serwist/sw.js";
 
-/** The caches HealthAlyst workers create, by name prefix. */
+/** The caches Okrena Health workers create, by name prefix. */
 const WORKER_CACHE_PREFIXES = ["healthalyst-", "serwist-"] as const;
 
 /**

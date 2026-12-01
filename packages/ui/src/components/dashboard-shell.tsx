@@ -33,7 +33,7 @@ type DashboardNavigationItem = {
   /** A decorative icon component, rendered hidden from assistive technology. */
   icon: ComponentType<{ "aria-hidden"?: boolean | "true" }>;
   /**
-   * The page belongs to another HealthAlyst app, so it opens with a full page
+   * The page belongs to another Okrena Health app, so it opens with a full page
    * load instead of the app's client-side link, and is never the current page.
    */
   opensAnotherApp?: boolean;

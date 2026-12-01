@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { PlatformSession } from "@healthalyst/platform-api/authentication-service";
@@ -10,9 +9,10 @@ import { AccountMenu } from "@healthalyst/ui/components/account-menu";
 import { BrandLoader } from "@healthalyst/ui/components/brand-loader";
 import { DashboardShell } from "@healthalyst/ui/components/dashboard-shell";
 import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
+import { Wordmark } from "@healthalyst/ui/components/wordmark";
 import { WorkspaceSwitcher } from "@healthalyst/ui/components/workspace-switcher";
 import { getProductApplicationAddresses } from "~/config/application-addresses";
-import { BRAND_MARK_SOURCE } from "~/config/brand";
+import { BRAND_MARK_SOURCE, BRAND_NAME } from "~/config/brand";
 import { ORGANIZATION_ROUTES } from "~/config/routes";
 import { usePlatformContextSwitchMutation } from "~/features/authentication/hooks/use-platform-authentication";
 import { useSignOutMutation } from "~/features/authentication/hooks/use-sign-in";
@@ -86,13 +86,7 @@ export function OrganizationWorkspaceShell({
       brand={
         <WorkspaceSwitcher
           logo={
-            <Image
-              src="/logo.jpg"
-              alt=""
-              width={32}
-              height={32}
-              className="rounded-md"
-            />
+            <Wordmark name={BRAND_NAME} presentation="monogram" size="small" />
           }
           title="Organisation"
           subtitle={organizationName}

@@ -22,8 +22,8 @@ const SAVED_PROFILE: PlatformOrganizationProfile = {
   status: "ACTIVE",
   version: 4,
   entityTag: '"4"',
-  legalName: "HealthAlyst Hospital Limited",
-  tradingName: "HealthAlyst",
+  legalName: "Example Hospital Limited",
+  tradingName: "Example Hospital",
   type: "HOSPITAL",
   email: "front-desk@example.test",
   phone: "+2348031234567",
@@ -37,7 +37,7 @@ const SAVED_PROFILE: PlatformOrganizationProfile = {
 };
 
 const SAVED_FORM_VALUES = {
-  tradingName: "HealthAlyst",
+  tradingName: "Example Hospital",
   email: "front-desk@example.test",
   phone: "08031234567",
   addressLine: "11 Example Close",

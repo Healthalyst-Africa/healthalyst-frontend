@@ -1,5 +1,5 @@
 /*
- * The heading, words and photographs of the HealthAlyst marketing website's
+ * The heading, words and photographs of the Okrena Health marketing website's
  * hero (`HOMEPAGE_HERO_CONTENT` in marketing-module), so onboarding opens
  * with the same introduction.
  */

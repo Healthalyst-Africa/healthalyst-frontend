@@ -249,7 +249,7 @@ function RolesWorkspace({
             {shownRole.isPreset && (
               <NoticeBanner
                 tone="information"
-                title="HealthAlyst sets this role"
+                title="Okrena Health sets this role"
               >
                 Preset roles cannot be changed. Create a custom role for a
                 different set of permissions.

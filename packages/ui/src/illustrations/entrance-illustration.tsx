@@ -5,7 +5,7 @@ import {
 
 /**
  * A person stepping through a doorway, with an arrow leading in: arriving and being checked in.
- * Drawn for HealthAlyst in the style of GitLab SVGs (MIT; licence in
+ * Drawn for Okrena Health in the style of GitLab SVGs (MIT; licence in
  * `illustration-colours.ts`): a 72 px disc, square-capped 2 px strokes and
  * gold accents.
  */

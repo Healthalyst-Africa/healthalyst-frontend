@@ -28,8 +28,8 @@ const sansSerifFont = Inter({
 export const metadata: Metadata = {
   // Phone numbers stay plain text unless a page links them on purpose.
   formatDetection: { telephone: false },
-  title: "HealthAlyst Super Admin",
-  description: "Internal HealthAlyst organisation oversight.",
+  title: "Okrena Health Super Admin",
+  description: "Internal Okrena Health organisation oversight.",
   robots: { index: false, follow: false },
 };
 

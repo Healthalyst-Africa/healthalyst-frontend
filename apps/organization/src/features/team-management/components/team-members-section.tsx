@@ -149,7 +149,7 @@ export function TeamMembersSection({
       <SectionHeading
         headingIdentifier="team-members-heading"
         heading="Members"
-        description="Everyone who works in your organisation on HealthAlyst."
+        description="Everyone who works in your organisation on Okrena Health."
       />
       <FilterBar
         accessibleLabel="Filter team members"

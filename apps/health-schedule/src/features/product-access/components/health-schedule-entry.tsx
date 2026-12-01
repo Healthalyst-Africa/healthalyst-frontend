@@ -14,7 +14,7 @@ import { resolveProductAccess } from "~/features/product-access/utilities/resolv
 import { usePlatformSession } from "~/infrastructure/auth/platform-session-provider";
 
 /**
- * Picks HealthSchedule's first screen from the HealthAlyst sign-in made in
+ * Picks HealthSchedule's first screen from the Okrena Health sign-in made in
  * the organisation app: the sign-in options, the organisation's application
  * status, or the workspace once HealthSchedule confirms it can open.
  */
@@ -34,7 +34,7 @@ export function HealthScheduleEntry({
     return (
       <BrandLoader
         markSource={BRAND_MARK_SOURCE}
-        label="Checking your HealthAlyst sign-in"
+        label="Checking your Okrena Health sign-in"
       />
     );
   }

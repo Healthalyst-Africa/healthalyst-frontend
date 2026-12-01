@@ -45,7 +45,7 @@ type SignInFormProperties = {
 };
 
 /**
- * The two sign-in steps every HealthAlyst app shares: work email and password,
+ * The two sign-in steps every Okrena Health app shares: work email and password,
  * then an authenticator or recovery code. The app owns the wording,
  * validation and requests; this only presents them.
  */

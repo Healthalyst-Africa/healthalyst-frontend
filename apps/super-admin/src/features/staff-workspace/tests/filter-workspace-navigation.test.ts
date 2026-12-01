@@ -11,14 +11,14 @@ describe("staff app navigation", () => {
       "Overview",
       "Organisations",
       "Application reviews",
-      "HealthAlyst staff",
+      "Okrena Health staff",
       "Audit log",
     ]);
   });
 
   it("gives auditors the audit log but not staff management", () => {
     expect(labels(["READ_ONLY_AUDITOR"])).toContain("Audit log");
-    expect(labels(["READ_ONLY_AUDITOR"])).not.toContain("HealthAlyst staff");
+    expect(labels(["READ_ONLY_AUDITOR"])).not.toContain("Okrena Health staff");
   });
 
   it("hides both from reviewers", () => {

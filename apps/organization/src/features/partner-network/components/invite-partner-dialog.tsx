@@ -23,7 +23,7 @@ import {
   parseFormData,
 } from "~/shared/forms/form-validation";
 
-/** Invites an organisation that is not on HealthAlyst to work with you. */
+/** Invites an organisation that is not on Okrena Health to work with you. */
 export function InvitePartnerDialog({
   open,
   onOpenChange,
@@ -75,8 +75,8 @@ export function InvitePartnerDialog({
     <FormDialog
       open={open}
       onOpenChange={changeOpen}
-      title="Invite an organisation not on HealthAlyst"
-      description="We email them a link to register. Once HealthAlyst approves them, your partnership request is waiting for them to accept."
+      title="Invite an organisation not on Okrena Health"
+      description="We email them a link to register. Once Okrena Health approves them, your partnership request is waiting for them to accept."
       submitLabel="Send invitation"
       submittingLabel="Sending invitation"
       isSubmitting={invitationMutation.isPending}

@@ -9,22 +9,22 @@ export const STAFF_SIGN_IN_HEADINGS = {
   password: {
     title: "Admin sign in",
     description:
-      "Use your HealthAlyst staff account to open the company dashboard.",
+      "Use your Okrena Health staff account to open the company dashboard.",
   },
   verification: {
     title: "Enter your sign-in code",
     description:
-      "Open your authenticator app and enter the code for HealthAlyst.",
+      "Open your authenticator app and enter the code for Okrena Health.",
   },
   "enrollment-loading": {
     title: "Protect your account",
     description:
-      "Add HealthAlyst to an authenticator app. You will use a code from it each time you sign in.",
+      "Add Okrena Health to an authenticator app. You will use a code from it each time you sign in.",
   },
   enrollment: {
     title: "Protect your account",
     description:
-      "Add HealthAlyst to an authenticator app. You will use a code from it each time you sign in.",
+      "Add Okrena Health to an authenticator app. You will use a code from it each time you sign in.",
   },
   "recovery-codes": {
     title: "Save your recovery codes",
@@ -35,6 +35,6 @@ export const STAFF_SIGN_IN_HEADINGS = {
 
 /** The text file staff recovery codes download as, and its first line. */
 export const STAFF_RECOVERY_CODES_FILE = {
-  name: "healthalyst-recovery-codes.txt",
-  heading: "HealthAlyst recovery codes",
+  name: "okrena-health-recovery-codes.txt",
+  heading: "Okrena Health recovery codes",
 } as const;

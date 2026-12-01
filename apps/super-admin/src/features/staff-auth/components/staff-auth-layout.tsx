@@ -28,7 +28,7 @@ export function StaffAuthLayout({
       title={title}
       showcase={<StaffAuthShowcase />}
       showcaseClassName="bg-primary text-primary-foreground"
-      showcaseLabel="HealthAlyst company workspace"
+      showcaseLabel="Okrena Health company workspace"
       compactHeader={<StaffAuthBrand />}
       footer={footer}
     >

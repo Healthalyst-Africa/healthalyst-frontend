@@ -1,8 +1,8 @@
-# HealthAlyst organisation hub
+# Okrena Health organisation hub
 
 Shared registration, email confirmation, password/MFA sign-in, application status,
 organisation settings, team, partners and the product launcher. Deployed at
-`https://account.healthalystafrica.com`; its `/v1` proxy also carries the sign-in
+`https://account.okrenahealth.com`; its `/v1` proxy also carries the sign-in
 session for HealthSchedule and Super Admin. Product apps navigate here for account
 onboarding. This app runs on port 3005 for both `dev` and `start`.
 
@@ -28,7 +28,7 @@ onboarding. This app runs on port 3005 for both `dev` and `start`.
 
 The shared Platform transport keeps the short-lived access token in private
 browser memory. The API owns the HttpOnly refresh cookie. On reload it refreshes
-and reads `/v1/me`. After sign-in, HealthAlyst staff go to Super Admin, members of
+and reads `/v1/me`. After sign-in, Okrena Health staff go to Super Admin, members of
 an approved organisation go to their product or `/products`, and organisations not
 yet approved go to `/onboarding`. The application
 provider owns identity state and clears cached data on identity/context changes.

@@ -73,7 +73,7 @@ export type DataTableProperties<RowData> = {
   /** Names a row's menu for assistive technology, such as its patient. */
   getRowActionsLabel?: (row: RowData) => string;
   rowAction?: {
-    /** The button's accessible name, such as "Review HealthAlyst". */
+    /** The button's accessible name, such as "Review Example Clinic". */
     label: (row: RowData) => string;
     /**
      * A short word shown on the button on wide screens, such as "Check in",

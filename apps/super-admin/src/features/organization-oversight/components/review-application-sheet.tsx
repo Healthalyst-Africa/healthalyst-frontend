@@ -450,7 +450,7 @@ export function ReviewApplicationSheet({
         <TextAreaField
           id="approval-note"
           label="Internal note"
-          description="Only HealthAlyst staff can see this."
+          description="Only Okrena Health staff can see this."
           name="approvalNote"
           rows={3}
           maxLength={REVIEW_VALIDATION_LIMITS.noteMaximumLength}

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { SplitPanelLayout } from "@healthalyst/ui/components/split-panel-layout";
 import OnboardingHeroPanel from "~/components/ui/onboarding-hero-panel";
-import HealthAlystBrand from "~/components/ui/healthalyst-brand";
+import OkrenaHealthBrand from "~/components/ui/okrena-health-brand";
 
 type OrganizationSignInLayoutProperties = {
   children: ReactNode;
@@ -9,7 +9,7 @@ type OrganizationSignInLayoutProperties = {
 };
 
 /**
- * The sign-in form beside the HealthAlyst showcase. Only sign-in and
+ * The sign-in form beside the Okrena Health showcase. Only sign-in and
  * registration show the showcase; other account pages use
  * `OrganizationCenteredLayout`.
  */
@@ -23,7 +23,7 @@ export default function OrganizationSignInLayout({
       title="Sign in to follow your application"
       showcaseClassName="bg-primary text-primary-foreground"
       showcaseLabel="About organisation sign-in"
-      compactHeader={<HealthAlystBrand />}
+      compactHeader={<OkrenaHealthBrand />}
       footer={footerContent}
       showcase={
         <OnboardingHeroPanel lede="Sign in to follow your organisation’s application." />

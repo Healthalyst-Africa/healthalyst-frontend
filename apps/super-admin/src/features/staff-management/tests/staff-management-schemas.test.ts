@@ -10,7 +10,7 @@ import {
   readGrantableRoles,
 } from "~/features/staff-management/utilities/describe-platform-staff";
 
-describe("adding HealthAlyst staff", () => {
+describe("adding Okrena Health staff", () => {
   it("needs a name, a valid email and at least one role", () => {
     const result = addPlatformStaffFormSchema.safeParse({
       firstName: " ",
@@ -56,7 +56,7 @@ describe("adding HealthAlyst staff", () => {
   });
 });
 
-describe("removing someone from HealthAlyst staff", () => {
+describe("removing someone from Okrena Health staff", () => {
   it("needs a reason of at least 5 characters", () => {
     expect(
       removePlatformStaffFormSchema.safeParse({ reason: " left " }).success
@@ -69,7 +69,7 @@ describe("removing someone from HealthAlyst staff", () => {
   it("reads which claimed applications went back to the review queue", () => {
     const removed = removedPlatformStaffMemberSchema.parse({
       id: "6f1d7c1e-8a52-4a7e-9b0f-2a1f7f3c9d10",
-      email: "reviewer@healthalyst.example",
+      email: "reviewer@okrenahealth.example",
       firstName: "Ada",
       lastName: "Okafor",
       status: "ACTIVE",

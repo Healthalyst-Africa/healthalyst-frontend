@@ -59,7 +59,7 @@ describe("service worker caching rules", () => {
     ).toBe("immutable-asset");
     expect(
       decideCaching(
-        request("/logo-mark.png", { destination: "image" }),
+        request("/brand-mark.svg", { destination: "image" }),
         ONLINE_PRODUCT
       )
     ).toBe("static-asset");
