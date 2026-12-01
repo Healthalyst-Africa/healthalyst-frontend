@@ -167,7 +167,7 @@ export function OrganizationMembers({
           <HintText className="mt-2">
             {candidates.length === 0
               ? "No active member without the owner role can be assigned."
-              : "Only when the owners have left or cannot be reached, after you verify the request outside HealthAlyst."}
+              : "Only when the owners have left or cannot be reached, after you verify the request outside Okrena Health."}
           </HintText>
         </div>
       )}
@@ -216,7 +216,7 @@ export function OrganizationMembers({
         <CheckboxField
           id="owner-recovery-confirmed"
           name="confirmed"
-          label="I verified this request outside HealthAlyst, and no current owner can act."
+          label="I verified this request outside Okrena Health, and no current owner can act."
           required
           error={fieldErrors.confirmed}
         />

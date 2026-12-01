@@ -7,7 +7,10 @@ import { ActionButton } from "@healthalyst/ui/components/action-button";
 import { StateNotice } from "@healthalyst/ui/components/notice-banner";
 import { SignInForm } from "@healthalyst/ui/components/sign-in-form";
 import { SplitPanelLayout } from "@healthalyst/ui/components/split-panel-layout";
-import HealthAlystBrand from "~/components/ui/healthalyst-brand";
+import { RenameNotice } from "~/features/sign-in/components/rename-notice";
+import { useRenameNotice } from "~/features/sign-in/hooks/use-rename-notice";
+import { usePlatformSession } from "~/infrastructure/auth/platform-session-provider";
+import OkrenaHealthBrand from "~/components/ui/okrena-health-brand";
 import { getOrganizationAppLinks } from "~/features/organization-access/services/organization-app-links";
 import {
   SIGN_IN_FORM_IDENTIFIER,
@@ -57,9 +60,7 @@ function HealthScheduleShowcase() {
         className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,hsl(var(--primary)/0.94),hsl(var(--primary)/0.78)_40%,hsl(var(--primary)/0.5))]"
       />
       <div className="flex size-full flex-col items-start justify-between gap-10 text-left">
-        <div className="rounded-lg bg-card p-1">
-          <HealthAlystBrand />
-        </div>
+        <OkrenaHealthBrand tone="inverse" />
         <div className="flex flex-col gap-5">
           <p className="max-w-[18ch] text-balance font-serif text-[clamp(2rem,1rem+2.4vw,3.5rem)] font-normal leading-[1.08] tracking-[-0.01em]">
             HealthSchedule
@@ -94,6 +95,8 @@ export function SignInPage() {
     clearFieldError,
     switchCodeMethod,
   } = useSignInWorkflow();
+  const { platformSession } = usePlatformSession();
+  const isRenameNoticeVisible = useRenameNotice(platformSession !== null);
 
   const errorDetails =
     error instanceof PlatformApiError &&
@@ -102,7 +105,7 @@ export function SignInPage() {
       <p className="text-sm text-muted-foreground">
         Confirm your email address in{" "}
         <HubLink className={LINK_CLASS_NAME} href={organizationAppLinks.signIn}>
-          HealthAlyst
+          Okrena Health
         </HubLink>
         , then sign in here.
       </p>
@@ -114,12 +117,12 @@ export function SignInPage() {
       title="Sign in to HealthSchedule"
       showcaseClassName="bg-primary text-primary-foreground"
       showcaseLabel="About HealthSchedule"
-      compactHeader={<HealthAlystBrand />}
+      compactHeader={<OkrenaHealthBrand />}
       showcase={<HealthScheduleShowcase />}
       footer={
         stage.kind === "password" && organizationAppLinks ? (
           <p className="text-center text-sm text-muted-foreground">
-            New to HealthAlyst?{" "}
+            New to Okrena Health?{" "}
             <HubLink
               className={LINK_CLASS_NAME}
               href={organizationAppLinks.registration}
@@ -154,7 +157,7 @@ export function SignInPage() {
                   className="inline-flex h-11 items-center justify-center rounded-full bg-primary px-8 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                   href={organizationAppLinks.signIn}
                 >
-                  Set it up in HealthAlyst
+                  Set it up in Okrena Health
                 </HubLink>
               )}
               <ActionButton
@@ -168,52 +171,57 @@ export function SignInPage() {
           }
         >
           Your account needs an authenticator app before it can sign in. Set it
-          up in HealthAlyst in your browser, then come back and sign in here.
+          up in Okrena Health in your browser, then come back and sign in here.
         </StateNotice>
       ) : (
-        <SignInForm
-          identifier={SIGN_IN_FORM_IDENTIFIER}
-          stage={
-            stage.kind === "code"
-              ? {
-                  kind: "code",
-                  method: stage.method,
-                  canSwitchMethod: stage.methods.length > 1,
-                }
-              : { kind: "password" }
-          }
-          heading={
-            stage.kind === "code"
-              ? "Enter your sign-in code"
-              : "Sign in to HealthSchedule"
-          }
-          introduction={
-            stage.kind === "code"
-              ? stage.method === "totp"
-                ? "Open your authenticator app and enter the 6-digit code for HealthAlyst."
-                : "Enter one of the recovery codes you saved when you set up your authenticator app. Each code works once."
-              : "Use your HealthAlyst work email address and password. One sign-in works for every HealthAlyst product."
-          }
-          headingReference={headingReference}
-          notice={stageNotice}
-          fieldErrors={fieldErrors}
-          error={
-            error ? { message: error.message, details: errorDetails } : null
-          }
-          isSubmitting={isSubmitting}
-          limits={SIGN_IN_LIMITS}
-          forgotPasswordLink={
-            organizationAppLinks ? (
-              <HubLink href={organizationAppLinks.forgotPassword}>
-                Forgot password?
-              </HubLink>
-            ) : null
-          }
-          onPasswordSubmit={handlePasswordSubmit}
-          onCodeSubmit={handleCodeSubmit}
-          onFieldChange={clearFieldError}
-          onSwitchMethod={switchCodeMethod}
-        />
+        <div className="flex flex-col gap-6">
+          {stage.kind === "password" && isRenameNoticeVisible && (
+            <RenameNotice />
+          )}
+          <SignInForm
+            identifier={SIGN_IN_FORM_IDENTIFIER}
+            stage={
+              stage.kind === "code"
+                ? {
+                    kind: "code",
+                    method: stage.method,
+                    canSwitchMethod: stage.methods.length > 1,
+                  }
+                : { kind: "password" }
+            }
+            heading={
+              stage.kind === "code"
+                ? "Enter your sign-in code"
+                : "Sign in to HealthSchedule"
+            }
+            introduction={
+              stage.kind === "code"
+                ? stage.method === "totp"
+                  ? "Open your authenticator app and enter the 6-digit code for Okrena Health."
+                  : "Enter one of the recovery codes you saved when you set up your authenticator app. Each code works once."
+                : "Use your Okrena Health work email address and password. One sign-in works for every Okrena Health product."
+            }
+            headingReference={headingReference}
+            notice={stageNotice}
+            fieldErrors={fieldErrors}
+            error={
+              error ? { message: error.message, details: errorDetails } : null
+            }
+            isSubmitting={isSubmitting}
+            limits={SIGN_IN_LIMITS}
+            forgotPasswordLink={
+              organizationAppLinks ? (
+                <HubLink href={organizationAppLinks.forgotPassword}>
+                  Forgot password?
+                </HubLink>
+              ) : null
+            }
+            onPasswordSubmit={handlePasswordSubmit}
+            onCodeSubmit={handleCodeSubmit}
+            onFieldChange={clearFieldError}
+            onSwitchMethod={switchCodeMethod}
+          />
+        </div>
       )}
     </SplitPanelLayout>
   );

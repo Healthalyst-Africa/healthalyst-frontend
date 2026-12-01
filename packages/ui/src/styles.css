@@ -1,4 +1,4 @@
-/* HealthAlyst's shared visual tokens are owned here for every frontend app. */
+/* The shared visual tokens are owned here for every frontend app. */
 :root {
   color-scheme: light;
   --radius: 0.5rem;

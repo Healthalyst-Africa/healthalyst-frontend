@@ -1,4 +1,4 @@
-/** HealthAlyst products, matching the Platform API's product codes. */
+/** Okrena Health products, matching the Platform API's product codes. */
 export const ORGANIZATION_PRODUCTS = [
   {
     code: "HEALTHSCHEDULE",

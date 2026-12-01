@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { RotatingPhotographPanel } from "@healthalyst/ui/components/rotating-photograph-panel";
+import { Wordmark } from "@healthalyst/ui/components/wordmark";
+import { BRAND_NAME } from "~/config/brand";
 
 const COMPANY_WORKSPACE_SLIDES = [
   {
@@ -24,34 +26,25 @@ const photographSlides = COMPANY_WORKSPACE_SLIDES.map((slide, slideIndex) => ({
   ),
 }));
 
-export function StaffAuthBrand() {
-  return (
-    <Image
-      alt="HealthAlyst Africa"
-      className="size-16 object-contain"
-      height={1023}
-      sizes="64px"
-      src="/logo.jpg"
-      width={1024}
-    />
-  );
+export function StaffAuthBrand({
+  tone = "default",
+}: {
+  tone?: "default" | "inverse";
+}) {
+  return <Wordmark name={BRAND_NAME} tone={tone} />;
 }
 
 export function StaffAuthShowcase() {
   return (
     <RotatingPhotographPanel
-      brand={
-        <div className="rounded-lg bg-card p-1">
-          <StaffAuthBrand />
-        </div>
-      }
+      brand={<StaffAuthBrand tone="inverse" />}
       headingLead="Company workspace for"
       spokenEnding="organisation oversight, application reviews and access decisions"
       stillWord="organisation oversight"
       slides={photographSlides}
       lede={
         <p>
-          HealthAlyst staff review organisation registrations, follow
+          {BRAND_NAME} staff review organisation registrations, follow
           application status and record access decisions.
         </p>
       }

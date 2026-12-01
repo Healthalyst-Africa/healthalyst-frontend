@@ -31,7 +31,7 @@ export function useTeamPermissionsQuery(scope: TeamScope, enabled: boolean) {
     queryFn: listTeamPermissions,
     enabled,
     retry: false,
-    // The catalogue changes only when HealthAlyst releases new permissions.
+    // The catalogue changes only when Okrena Health releases new permissions.
     staleTime: Number.POSITIVE_INFINITY,
   });
 }

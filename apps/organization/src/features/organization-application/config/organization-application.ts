@@ -25,7 +25,7 @@ export const ORGANIZATION_PROFILE_FIELD_NAMES = [
 
 /**
  * Fields marked as required. They guide applicants but never prevent saving or
- * moving between steps; HealthAlyst staff decide whether an application is
+ * moving between steps; Okrena Health staff decide whether an application is
  * complete enough to approve.
  */
 export const ORGANIZATION_PROFILE_REQUIRED_FIELD_NAMES = [

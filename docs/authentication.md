@@ -76,22 +76,22 @@ by Next.js configuration/build processing.
 
 ### Deployed: one session through the hub
 
-The live apps are the hub at `https://account.healthalystafrica.com`,
-HealthSchedule at `https://healthschedule.healthalystafrica.com` and Super Admin
-at `https://admin.healthalystafrica.com`. The hub keeps `/` and proxies `/v1` to
+The live apps are the hub at `https://account.okrenahealth.com`,
+HealthSchedule at `https://healthschedule.okrenahealth.com` and Super Admin
+at `https://admin.okrenahealth.com`. The hub keeps `/` and proxies `/v1` to
 the Platform API, so the HttpOnly refresh cookie is set on the hub's host.
 HealthSchedule and Super Admin set
-`NEXT_PUBLIC_HEALTHALYST_PLATFORM_API_URL=https://account.healthalystafrica.com`
+`NEXT_PUBLIC_HEALTHALYST_PLATFORM_API_URL=https://account.okrenahealth.com`
 and leave out `HEALTHALYST_PLATFORM_API_URL`. All three refresh through
-`https://account.healthalystafrica.com/v1/auth/refresh`; the apps are subdomains
+`https://account.okrenahealth.com/v1/auth/refresh`; the apps are subdomains
 of one site, so the `SameSite=Strict` cookie goes with each request and they
 share one session. Every product's sign-in therefore depends on the hub's host
 being available. A new product, such as LabConnect, uses the same setting, and
 the hub's proxy must allow its origin with credentials.
 
-A HealthAlyst page calling a Render hostname directly is cross-site; CORS alone
+An Okrena Health page calling a Render hostname directly is cross-site; CORS alone
 cannot make the Strict refresh cookie available, so always go through a
-`healthalystafrica.com` host or a local proxy.
+`okrenahealth.com` host or a local proxy.
 
 ## Session and failure behavior
 

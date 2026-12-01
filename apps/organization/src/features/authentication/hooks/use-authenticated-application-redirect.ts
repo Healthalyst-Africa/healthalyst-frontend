@@ -54,7 +54,7 @@ export function useAuthenticatedApplicationRedirect({
       const superAdminDashboardAddress = getSuperAdminDashboardAddress();
       if (!superAdminDashboardAddress) {
         setRedirectError(
-          "The HealthAlyst Super Admin app address is not configured. Contact your system administrator."
+          "The Okrena Health Super Admin app address is not configured. Contact your system administrator."
         );
         return;
       }
@@ -107,7 +107,7 @@ export function useAuthenticatedApplicationRedirect({
   );
 
   const redirectMessage = hasPlatformRoles
-    ? "Opening the HealthAlyst staff workspace"
+    ? "Opening the Okrena Health staff workspace"
     : (destinationMessage ?? "Opening your organisation application");
 
   return { isRedirecting, redirectError, redirectMessage };

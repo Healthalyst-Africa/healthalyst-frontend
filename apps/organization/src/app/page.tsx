@@ -7,7 +7,7 @@ import Link from "next/link";
 
 // The layout template only reaches nested routes, so this title is written in full.
 export const metadata: Metadata = {
-  title: { absolute: "Register your organisation | HealthAlyst" },
+  title: { absolute: "Register your organisation | Okrena Health" },
 };
 
 /**
@@ -23,9 +23,9 @@ export default async function RegistrationPage({
 
   return (
     <OrganizationRegistrationLayout
-      pageTitle="Register your organisation on HealthAlyst"
+      pageTitle="Register your organisation on Okrena Health"
       showcaseLabel="About organisation registration"
-      showcaseLede="Register your facility and create the first administrator account. HealthAlyst reviews the application before access opens."
+      showcaseLede="Register your facility and create the first administrator account. Okrena Health reviews the application before access opens."
       footerContent={
         <div className="flex flex-col items-center gap-3">
           <p className="text-center text-xs leading-5 text-muted-foreground">

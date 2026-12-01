@@ -1,17 +1,17 @@
 # HealthSchedule
 
 Patient scheduling and clinical operations for hospitals and clinics, as one
-HealthAlyst product. It runs at `http://localhost:3006` with both `pnpm dev`
-and `pnpm start`, and is deployed at `https://healthschedule.healthalystafrica.com`.
+Okrena Health product. It runs at `http://localhost:3006` with both `pnpm dev`
+and `pnpm start`, and is deployed at `https://healthschedule.okrenahealth.com`.
 It is the installable, offline-capable product app; see
 [offline architecture](../../docs/offline-architecture.md).
 
 Where people sign in depends on the device. In a desktop browser, a signed-out
-visitor is sent to the account hub's sign-in (`account.healthalystafrica.com`),
+visitor is sent to the account hub's sign-in (`account.okrenahealth.com`),
 which returns them here. On a phone or tablet, and in the installed app,
 HealthSchedule signs people in itself with the shared sign-in form
 (`@healthalyst/ui/components/sign-in-form`), so an installed app never has to
-leave to sign in. Either way the session is the same HealthAlyst session the
+leave to sign in. Either way the session is the same Okrena Health session the
 hub uses. Registration, first authenticator set-up, password recovery, account
 security and organisation management stay in the shared organisation app
 (`apps/organization`), so an organisation registers once and can use several
@@ -26,7 +26,7 @@ and the HealthSchedule API client in `src/infrastructure/api`.
 
 ## Entry and sign-in
 
-Every route restores the HealthAlyst sign-in, made here or in the organisation
+Every route restores the Okrena Health sign-in, made here or in the organisation
 app (refresh, then `/v1/me`), and chooses the first screen:
 
 | Session                                             | Screen                                              |
@@ -49,7 +49,7 @@ sets it host-only, with `path=/v1/auth` and `SameSite=Strict`:
   at a different API answers 401 and clears the shared cookie, signing the
   organisation app out too.
 - Deployed, the cookie lives on the hub's host. This app sets
-  `NEXT_PUBLIC_HEALTHALYST_PLATFORM_API_URL=https://account.healthalystafrica.com`,
+  `NEXT_PUBLIC_HEALTHALYST_PLATFORM_API_URL=https://account.okrenahealth.com`,
   so its refresh goes to the hub's `/v1`, and as a subdomain of the same site it
   receives the shared session.
 
@@ -80,7 +80,7 @@ src/
   infrastructure/
     api/                       HealthSchedule API client, and the storage client that sends
                                document files to the signed upload links (no token or cookies)
-    auth/                      HealthAlyst session provider
+    auth/                      Okrena Health session provider
     pwa/                       Service worker registration and app status notices
     query/                     Query client and provider
   shared/

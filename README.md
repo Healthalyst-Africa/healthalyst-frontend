@@ -1,8 +1,8 @@
-# Healthalyst Frontend
+# Okrena Health Frontend
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Healthalyst-Africa/healthalyst-frontend/badge)](https://scorecard.dev/viewer/?uri=github.com/Healthalyst-Africa/healthalyst-frontend)
 
-This repository contains Healthalyst client applications. Other local repositories in the parent development workspace, such as mobile, desktop, or server projects, remain independent.
+This repository contains Okrena Health client applications. Other local repositories in the parent development workspace, such as mobile, desktop, or server projects, remain independent.
 
 ## Repository layout
 
@@ -10,7 +10,7 @@ This repository contains Healthalyst client applications. Other local repositori
 apps/
   organization/              Organisation hub: sign-in, onboarding, settings, team, partners, products
   health-schedule/           HealthSchedule product app (spoke)
-  super-admin/               HealthAlyst staff dashboard: review, staff, audit log
+  super-admin/               Okrena Health staff dashboard: review, staff, audit log
 packages/
   config/                     Shared public environment names and validation
   eslint-config/              Shared ESLint flat configurations
@@ -45,9 +45,9 @@ refresh cookie. On reload it refreshes and loads `/v1/me`.
 For local development against Render, each app can proxy `/v1` through a fixed
 Next.js rewrite. This forwards the API's own responses and cookies without
 creating frontend sessions. The deployed apps are the hub at
-`https://account.healthalystafrica.com`, HealthSchedule at
-`https://healthschedule.healthalystafrica.com` and Super Admin at
-`https://admin.healthalystafrica.com`. The hub proxies `/v1`, and the other apps
+`https://account.okrenahealth.com`, HealthSchedule at
+`https://healthschedule.okrenahealth.com` and Super Admin at
+`https://admin.okrenahealth.com`. The hub proxies `/v1`, and the other apps
 set their Platform API address to the hub, so all three share one session. See
 [authentication](docs/authentication.md) for configuration, failure behavior and
 product API transport. HealthSchedule has branch selection and schedule setup;
@@ -59,7 +59,7 @@ Read [code organisation](docs/code-organization.md) for feature folders,
 configuration ownership, shared package internals and enforced import direction.
 
 The organisation onboarding flow includes email confirmation, signed-in
-application status and reviewer-requested evidence uploads. HealthAlyst staff
+application status and reviewer-requested evidence uploads. Okrena Health staff
 review applications, uploaded documents, and decisions in Super Admin. File
 uploads and document viewing use short-lived URLs returned by the Platform API;
 the frontend never receives storage credentials.
@@ -83,7 +83,7 @@ Pull requests and pushes to `main` and `dev` run formatting, lint, type checks, 
 
 ## How we work
 
-Changes follow HealthAlyst's AI-native delivery lifecycle, described in the
+Changes follow Okrena Health's AI-native delivery lifecycle, described in the
 [engineering handbook](https://github.com/Healthalyst-Africa/.github/tree/main/engineering)
 and [ADR 001](docs/adrs/001-adopt-ai-native-delivery-lifecycle.md): an issue,
 then `intent.md`, `spec.md` and `plan.md` in [`docs/changes/`](docs/changes/),

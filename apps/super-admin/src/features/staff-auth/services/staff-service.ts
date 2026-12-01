@@ -69,7 +69,7 @@ async function activatePlatformStaffSession(
 ): Promise<StaffIdentity> {
   if (session.platformRoles.length === 0) {
     throw new PlatformApiError(
-      "This account does not have HealthAlyst staff access.",
+      "This account does not have Okrena Health staff access.",
       "PERMISSION_DENIED",
       null,
       403,
@@ -85,18 +85,21 @@ async function activatePlatformStaffSession(
   try {
     const profile = await getCurrentPlatformProfile();
     if (profile.activeContext.realm !== "PLATFORM") {
-      throw new Error("We could not open the HealthAlyst staff workspace.");
+      throw new Error("We could not open the Okrena Health staff workspace.");
     }
     return toStaffIdentity(profile);
   } catch (error) {
     if (error instanceof PlatformApiError && error.status === 403) {
-      throw new Error("This account does not have HealthAlyst staff access.", {
-        cause: error,
-      });
+      throw new Error(
+        "This account does not have Okrena Health staff access.",
+        {
+          cause: error,
+        }
+      );
     }
     throw toPlatformApiError(
       error,
-      "We could not open the HealthAlyst staff workspace."
+      "We could not open the Okrena Health staff workspace."
     );
   }
 }

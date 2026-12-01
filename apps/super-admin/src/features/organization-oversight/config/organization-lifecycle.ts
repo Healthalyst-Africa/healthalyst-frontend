@@ -45,7 +45,7 @@ export const ORGANIZATION_LIFECYCLE_ACTIONS: Record<
     buttonLabel: "Suspend",
     title: "Suspend organisation",
     description:
-      "Every member is signed out and cannot use HealthAlyst products until the organisation is reinstated.",
+      "Every member is signed out and cannot use Okrena Health products until the organisation is reinstated.",
     reasonLabel: "Reason for suspending",
     reasonDescription: "Recorded in the organisation's history.",
     submitLabel: "Suspend organisation",

@@ -6,7 +6,7 @@
  * `@healthalyst/offline`, not here.
  */
 
-/** Paths that reach a HealthAlyst API, directly or through an app's proxy. */
+/** Paths that reach an Okrena Health API, directly or through an app's proxy. */
 const API_PATH_PATTERN = /(^|\/)v1(\/|$)/;
 
 /** The service worker's own files, served by the app's route handler. */

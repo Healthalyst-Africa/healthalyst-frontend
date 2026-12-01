@@ -32,7 +32,7 @@ export async function getOrganizationApplication(): Promise<OrganizationApplicat
     const application = organizationApplicationSchema.safeParse(response.data);
     if (!application.success) {
       throw new Error(
-        "We received an unexpected application response from HealthAlyst. Contact HealthAlyst for help."
+        "We received an unexpected application response from Okrena Health. Contact Okrena Health for help."
       );
     }
     return {
@@ -74,7 +74,7 @@ export async function updateOrganizationApplication(
     const application = organizationApplicationSchema.safeParse(response.data);
     if (!application.success) {
       throw new Error(
-        "We received an unexpected application response from HealthAlyst. Contact HealthAlyst for help."
+        "We received an unexpected application response from Okrena Health. Contact Okrena Health for help."
       );
     }
     return {
@@ -106,7 +106,7 @@ export async function submitOrganizationApplication(
     const statusChange = statusChangeResponseSchema.safeParse(response.data);
     if (!statusChange.success) {
       throw new Error(
-        "We received an unexpected submission response from HealthAlyst. Contact HealthAlyst for help."
+        "We received an unexpected submission response from Okrena Health. Contact Okrena Health for help."
       );
     }
     return statusChange.data;

@@ -18,7 +18,7 @@ export async function getLocalGovernmentAreas(
     );
     if (!localGovernmentAreas.success) {
       throw new Error(
-        "We received an unexpected response from HealthAlyst. Try again shortly."
+        "We received an unexpected response from Okrena Health. Try again shortly."
       );
     }
     return localGovernmentAreas.data.data;

@@ -37,7 +37,7 @@ export async function requestOrganizationDocumentUpload(
     const uploadRequest = uploadUrlResponseSchema.safeParse(response.data);
     if (!uploadRequest.success) {
       throw new Error(
-        "We received an unexpected upload response from HealthAlyst. Contact HealthAlyst for help."
+        "We received an unexpected upload response from Okrena Health. Contact Okrena Health for help."
       );
     }
     return uploadRequest.data;
@@ -81,7 +81,7 @@ export async function confirmOrganizationDocumentUpload(
     const document = documentSummarySchema.safeParse(response.data);
     if (!document.success) {
       throw new Error(
-        "We received an unexpected document response from HealthAlyst. Contact HealthAlyst for help."
+        "We received an unexpected document response from Okrena Health. Contact Okrena Health for help."
       );
     }
     return document.data;

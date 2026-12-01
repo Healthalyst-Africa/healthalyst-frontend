@@ -188,7 +188,7 @@ export default function OrganizationRegistrationForm({
                 registrationError instanceof PlatformApiError &&
                 registrationError.requestId && (
                   <p className="text-xs text-muted-foreground">
-                    Reference for HealthAlyst support:{" "}
+                    Reference for Okrena Health support:{" "}
                     <span className="font-mono">
                       {registrationError.requestId}
                     </span>

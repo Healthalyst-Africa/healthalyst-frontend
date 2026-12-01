@@ -5,7 +5,7 @@ import {
 
 /**
  * A stethoscope: a doctor seeing a patient.
- * Drawn for HealthAlyst in the style of GitLab SVGs (MIT; licence in
+ * Drawn for Okrena Health in the style of GitLab SVGs (MIT; licence in
  * `illustration-colours.ts`): a 72 px disc, square-capped 2 px strokes and
  * gold accents.
  */

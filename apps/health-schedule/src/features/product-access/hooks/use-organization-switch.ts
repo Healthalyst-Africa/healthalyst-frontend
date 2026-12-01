@@ -5,7 +5,7 @@ import { switchPlatformContext } from "@healthalyst/platform-api/authentication-
 import { usePlatformSession } from "~/infrastructure/auth/platform-session-provider";
 
 /**
- * Moves the HealthAlyst session to another of the person's organisations.
+ * Moves the Okrena Health session to another of the person's organisations.
  * Restoring the session afterwards lets the entry page decide whether that
  * organisation has HealthSchedule.
  */

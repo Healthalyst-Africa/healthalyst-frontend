@@ -15,7 +15,7 @@ type BreadcrumbLinkProperties = AnchorHTMLAttributes<HTMLAnchorElement> & {
 type PageBreadcrumbTrailItem = {
   label: string;
   href: string;
-  /** True for another HealthAlyst application, which needs a full page load. */
+  /** True for another Okrena Health application, which needs a full page load. */
   isExternal?: boolean;
 };
 

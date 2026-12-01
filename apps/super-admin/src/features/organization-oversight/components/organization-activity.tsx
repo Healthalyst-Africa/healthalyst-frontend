@@ -12,7 +12,7 @@ import type { OrganizationDetail } from "~/features/organization-oversight/types
 import { describeOrganizationHistory } from "~/features/organization-oversight/utilities/describe-organization-history";
 import type { StaffIdentity } from "~/features/staff-auth/types/staff-identity";
 
-/** Adds a note that only HealthAlyst staff can see. */
+/** Adds a note that only Okrena Health staff can see. */
 export function InternalNoteForm({
   organizationId,
   staffIdentity,
@@ -52,7 +52,7 @@ export function InternalNoteForm({
         id="internal-note"
         label="Add an internal note"
         required
-        description="Only HealthAlyst staff can see internal notes."
+        description="Only Okrena Health staff can see internal notes."
         name="note"
         rows={3}
         maxLength={ORGANIZATION_LIFECYCLE_LIMITS.noteMaximumLength}

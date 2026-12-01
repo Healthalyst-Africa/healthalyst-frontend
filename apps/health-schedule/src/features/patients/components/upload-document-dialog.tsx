@@ -173,7 +173,7 @@ export function UploadDocumentDialog({
       isSubmitting={upload.isPending}
       error={
         isStorageUnavailable
-          ? "Document uploads are not set up for this organisation yet. Ask HealthAlyst support to turn them on."
+          ? "Document uploads are not set up for this organisation yet. Ask Okrena Health support to turn them on."
           : upload.isError && Object.keys(errors).length === 0
             ? upload.error.message
             : undefined

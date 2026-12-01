@@ -171,7 +171,7 @@ export function StaffMemberSheet({
     setReasonError("");
     const removal = result.data;
     await stepUpProtection.runProtected({
-      description: `remove ${name} from HealthAlyst staff`,
+      description: `remove ${name} from Okrena Health staff`,
       run: async () => {
         const removedMember = await staffRemovalMutation.mutateAsync({
           userId: staffMember.id,
@@ -368,7 +368,7 @@ export function StaffMemberSheet({
           id="remove-super-admin-deactivate"
           name="deactivate"
           label="Also deactivate their account"
-          description="They will not be able to sign in to HealthAlyst at all."
+          description="They will not be able to sign in to Okrena Health at all."
         />
       </FormDialog>
 

@@ -7,7 +7,7 @@ import {
 export type AccountSecurityReturn = {
   href: string;
   label: string;
-  /** True for another HealthAlyst application, which needs a full page load. */
+  /** True for another Okrena Health application, which needs a full page load. */
   isProductApplication: boolean;
 };
 

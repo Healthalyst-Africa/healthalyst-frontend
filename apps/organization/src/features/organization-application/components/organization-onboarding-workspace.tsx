@@ -130,7 +130,7 @@ export function OrganizationOnboardingWorkspace({
               : visibleStep === "details"
                 ? "Review your organisation details and complete anything that is missing. The information you gave during registration is already filled in."
                 : visibleStep === "verification"
-                  ? "Verify your phone number if you want HealthAlyst to reach you by text. It is optional."
+                  ? "Verify your phone number if you want Okrena Health to reach you by text. It is optional."
                   : visibleStep === "documents"
                     ? "Upload the registration and facility documents requested for your organisation."
                     : "Check that each step is complete, then submit your application for review."}
@@ -159,7 +159,7 @@ export function OrganizationOnboardingWorkspace({
                 onValueChange={selectOrganization}
               />
             ) : (
-              <p>Contact HealthAlyst for help finding your organisation.</p>
+              <p>Contact Okrena Health for help finding your organisation.</p>
             )}
             {contextMutation.error && (
               <FormMessage tone="error">
@@ -183,7 +183,7 @@ export function OrganizationOnboardingWorkspace({
             <p>
               {queryError instanceof PlatformApiError &&
               queryError.code === "APPLICATION_NOT_FOUND"
-                ? "No onboarding application was found for this organisation. Contact HealthAlyst for help."
+                ? "No onboarding application was found for this organisation. Contact Okrena Health for help."
                 : queryError.message}
             </p>
             <ActionButton

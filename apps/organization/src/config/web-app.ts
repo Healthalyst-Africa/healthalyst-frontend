@@ -3,7 +3,7 @@
  * worker for its offline page and notices. It keeps no data on the device.
  */
 export const WEB_APP_CONFIGURATION = {
-  name: "HealthAlyst organisation",
+  name: "Okrena Health organisation",
   /** Brand green; the browser's toolbar colour where it supports one. */
   themeColour: "#145A46",
   offlinePagePath: "/offline",

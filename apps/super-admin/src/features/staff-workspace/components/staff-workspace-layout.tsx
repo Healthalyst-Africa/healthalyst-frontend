@@ -1,8 +1,7 @@
 "use client";
 import { BrandLoader } from "@healthalyst/ui/components/brand-loader";
-import { BRAND_MARK_SOURCE } from "~/config/brand";
+import { BRAND_MARK_SOURCE, BRAND_NAME } from "~/config/brand";
 
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SignOutIcon } from "@healthalyst/icons";
@@ -11,6 +10,7 @@ import { ActionButton } from "@healthalyst/ui/components/action-button";
 import { DashboardShell } from "@healthalyst/ui/components/dashboard-shell";
 import { NotificationPanel } from "@healthalyst/ui/components/notification-panel";
 import { SearchField } from "@healthalyst/ui/components/search-field";
+import { Wordmark } from "@healthalyst/ui/components/wordmark";
 import { useStaffWorkspace } from "~/features/staff-workspace/hooks/use-staff-workspace";
 import { filterWorkspaceNavigation } from "~/features/staff-workspace/utilities/filter-workspace-navigation";
 
@@ -69,15 +69,14 @@ export function StaffWorkspaceLayout({ children }: { children: ReactNode }) {
       className="super-admin-dashboard"
       brand={
         <div className="flex w-full items-center gap-3 group-data-[collapsible=icon]:justify-center">
-          <Image
-            src="/logo.jpg"
-            alt="HealthAlyst"
-            width={32}
-            height={32}
-            className="shrink-0 rounded-md"
+          <Wordmark
+            name={BRAND_NAME}
+            presentation="monogram"
+            size="small"
+            className="shrink-0"
           />
           <div className="min-w-0 group-data-[collapsible=icon]:hidden">
-            <p className="truncate text-sm font-semibold">HealthAlyst</p>
+            <p className="truncate text-sm font-semibold">{BRAND_NAME}</p>
             <p className="truncate text-xs text-muted-foreground">
               Super Admin
             </p>

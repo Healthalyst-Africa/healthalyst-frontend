@@ -14,8 +14,8 @@ const PRODUCT_IMAGE_SOURCES: Record<OrganizationProductCode, string> = {
 };
 
 /**
- * Every HealthAlyst product as a launcher card. Products open only when the
- * organisation is approved, HealthAlyst has activated them (the session lists
+ * Every Okrena Health product as a launcher card. Products open only when the
+ * organisation is approved, Okrena Health has activated them (the session lists
  * only those) and they have an app; the rest say why not.
  */
 export function buildProductLauncherApplications({

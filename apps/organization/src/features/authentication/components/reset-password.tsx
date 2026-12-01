@@ -82,7 +82,7 @@ export default function ResetPassword() {
     ? "Your password was changed. Sign in with your new password to continue."
     : resetToken === null
       ? "This one-time link is missing or may have expired. Request a new link to continue."
-      : "Choose a new password for your HealthAlyst administrator account.";
+      : "Choose a new password for your Okrena Health administrator account.";
 
   const footerContent = passwordResetMutation.isSuccess ? undefined : (
     <p className="text-sm text-muted-foreground">

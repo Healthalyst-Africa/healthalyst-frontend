@@ -20,7 +20,7 @@ export const ORGANIZATION_ONBOARDING_STEPS = [
   {
     identifier: "review",
     title: "Submit for review",
-    description: "HealthAlyst reviews your organisation before access opens",
+    description: "Okrena Health reviews your organisation before access opens",
   },
 ] as const;
 

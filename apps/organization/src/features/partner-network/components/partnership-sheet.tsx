@@ -183,7 +183,7 @@ export function PartnershipSheet({
         onSuccess: () =>
           finish({
             title: isResuming ? "Partnership resumed" : "Partnership accepted",
-            description: `${partnerName} can now send you ${SERVICE_CATEGORY_LABELS[partnership.serviceCategory].toLowerCase()} work through HealthAlyst.`,
+            description: `${partnerName} can now send you ${SERVICE_CATEGORY_LABELS[partnership.serviceCategory].toLowerCase()} work through Okrena Health.`,
           }),
       }
     );
@@ -392,7 +392,7 @@ export function PartnershipSheet({
           partnership
             ? SERVICE_CATEGORY_LABELS[partnership.serviceCategory].toLowerCase()
             : ""
-        } work through HealthAlyst.`}
+        } work through Okrena Health.`}
         submitLabel={
           openDialog === "resume" ? "Resume partnership" : "Accept request"
         }
@@ -407,7 +407,7 @@ export function PartnershipSheet({
           id="partnership-agreementAccepted"
           name="agreementAccepted"
           required
-          label={`On behalf of my organisation, I accept the HealthAlyst data-sharing agreement, version ${DATA_SHARING_AGREEMENT_VERSION}.`}
+          label={`On behalf of my organisation, I accept the Okrena Health data-sharing agreement, version ${DATA_SHARING_AGREEMENT_VERSION}.`}
           error={fieldErrors.agreementAccepted}
         />
       </FormDialog>

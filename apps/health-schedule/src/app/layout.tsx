@@ -36,9 +36,9 @@ export const metadata: Metadata = {
   icons: { apple: "/icons/apple-touch-icon.png" },
   // Phone numbers stay plain text unless a page links them on purpose.
   formatDetection: { telephone: false },
-  title: "HealthSchedule | HealthAlyst",
+  title: "HealthSchedule | Okrena Health",
   description:
-    "Patient scheduling and clinical operations for hospitals and clinics, part of HealthAlyst.",
+    "Patient scheduling and clinical operations for hospitals and clinics, part of Okrena Health.",
   robots: { index: false, follow: false },
 };
 

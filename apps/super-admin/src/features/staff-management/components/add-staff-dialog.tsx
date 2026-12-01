@@ -76,7 +76,7 @@ export function AddStaffDialog({
     }
     setFieldErrors({});
     await stepUpProtection.runProtected({
-      description: `add ${describeStaffName(result.data)} to HealthAlyst staff`,
+      description: `add ${describeStaffName(result.data)} to Okrena Health staff`,
       run: async () => {
         const addedMember = await addMutation.mutateAsync(result.data);
         onOpenChange(false);
@@ -91,7 +91,7 @@ export function AddStaffDialog({
         open={open}
         onOpenChange={changeOpen}
         title="Add a staff member"
-        description="They can use the HealthAlyst staff app with the roles you choose. Super admin is granted by an operator, not here."
+        description="They can use the Okrena Health staff app with the roles you choose. Super admin is granted by an operator, not here."
         submitLabel="Add staff member"
         submittingLabel="Adding staff member"
         isSubmitting={addMutation.isPending}
@@ -158,7 +158,7 @@ export function AddStaffDialog({
           description={
             addedStaffMember.newAccount
               ? "We emailed them a link to set a password and an authenticator."
-              : "They already had a HealthAlyst account, so they keep their password. We emailed them about their new access."
+              : "They already had an Okrena Health account, so they keep their password. We emailed them about their new access."
           }
           primaryAction={{
             label: "Done",

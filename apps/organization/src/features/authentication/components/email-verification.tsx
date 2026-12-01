@@ -167,7 +167,7 @@ export default function EmailVerification() {
       ? "Each confirmation link works once and for a limited time. If you have already confirmed your address, sign in. Otherwise, request a new link below."
       : verificationToken === null
         ? "Use the link in the confirmation email we sent to the administrator address. If you cannot find it, request a new one."
-        : "Confirm the email address for your HealthAlyst administrator account.";
+        : "Confirm the email address for your Okrena Health administrator account.";
 
   return (
     <div className="flex flex-col gap-6">
