@@ -19,6 +19,9 @@ permissions:
 jobs:
   close:
     if: github.event.pull_request.merged == true
+    # A called workflow cannot ask for more than its caller grants, and the
+    # shared workflow asks for contents: read, so grant it here too.
     permissions:
+      contents: read
       issues: write
     uses: Healthalyst-Africa/.github/.github/workflows/close-linked-issues.yml@8b8660c19ca0e6ca7500c165fc252344e8b15815 # .github#4, 2026-12-01
