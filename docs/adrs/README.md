@@ -16,3 +16,4 @@ adds a dependency or vendor, or touches personal or health data.
 | --------------------------------------------------------------------------------------- | -------- |
 | [001 Adopt the AI-native delivery lifecycle](001-adopt-ai-native-delivery-lifecycle.md) | Accepted |
 | [002 Release records for Vercel deploys](002-release-records-for-vercel-deploys.md)     | Accepted |
+| [003 Screenshots go to Slack, not git](003-screenshots-in-slack-not-git.md)             | Accepted |
