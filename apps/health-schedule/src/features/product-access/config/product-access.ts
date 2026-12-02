@@ -10,7 +10,7 @@ export const APPLICATION_IN_PROGRESS_STATUSES = [
   "CHANGES_REQUESTED",
 ] as const;
 
-/** Statuses where HealthAlyst is checking the application. */
+/** Statuses where Okrena Health is checking the application. */
 export const APPLICATION_IN_REVIEW_STATUSES = [
   "PENDING_VERIFICATION",
   "UNDER_REVIEW",

@@ -107,7 +107,7 @@ export function StaffResetPasswordForm() {
     ? "Your password was changed and every session was signed out. Sign in with your new password to continue."
     : resetToken === null
       ? "This one-time link is missing or may have expired. Request a new link to continue."
-      : "Choose a new password for your HealthAlyst staff account.";
+      : "Choose a new password for your Okrena Health staff account.";
 
   return (
     <StaffAuthLayout

@@ -28,7 +28,7 @@ export const AUDIT_TIME_ZONE_OFFSET = "+01:00";
 
 export const AUDIT_ACTOR_TYPE_LABELS = {
   USER: "Organisation member",
-  PLATFORM_STAFF: "HealthAlyst staff",
+  PLATFORM_STAFF: "Okrena Health staff",
   SERVICE: "Service",
   SYSTEM: "System",
 } as const;

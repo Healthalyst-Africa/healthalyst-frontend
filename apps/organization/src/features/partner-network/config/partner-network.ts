@@ -42,7 +42,7 @@ export const DATA_SHARING_AGREEMENT_VERSION = "2026-10";
 export const PARTNER_INVITATION_GONE_STATUS = 410;
 
 export const UNEXPECTED_PARTNER_RESPONSE =
-  "We received an unexpected partner response from HealthAlyst. Contact HealthAlyst for help.";
+  "We received an unexpected partner response from Okrena Health. Contact Okrena Health for help.";
 
 /** Limits from the Platform API's partner request bodies. */
 export const PARTNER_FIELD_LIMITS = {
@@ -122,11 +122,11 @@ export const ACCESS_LEVEL_LABELS: Record<
 > = {
   L0_CONTACT: "Contact details only",
   L1_PORTAL_LITE: "Partner portal",
-  L2_PRODUCT: "On HealthAlyst",
+  L2_PRODUCT: "On Okrena Health",
   L3_API: "System integration",
 };
 
-/** How an organisation not on HealthAlyst can work with you. */
+/** How an organisation not on Okrena Health can work with you. */
 export const INVITATION_ACCESS_OPTIONS = [
   {
     value: "L0_CONTACT",
@@ -136,7 +136,7 @@ export const INVITATION_ACCESS_OPTIONS = [
   {
     value: "L1_PORTAL_LITE",
     label: "Partner portal",
-    description: "Limited access through a HealthAlyst partner portal.",
+    description: "Limited access through an Okrena Health partner portal.",
   },
 ] as const;
 

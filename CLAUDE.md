@@ -38,14 +38,30 @@ diagnosing a failure.
 Run the narrowest checks for what changed, then `pnpm test-all`, and paste the
 result lines before reporting done. For interface changes, open each changed
 screen at desktop and mobile widths, check the console and network panel, and
-save a screenshot of each new or changed screen under
-`docs/screenshots/<change-name>/`. For a bug, write the failing test first and
-fix the code, never the test. Never report a check you did not run.
+take a screenshot of each new or changed screen (see **Screenshots**). For a
+bug, write the failing test first and fix the code, never the test. Never
+report a check you did not run.
+
+## Screenshots
+
+Screenshots are for stakeholders, who are not technical, and live in Slack,
+never in git.
+
+- Save them outside the repository, in
+  `${TMPDIR:-/tmp}/okrena-screenshots/<change-name>/`, at desktop and mobile
+  widths. Never commit them; `docs/screenshots/` is ignored.
+- After the pull request opens, post them to Slack channel
+  `#healthalyst-development-frontend` (ID `C0C9MDS92DN`) with a short
+  plain-English message: what changed for the people who use it, which app,
+  and the pull request link. No code, file names or jargon.
+- Then delete the local copies. Without a Slack connection in the session,
+  leave them in that folder and tell the person where they are.
+- Screenshots never show real patient records or personal details.
 
 ## Things Claude gets wrong
 
 - Pull requests target `dev`, never `main`.
-- Every pull request shows a screenshot of each new or changed screen.
+- Screenshots go to Slack, never into the repository.
 - Times read 9:30 am, never 24-hour.
 - Required fields carry an asterisk; labels never say "(optional)".
 - Applications never import `@healthalyst/ui/primitives/*`; lint enforces it.

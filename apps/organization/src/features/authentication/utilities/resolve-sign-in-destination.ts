@@ -51,7 +51,7 @@ export function resolveSignInDestination({
     return { kind: "onboarding" };
   }
 
-  // The session lists only products HealthAlyst has activated.
+  // The session lists only products Okrena Health has activated.
   const openableProducts = ORGANIZATION_PRODUCTS.flatMap((product) => {
     const address = productAddresses[product.code];
     return address && membership.products.includes(product.code)

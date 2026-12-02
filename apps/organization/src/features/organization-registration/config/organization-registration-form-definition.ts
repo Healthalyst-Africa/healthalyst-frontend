@@ -217,7 +217,7 @@ export const policyConsentFormDefinition = {
           kind: "checkbox",
           name: "policiesAccepted",
           label:
-            "I accept the HealthAlyst terms of service, privacy notice and data processing agreement on behalf of this organisation.",
+            "I accept the Okrena Health terms of service, privacy notice and data processing agreement on behalf of this organisation.",
           required: true,
         },
       ],

@@ -14,6 +14,8 @@ import { PlatformApiError } from "@healthalyst/platform-api/api-error";
 import AuthenticatorEnrolment from "~/features/authentication/components/authenticator-enrolment";
 import { SIGN_IN_LIMITS } from "~/features/authentication/config/authentication-limits";
 import { clearFieldError } from "~/shared/forms/form-validation";
+import { RenameNotice } from "~/features/authentication/components/rename-notice";
+import { useRenameNotice } from "~/features/authentication/hooks/use-rename-notice";
 import { AuthenticatedApplicationRedirectState } from "~/features/authentication/components/authenticated-application-redirect-state";
 import type { OrganizationProductCode } from "~/shared/organization/config/organization-products";
 
@@ -65,6 +67,7 @@ export default function SignIn({
     handleCodeSubmit,
     handleCodeChange,
   } = useSignInWorkflow({ requestedProductCodes });
+  const isRenameNoticeVisible = useRenameNotice(platformSession !== null);
 
   if (stage.kind === "enrolment-required") {
     return (
@@ -87,7 +90,7 @@ export default function SignIn({
   if (platformSession && (isRedirecting || redirectError)) {
     return (
       <OrganizationCenteredLayout
-        pageTitle={isRedirecting ? "Opening HealthAlyst" : "Sign-in complete"}
+        pageTitle={isRedirecting ? "Opening Okrena Health" : "Sign-in complete"}
       >
         <AuthenticatedApplicationRedirectState
           isRedirecting={isRedirecting}
@@ -112,7 +115,7 @@ export default function SignIn({
   const introduction =
     stage.kind === "code"
       ? stage.method === "totp"
-        ? "Open your authenticator app and enter the 6-digit code for HealthAlyst."
+        ? "Open your authenticator app and enter the 6-digit code for Okrena Health."
         : "Enter one of the recovery codes you saved when you set up your authenticator app. Each code works once."
       : "Use the administrator email address and password from registration.";
 
@@ -121,7 +124,7 @@ export default function SignIn({
       <p className="text-sm text-muted-foreground">
         {stage.kind === "password" ? (
           <>
-            New to HealthAlyst?{" "}
+            New to Okrena Health?{" "}
             <Link
               className="font-semibold text-primary underline underline-offset-4"
               href={ORGANIZATION_ROUTES.registration}
@@ -203,7 +206,14 @@ export default function SignIn({
     </OrganizationCenteredLayout>
   ) : (
     <OrganizationSignInLayout footerContent={footerContent}>
-      {signInForm}
+      {isRenameNoticeVisible ? (
+        <div className="flex flex-col gap-6">
+          <RenameNotice />
+          {signInForm}
+        </div>
+      ) : (
+        signInForm
+      )}
     </OrganizationSignInLayout>
   );
 }

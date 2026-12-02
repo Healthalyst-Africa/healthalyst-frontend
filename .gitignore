@@ -44,3 +44,6 @@ CLAUDE.local.md
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# screenshots are posted to Slack, never committed (docs/adrs/003)
+docs/screenshots/

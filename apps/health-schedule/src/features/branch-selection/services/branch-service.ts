@@ -22,7 +22,7 @@ export async function getWorkspaceBranches(): Promise<WorkspaceBranch[]> {
     const branchList = workspaceBranchListSchema.safeParse(response.data);
     if (!branchList.success) {
       throw new PlatformApiError(
-        "HealthAlyst sent a branch list we did not recognise. Try again.",
+        "Okrena Health sent a branch list we did not recognise. Try again.",
         "INVALID_PLATFORM_RESPONSE",
         null,
         response.status,

@@ -197,8 +197,8 @@ export function DocumentsSection({ patientId }: { patientId: string }) {
       )}
       {isStorageUnavailable && (
         <NoticeBanner tone="information" title="Uploads are not set up yet">
-          Document uploads are not turned on for this organisation. Ask
-          HealthAlyst support to set them up.
+          Document uploads are not turned on for this organisation. Ask Okrena
+          Health support to set them up.
         </NoticeBanner>
       )}
       {permissions.canUpload && (

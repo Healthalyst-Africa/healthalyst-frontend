@@ -153,7 +153,7 @@ export function AcceptInvitationPage() {
       : isGone
         ? "It has expired or was already used. Ask the person who invited you to send a new link."
         : preview
-          ? `${preview.invitedBy} invited you to work with ${organizationName} on HealthAlyst.`
+          ? `${preview.invitedBy} invited you to work with ${organizationName} on Okrena Health.`
           : "Checking your invitation.";
 
   function renderContent() {
@@ -286,7 +286,7 @@ export function AcceptInvitationPage() {
         <div className="flex flex-col gap-5">
           <InvitationSummary preview={preview} />
           <p className="text-sm text-muted-foreground">
-            You already have a HealthAlyst account
+            You already have an Okrena Health account
             {preview.email ? ` with ${preview.email}` : ""}. Sign in, then open
             the invitation link again to join.
           </p>

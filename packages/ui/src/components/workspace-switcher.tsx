@@ -64,7 +64,7 @@ type WorkspaceSwitcherLinkProperties =
   AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
 
 type WorkspaceSwitcherProperties = {
-  /** A decorative mark, such as the HealthAlyst logo. */
+  /** A decorative mark, such as the company logo. */
   logo: ReactNode;
   /** The app the person is in, such as "HealthSchedule". */
   title: string;

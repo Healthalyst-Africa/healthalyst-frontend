@@ -33,7 +33,7 @@ const platformSessionContext =
   createContext<PlatformSessionContextValue | null>(null);
 
 /**
- * Restores the HealthAlyst sign-in, made here or in the organisation app. The access
+ * Restores the Okrena Health sign-in, made here or in the organisation app. The access
  * token stays in the shared transport's memory; only the identity reaches
  * React state.
  */

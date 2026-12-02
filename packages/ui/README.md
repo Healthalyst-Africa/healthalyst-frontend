@@ -70,7 +70,7 @@ other compositions must use it for loading, disabled and icon behaviour.
 - `primitives/`: shadcn registry primitives, adapted only for naming,
   Tailwind 3 and shared icons. `dropzone` comes from the Kibo UI registry
   (`@kibo-ui/dropzone`) and uses react-dropzone for drag and drop.
-- `components/`: dedicated HealthAlyst compositions built from the primitives.
+- `components/`: dedicated Okrena Health compositions built from the primitives.
 - `components/forms/` and `components/data-table/`: private renderers used by
   their compositions.
 - `types/`: reusable form metadata and photograph contracts.
@@ -124,7 +124,7 @@ exports rather than relative paths into another workspace.
 
 ## Stylesheet
 
-`src/styles.css` owns the visual tokens for every frontend app: the HealthAlyst
+`src/styles.css` owns the visual tokens for every frontend app: the Okrena Health
 palette, radius and semantic roles, in a single light theme. Applications load it
 before their own `globals.css`, which holds the Tailwind directives and only the
 few app-specific rules they need.

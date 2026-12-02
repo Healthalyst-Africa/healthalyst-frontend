@@ -1,4 +1,4 @@
-# HealthAlyst frontend engineering rules
+# Okrena Health frontend engineering rules
 
 ## Authority and scope
 
@@ -8,7 +8,7 @@ applications, shared packages, configuration, and documentation. Read any nearer
 precedence. More specific instructions may add requirements but must preserve the
 non-negotiable naming and shared component rules below.
 
-This repository owns HealthAlyst Africa's organisation hub, product spokes and
+This repository owns Okrena Health's organisation hub, product spokes and
 internal Super Admin client. The first product spoke is HealthSchedule. The parent
 `healthAlyst` directory is a workspace containing independent repositories. Keep
 application code and tooling inside this monorepo. Do not copy unrelated product
@@ -48,7 +48,7 @@ code, repository policies, or branding into it.
 
 - Use shadcn components as the standard foundation for interactive interface
   primitives. All installed primitives belong in `packages/ui/src/primitives`,
-  even when only one application currently uses them. Dedicated HealthAlyst
+  even when only one application currently uses them. Dedicated Okrena Health
   compositions built from them belong in `packages/ui/src/components`.
 - **Applications must never import or render shadcn primitives directly.**
   Primitives such as `Table`, `Card`, `Badge`, `Input`, `Alert`, and `Dialog`
@@ -78,7 +78,7 @@ code, repository policies, or branding into it.
   button in an anchor.
 - Application-specific branded wrappers may live in
   `apps/health-schedule/src/components/ui`, but must consume the dedicated shared
-  components rather than shadcn primitives. Keep HealthAlyst colours, typography, copy, layout, and business
+  components rather than shadcn primitives. Keep Okrena Health colours, typography, copy, layout, and business
   behavior in the application. Shared components and tokens remain product-neutral.
 - Branded wrappers are thin adapters supplying content and theme values to shared
   components. Reusable visual structure belongs in the shared package.
@@ -212,7 +212,7 @@ code, repository policies, or branding into it.
   complete or approved, never for something still waiting.
 - Name the component after what it shows, such as `StethoscopeIllustration`,
   not after a GitLab file. Its comment says "Adapted from GitLab SVGs
-  `<name>`" or "Drawn for HealthAlyst in the style of GitLab SVGs".
+  `<name>`" or "Drawn for Okrena Health in the style of GitLab SVGs".
 - Before finishing, look at each illustration at the size it is shown and
   enlarged, and check it against its label. Use one illustration per
   meaning on a screen; never reuse one for different actions.
@@ -314,8 +314,8 @@ code, repository policies, or branding into it.
 
 ## HealthSchedule onboarding requirements
 
-- Follow the HealthAlyst marketing website's design system
-  (https://www.healthalystafrica.com, `DESIGN.md` in the `marketing-module`
+- Follow the Okrena Health marketing website's design system
+  (https://okrenahealth.com, `DESIGN.md` in the `marketing-module`
   repository):
   - **Palette, "green and gold":** primary green `#145A46`, ink `#112C23`,
     secondary text `#40584E`, cream ground `#FAF7EF`, green tint `#EAF2EC`,
@@ -329,6 +329,9 @@ code, repository policies, or branding into it.
   - **Typography:** Young Serif (`font-serif`) for page, section and panel
     headings, always `font-normal` because it has a single heavy weight; Inter
     (`font-sans`) for all other text.
+  - **Brand mark:** the text wordmark "Okrena Health" from
+    `@healthalyst/ui/components/wordmark`, fed by each app's `config/brand.ts`.
+    There is no logo image; do not add one until a logo is approved.
   - **Shape:** full-pill buttons with semibold labels; fields with a soft
     border (the control outline at 35%) that darkens on hover, and a 2 px focus
     ring offset from the edge.

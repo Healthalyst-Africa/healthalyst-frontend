@@ -103,7 +103,7 @@ export type HealthAlystServiceWorkerOptions = CachingPolicy & {
 };
 
 /**
- * Starts a HealthAlyst app's service worker. A new version waits until the
+ * Starts an Okrena Health app's service worker. A new version waits until the
  * person chooses to update, so it never reloads a page in the middle of a
  * form; the app shows the prompt.
  */

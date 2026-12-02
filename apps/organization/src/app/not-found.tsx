@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { NotFoundPage } from "@healthalyst/ui/components/not-found-page";
+import { Wordmark } from "@healthalyst/ui/components/wordmark";
+import { BRAND_HOME_LABEL, BRAND_NAME } from "~/config/brand";
 
 export const metadata: Metadata = { title: "Page not found" };
 
@@ -9,13 +10,12 @@ export default function NotFound() {
   return (
     <NotFoundPage
       brand={
-        <Image
-          src="/logo.jpg"
-          alt="HealthAlyst Africa"
-          width={1024}
-          height={1023}
-          sizes="56px"
-          className="size-14 object-contain"
+        <Wordmark
+          name={BRAND_NAME}
+          size="large"
+          href="/"
+          accessibleName={BRAND_HOME_LABEL}
+          linkComponent={Link}
         />
       }
       action={<Link href="/">Go to the home page</Link>}

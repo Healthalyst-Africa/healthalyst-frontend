@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { PlatformSession } from "@healthalyst/platform-api/authentication-service";
@@ -14,8 +13,9 @@ import { AccountMenu } from "@healthalyst/ui/components/account-menu";
 import { BrandLoader } from "@healthalyst/ui/components/brand-loader";
 import { DashboardShell } from "@healthalyst/ui/components/dashboard-shell";
 import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
+import { Wordmark } from "@healthalyst/ui/components/wordmark";
 import { WorkspaceSwitcher } from "@healthalyst/ui/components/workspace-switcher";
-import { BRAND_MARK_SOURCE } from "~/config/brand";
+import { BRAND_MARK_SOURCE, BRAND_NAME } from "~/config/brand";
 import { BranchPicker } from "~/features/branch-selection/components/branch-picker";
 import { useBranchSelection } from "~/features/branch-selection/hooks/use-branch-selection";
 import { getOrganizationAppLinks } from "~/features/organization-access/services/organization-app-links";
@@ -95,13 +95,7 @@ export function HealthScheduleShell({
       brand={
         <WorkspaceSwitcher
           logo={
-            <Image
-              src="/logo.jpg"
-              alt=""
-              width={32}
-              height={32}
-              className="rounded-md"
-            />
+            <Wordmark name={BRAND_NAME} presentation="monogram" size="small" />
           }
           title="HealthSchedule"
           subtitle={organizationName}

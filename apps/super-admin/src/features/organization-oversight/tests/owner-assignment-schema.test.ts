@@ -12,7 +12,7 @@ describe("owner recovery", () => {
     expect(result.error?.issues.map((issue) => issue.message)).toEqual([
       "Choose the member to make an owner.",
       "Describe how you verified the request in at least 5 characters.",
-      "Confirm that you verified the request outside HealthAlyst.",
+      "Confirm that you verified the request outside Okrena Health.",
     ]);
   });
 

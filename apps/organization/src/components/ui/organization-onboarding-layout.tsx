@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { OnboardingLayout } from "@healthalyst/ui/components/onboarding-layout";
+import { Wordmark } from "@healthalyst/ui/components/wordmark";
+import { BRAND_NAME } from "~/config/brand";
 import { ORGANIZATION_ROUTES } from "~/config/routes";
 
 export default function OrganizationOnboardingLayout({
@@ -21,17 +22,9 @@ export default function OrganizationOnboardingLayout({
         <Link
           href={ORGANIZATION_ROUTES.onboarding}
           className="flex items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2"
-          aria-label="HealthAlyst organisation onboarding"
+          aria-label={`${BRAND_NAME} organisation onboarding`}
         >
-          <Image
-            src="/logo.jpg"
-            width={1024}
-            height={1023}
-            sizes="44px"
-            className="size-11 object-contain"
-            alt=""
-          />
-          <span className="text-sm font-semibold">HealthAlyst</span>
+          <Wordmark name={BRAND_NAME} size="small" />
         </Link>
       }
       progress={progress}

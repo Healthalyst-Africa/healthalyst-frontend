@@ -22,7 +22,7 @@ const NEXT_STEPS = [
       "The administrator account is protected with a code from an authenticator app.",
   },
   {
-    title: "HealthAlyst reviews your application",
+    title: "Okrena Health reviews your application",
     description: "Access opens once your organisation is approved.",
   },
 ] as const;
@@ -149,7 +149,7 @@ export default function RegistrationConfirmation({
                 resendError instanceof PlatformApiError &&
                 resendError.requestId && (
                   <p className="text-xs text-muted-foreground">
-                    Reference for HealthAlyst support:{" "}
+                    Reference for Okrena Health support:{" "}
                     <span className="font-mono">{resendError.requestId}</span>
                   </p>
                 )

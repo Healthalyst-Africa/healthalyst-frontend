@@ -6,7 +6,7 @@ import {
 } from "~/config/authentication-showcase";
 import Image from "next/image";
 import { RotatingPhotographPanel } from "@healthalyst/ui/components/rotating-photograph-panel";
-import HealthAlystBrand from "~/components/ui/healthalyst-brand";
+import OkrenaHealthBrand from "~/components/ui/okrena-health-brand";
 
 const photographSlides = HERO_SLIDES.map((slide, slideIndex) => ({
   word: slide.word,
@@ -26,11 +26,7 @@ const photographSlides = HERO_SLIDES.map((slide, slideIndex) => ({
 export default function OnboardingHeroPanel({ lede }: { lede: string }) {
   return (
     <RotatingPhotographPanel
-      brand={
-        <div className="rounded-lg bg-card p-1">
-          <HealthAlystBrand />
-        </div>
-      }
+      brand={<OkrenaHealthBrand tone="inverse" />}
       headingLead={HERO_HEADING_LEAD}
       spokenEnding={HERO_SPOKEN_ENDING}
       stillWord={HERO_STILL_WORD}

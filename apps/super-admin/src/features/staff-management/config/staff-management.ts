@@ -37,7 +37,7 @@ export const PLATFORM_STAFF_STATUSES = [
 
 export type PlatformStaffStatus = (typeof PLATFORM_STAFF_STATUSES)[number];
 
-/** Only super admins may read or change HealthAlyst staff. */
+/** Only super admins may read or change Okrena Health staff. */
 export const STAFF_MANAGEMENT_ROLES: readonly PlatformRole[] = ["SUPER_ADMIN"];
 
 export const STAFF_MANAGEMENT_ENDPOINTS = {

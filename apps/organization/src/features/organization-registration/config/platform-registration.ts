@@ -20,7 +20,7 @@ export const REGISTRATION_FIELD_NAMES_BY_PATH = {
 } as const;
 
 export const UNEXPECTED_RESPONSE_MESSAGE =
-  "We received an unexpected response from HealthAlyst. Contact HealthAlyst for help.";
+  "We received an unexpected response from Okrena Health. Contact Okrena Health for help.";
 
 export const REGISTRATION_ENDPOINTS = {
   policies: "/v1/reference/policies",

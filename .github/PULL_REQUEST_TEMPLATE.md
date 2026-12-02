@@ -22,9 +22,8 @@
 
 ## Screenshots
 
-<!-- One screenshot of each new or changed screen, saved under
-docs/screenshots/<change-name>/ and shown here. Write "No screen changes"
-if none changed. -->
+<!-- Screenshots are posted to Slack (#healthalyst-development-frontend),
+never committed. Write "Posted to Slack" or "No screen changes". -->
 
 ## Personal or health data
 

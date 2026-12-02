@@ -253,7 +253,7 @@ export function OrganizationReviewSubmissionStep({
           title="Your application is ready to submit"
         >
           <p>
-            HealthAlyst will review your organisation details and documents,
+            Okrena Health will review your organisation details and documents,
             then let you know the outcome.
           </p>
         </StateNotice>
@@ -264,7 +264,7 @@ export function OrganizationReviewSubmissionStep({
           title={`${remainingCount} ${remainingCount === 1 ? "thing" : "things"} left before you submit`}
         >
           <p>
-            You can submit at any time. HealthAlyst reviews every application
+            You can submit at any time. Okrena Health reviews every application
             and may ask you for anything still missing.
           </p>
           <NoticeBannerLinks links={remainingItems} />
@@ -381,7 +381,7 @@ export function OrganizationReviewSubmissionStep({
         description={
           isApproved
             ? "Open a product enabled for your organisation. Other products are shown for reference."
-            : "Your products open once HealthAlyst approves your organisation."
+            : "Your products open once Okrena Health approves your organisation."
         }
         applications={launcherApplications}
       />
@@ -390,7 +390,7 @@ export function OrganizationReviewSubmissionStep({
         onOpenChange={(open) => !open && setSubmissionFeedback(null)}
         tone="success"
         title="Application submitted"
-        description="HealthAlyst has received your organisation application. We will review your details and documents and let you know the outcome."
+        description="Okrena Health has received your organisation application. We will review your details and documents and let you know the outcome."
         primaryAction={{
           label: "Done",
           onSelect: () => setSubmissionFeedback(null),
@@ -407,7 +407,7 @@ export function OrganizationReviewSubmissionStep({
         }
         description={
           isUnchangedSinceRequest
-            ? "Nothing has changed since HealthAlyst asked for changes. Update your details, or add or remove a document, then submit again."
+            ? "Nothing has changed since Okrena Health asked for changes. Update your details, or add or remove a document, then submit again."
             : (submitMutation.error?.message ??
               "Something went wrong while submitting. Try again.")
         }

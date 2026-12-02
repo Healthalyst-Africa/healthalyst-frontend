@@ -2,7 +2,7 @@
 
 Status: accepted for phase 1 (installable apps). Phases 2 to 4 are planned.
 
-HealthAlyst products are used in clinics where the connection drops, is slow
+Okrena Health products are used in clinics where the connection drops, is slow
 or is shared by many devices. Working offline is part of the product, not an
 extra. This record says what works offline, how, and how it scales across
 products.

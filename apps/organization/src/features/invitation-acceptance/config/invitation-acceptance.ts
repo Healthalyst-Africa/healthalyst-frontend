@@ -1,5 +1,5 @@
 export const UNEXPECTED_INVITATION_RESPONSE =
-  "We received an unexpected invitation response from HealthAlyst. Contact HealthAlyst for help.";
+  "We received an unexpected invitation response from Okrena Health. Contact Okrena Health for help.";
 
 export function getInvitationEndpoint(invitationToken: string): string {
   return `/v1/invitations/${encodeURIComponent(invitationToken)}`;

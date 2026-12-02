@@ -46,7 +46,7 @@ describe("API addresses and transparent /v1 proxy", () => {
   it("does not add a proxy when a same-site API is called directly", () => {
     expect(
       createPlatformApiRewrites({
-        browserAddress: "https://platform-api.dev.healthalystafrica.com",
+        browserAddress: "https://platform-api.dev.okrenahealth.com",
       })
     ).toEqual([]);
   });

@@ -36,7 +36,7 @@ function TestTube({
 /**
  * Three test tubes standing in a rack, their samples showing below the
  * shelf: lab tests, their results and the tests a facility offers.
- * Drawn for HealthAlyst in the style of GitLab SVGs (MIT; licence in
+ * Drawn for Okrena Health in the style of GitLab SVGs (MIT; licence in
  * `illustration-colours.ts`): a 72 px disc, square-capped 2 px strokes and
  * gold accents.
  */

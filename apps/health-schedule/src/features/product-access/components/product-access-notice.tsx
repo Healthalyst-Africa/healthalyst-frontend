@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { ActionButton } from "@healthalyst/ui/components/action-button";
 import { StateNotice } from "@healthalyst/ui/components/notice-banner";
-import HealthAlystBrand from "~/components/ui/healthalyst-brand";
+import OkrenaHealthBrand from "~/components/ui/okrena-health-brand";
 import { getOrganizationAppLinks } from "~/features/organization-access/services/organization-app-links";
 import { useHealthScheduleSignOut } from "~/features/product-access/hooks/use-health-schedule-sign-out";
 import type { ProductAccess } from "~/features/product-access/utilities/resolve-product-access";
@@ -26,7 +26,7 @@ function describeAccess(productAccess: RestrictedProductAccess): NoticeContent {
       return {
         tone: "information",
         title: "Your application is under review",
-        description: `HealthAlyst is reviewing ${productAccess.organization.name}. HealthSchedule opens once your organisation is approved.`,
+        description: `Okrena Health is reviewing ${productAccess.organization.name}. HealthSchedule opens once your organisation is approved.`,
         actionLabel: "View application",
       };
     case "application-in-progress":
@@ -47,7 +47,7 @@ function describeAccess(productAccess: RestrictedProductAccess): NoticeContent {
       return {
         tone: "error",
         title: "HealthSchedule is not available",
-        description: `${productAccess.organization.name} does not currently have access to HealthAlyst products. Your organisation account shows the details.`,
+        description: `${productAccess.organization.name} does not currently have access to Okrena Health products. Your organisation account shows the details.`,
         actionLabel: "Open your organisation",
       };
     case "no-organization":
@@ -56,7 +56,7 @@ function describeAccess(productAccess: RestrictedProductAccess): NoticeContent {
         title: "No organisation is linked to this account",
         description:
           "HealthSchedule is used through an organisation. Sign in with an account that belongs to one, or register your organisation.",
-        actionLabel: "Open HealthAlyst",
+        actionLabel: "Open Okrena Health",
       };
   }
 }
@@ -72,7 +72,7 @@ export function StatusPageLayout({
   return (
     <div className="flex min-h-dvh flex-col bg-card">
       <header className="flex items-center justify-between gap-4 px-4 py-4 sm:px-8">
-        <HealthAlystBrand />
+        <OkrenaHealthBrand />
         {headerAction}
       </header>
       <main className="flex flex-1 items-center justify-center px-4 pb-16 sm:px-8">

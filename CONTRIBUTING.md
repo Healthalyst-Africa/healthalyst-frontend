@@ -1,6 +1,6 @@
-# Contributing to HealthAlyst Frontend
+# Contributing to Okrena Health Frontend
 
-This repository contains HealthAlyst's frontend applications and neutral shared
+This repository contains Okrena Health's frontend applications and neutral shared
 UI foundations. Their primary backend is the NestJS Platform API in the separate
 `healthalyst-backend` repository.
 
@@ -9,7 +9,7 @@ component ownership, security, accessibility, and validation rules.
 
 ## How we work
 
-Work follows HealthAlyst's AI-native delivery lifecycle
+Work follows Okrena Health's AI-native delivery lifecycle
 ([engineering handbook](https://github.com/Healthalyst-Africa/.github/tree/main/engineering),
 [ADR 001](docs/adrs/001-adopt-ai-native-delivery-lifecycle.md)):
 
@@ -33,7 +33,7 @@ Work follows HealthAlyst's AI-native delivery lifecycle
 
 ### Claude Code setup
 
-The repository's `.claude/settings.json` registers the HealthAlyst plugin,
+The repository's `.claude/settings.json` registers the Okrena Health plugin,
 which provides the lifecycle skills (`/ai-native-sdlc:write-intent`,
 `write-spec`, `write-plan`, `verify-change`, `write-adr`, `open-pull-request`,
 `prepare-release` and `review-incident`), a fresh-context `verifier`, a
@@ -56,7 +56,7 @@ application status live in `apps/organization`; HealthSchedule patient
 workflows are outside this onboarding slice. Do not collect patient records or
 clinical data in organisation registration.
 
-The public HealthAlyst marketing site is maintained in the separate
+The public Okrena Health marketing site is maintained in the separate
 `marketing-module` repository. Do not add product onboarding routes to that site.
 
 ## Local setup
@@ -74,7 +74,7 @@ pnpm --filter @healthalyst/organization --filter @healthalyst/health-schedule --
 The organisation hub runs on port 3005, HealthSchedule on 3006, and Super Admin
 on 3007. Each app uses its own environment file. Local `/v1` calls can use a
 Next.js transport rewrite to Render. Deployed, the hub
-(`account.healthalystafrica.com`) proxies `/v1`, and HealthSchedule and Super
+(`account.okrenahealth.com`) proxies `/v1`, and HealthSchedule and Super
 Admin set their Platform API address to the hub, so all three share one session.
 The backend owns the refresh cookie, and the shared browser transport keeps access
 tokens in memory. Follow [authentication](docs/authentication.md) for setup.
@@ -85,7 +85,7 @@ Keep all credentials out of public environment variables and browser persistence
 - `apps/organization`: shared registration, authentication and organisation hub:
   settings, team, partners and products.
 - `apps/health-schedule`: product access, branch selection and schedule setup.
-- `apps/super-admin`: HealthAlyst staff sign-in, organisation review and lifecycle,
+- `apps/super-admin`: Okrena Health staff sign-in, organisation review and lifecycle,
   staff management, the audit log and owner recovery.
 - `packages/config`: shared public environment names and validation.
 - `packages/platform-api`: shared NestJS Platform API client and auth/session services.

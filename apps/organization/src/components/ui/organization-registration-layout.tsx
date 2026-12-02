@@ -10,7 +10,7 @@ import {
   type SetStateAction,
 } from "react";
 import { SplitPanelLayout } from "@healthalyst/ui/components/split-panel-layout";
-import HealthAlystBrand from "~/components/ui/healthalyst-brand";
+import OkrenaHealthBrand from "~/components/ui/okrena-health-brand";
 import OnboardingHeroPanel from "~/components/ui/onboarding-hero-panel";
 
 /** How many parts of the page currently show something other than the form. */
@@ -28,7 +28,7 @@ type OrganizationRegistrationLayoutProperties = {
 };
 
 /**
- * Registration beside the HealthAlyst showcase. The showcase belongs to the
+ * Registration beside the Okrena Health showcase. The showcase belongs to the
  * registration form only: once something else fills the page, such as "Check
  * your email" after submitting, it becomes a single centred panel.
  */
@@ -50,7 +50,7 @@ export default function OrganizationRegistrationLayout({
         showcaseVisible={!isCentered}
         showcaseClassName="bg-primary text-primary-foreground"
         showcaseLabel={showcaseLabel}
-        compactHeader={<HealthAlystBrand />}
+        compactHeader={<OkrenaHealthBrand />}
         footer={footerContent}
         showcase={<OnboardingHeroPanel lede={showcaseLede} />}
       >

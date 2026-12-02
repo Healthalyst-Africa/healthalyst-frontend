@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-/** Icon files every HealthAlyst app ships in `public/icons`. */
+/** Icon files every Okrena Health app ships in `public/icons`. */
 const APP_ICONS: MetadataRoute.Manifest["icons"] = [
   {
     src: "/icons/icon-192.png",
@@ -23,7 +23,7 @@ const APP_ICONS: MetadataRoute.Manifest["icons"] = [
 ];
 
 /**
- * The web app manifest for one HealthAlyst app. Each app supplies its own
+ * The web app manifest for one Okrena Health app. Each app supplies its own
  * name and colours; the shape and icons stay the same across products.
  */
 export function createWebAppManifest({

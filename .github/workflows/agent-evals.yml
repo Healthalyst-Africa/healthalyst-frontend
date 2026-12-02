@@ -73,7 +73,7 @@ jobs:
         if: steps.key.outputs.available == 'true'
         run: pnpm install --frozen-lockfile
 
-      - name: Install Claude Code and the HealthAlyst plugin
+      - name: Install Claude Code and the Okrena Health plugin
         if: steps.key.outputs.available == 'true'
         env:
           CLAUDE_CODE_SYNC_PLUGIN_INSTALL: "1"

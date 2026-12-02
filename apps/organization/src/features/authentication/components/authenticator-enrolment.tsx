@@ -56,7 +56,7 @@ function ScanAndConfirm({
     <div className="flex flex-col gap-6">
       <WorkflowHeading
         heading="Protect your account"
-        introduction="Add HealthAlyst to an authenticator app on your phone. You will enter a code from it each time you sign in."
+        introduction="Add Okrena Health to an authenticator app on your phone. You will enter a code from it each time you sign in."
         stepNumber={1}
         totalSteps={TOTAL_STEPS}
       />
@@ -66,7 +66,7 @@ function ScanAndConfirm({
             <QrCode
               value={setup.otpauthUrl}
               size={148}
-              label="QR code for adding HealthAlyst to your authenticator app"
+              label="QR code for adding Okrena Health to your authenticator app"
             />
             <a
               className={`${PRIMARY_LINK_CLASS_NAME} sm:hidden`}
@@ -100,8 +100,8 @@ function ScanAndConfirm({
           className="border-t border-border px-6 md:px-8"
         >
           <p className="text-sm leading-6 text-muted-foreground">
-            Choose to enter a setup key in your app, name the account
-            HealthAlyst, and type this key:
+            Choose to enter a setup key in your app, name the account Okrena
+            Health, and type this key:
           </p>
           <div className="flex items-center justify-between gap-3 rounded-lg bg-secondary px-4 py-3">
             <p
@@ -190,7 +190,7 @@ function RecoveryCodes({
           confirmationIdentifier="recovery-codes-saved"
           hasSavedCodes={hasSavedCodes}
           onHasSavedCodesChange={setHasSavedCodes}
-          continueLabel="Continue to HealthAlyst"
+          continueLabel="Continue to Okrena Health"
           onContinue={onContinue}
         />
       </ContentPanel>
@@ -261,7 +261,7 @@ export default function AuthenticatorEnrolment({
     <div className="flex flex-col gap-6">
       <WorkflowHeading
         heading="Protect your account"
-        introduction="Add HealthAlyst to an authenticator app on your phone. You will enter a code from it each time you sign in."
+        introduction="Add Okrena Health to an authenticator app on your phone. You will enter a code from it each time you sign in."
       />
       <ContentPanel contentClassName="gap-4">
         {setupMutation.error ? (

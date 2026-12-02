@@ -64,7 +64,7 @@ function focusFirstInvalidField(
 
 /**
  * Signs a person in to HealthSchedule itself: work email and password, then
- * an authenticator or recovery code. The session lands on the same HealthAlyst
+ * an authenticator or recovery code. The session lands on the same Okrena Health
  * account host as the hub's, so the hub is signed in too.
  */
 export function useSignInWorkflow() {

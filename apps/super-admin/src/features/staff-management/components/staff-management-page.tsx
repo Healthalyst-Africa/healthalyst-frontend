@@ -88,7 +88,7 @@ export function StaffManagementPage() {
     <>
       <div>
         <h1 className="font-serif text-title font-normal tracking-tight">
-          HealthAlyst staff
+          Okrena Health staff
         </h1>
         <p className="mt-2 text-lede text-muted-foreground">
           Who can use the staff app, and what each person can do.
@@ -127,15 +127,15 @@ function StaffDirectory({ staffIdentity }: { staffIdentity: StaffIdentity }) {
         </ActionButton>
       </div>
       <DataTable
-        accessibleLabel="HealthAlyst staff"
+        accessibleLabel="Okrena Health staff"
         columns={STAFF_COLUMNS}
         state={
           staffQuery.isPending
-            ? { status: "loading", label: "Loading HealthAlyst staff" }
+            ? { status: "loading", label: "Loading Okrena Health staff" }
             : staffQuery.isError
               ? {
                   status: "error",
-                  title: "We could not load HealthAlyst staff",
+                  title: "We could not load Okrena Health staff",
                   description: staffQuery.error.message,
                   retryLabel: "Try again",
                   onRetry: () => void staffQuery.refetch(),

@@ -32,7 +32,7 @@ async function runPlatformRequest<ResponseType>(
 
 export function listPlatformStaff(): Promise<PlatformStaffMember[]> {
   return runPlatformRequest(
-    "We could not load HealthAlyst staff. Try again.",
+    "We could not load Okrena Health staff. Try again.",
     async () => {
       const response = await getPlatformHttpClient().get<unknown>(
         STAFF_MANAGEMENT_ENDPOINTS.staff
@@ -90,7 +90,7 @@ export function removeSuperAdmin(
 }
 
 /**
- * Ends someone's HealthAlyst staff access in one step: every role goes, they
+ * Ends someone's Okrena Health staff access in one step: every role goes, they
  * are signed out and emailed, and applications they had claimed return to the
  * review queue. Super admins are removed with `removeSuperAdmin` first.
  */

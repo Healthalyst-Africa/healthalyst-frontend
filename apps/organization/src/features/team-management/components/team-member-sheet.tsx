@@ -176,7 +176,7 @@ export function TeamMemberSheet({
           setNotice(
             action === "suspend"
               ? `${fullName} is suspended and has been signed out.`
-              : `${fullName} can use HealthAlyst again.`
+              : `${fullName} can use Okrena Health again.`
           );
         },
       }

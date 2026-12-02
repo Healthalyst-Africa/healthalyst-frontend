@@ -33,7 +33,7 @@ export const GUIDED_TOURS = {
         element: anchor("shell-brand"),
         title: "Other apps and your organisation",
         description:
-          "Switch to another HealthAlyst app or organisation, and open team and organisation settings.",
+          "Switch to another Okrena Health app or organisation, and open team and organisation settings.",
         placement: "right",
       },
       {
