@@ -104,10 +104,7 @@ Repository settings, rulesets and security features are kept as code in
 `.github/settings/` and applied by an administrator with
 `scripts/github/apply-repository-settings.sh`.
 
-Pull requests show their screens with images committed under
-`docs/screenshots/<topic>/`. The GitHub Slack app posts pull requests as text
-only, so the `Pull request screenshots` workflow posts those images to Slack
-when a pull request opens or is ready for review, and posts any added or
-changed images on later pushes. It needs the repository secret
-`SLACK_PULL_REQUEST_SCREENSHOTS_WEBHOOK_URL`, a Slack incoming webhook for the
-receiving channel; without it the workflow skips.
+Screenshots of new or changed screens are posted to Slack
+(`#healthalyst-development-frontend`) for stakeholders when a pull request
+opens, and are never committed. See **Screenshots** in `CLAUDE.md` and
+`docs/adrs/003-screenshots-in-slack-not-git.md`.
