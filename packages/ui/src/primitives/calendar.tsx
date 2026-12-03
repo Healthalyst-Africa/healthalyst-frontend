@@ -10,8 +10,8 @@ import {
   ChevronDownIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
-} from "@healthalyst/icons";
-import { cn } from "@healthalyst/ui/lib/utilities";
+} from "@okrenahealth/icons";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 // Adapted from the shadcn calendar. Navigation and day buttons carry their
 // own classes, because only ActionButton may render the button primitive.

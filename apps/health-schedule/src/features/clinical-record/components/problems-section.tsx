@@ -6,16 +6,16 @@ import {
   DeleteIcon,
   ReopenIcon,
   ResolvedIcon,
-} from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { ActionMenu } from "@healthalyst/ui/components/action-menu";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { EmptyState } from "@healthalyst/ui/components/empty-state";
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
-import { StatusLabel } from "@healthalyst/ui/components/status-label";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
-import { DocumentsCompleteIllustration } from "@healthalyst/ui/illustrations/documents-complete-illustration";
-import { ScrollRegion } from "@healthalyst/ui/components/scroll-region";
+} from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { ActionMenu } from "@okrenahealth/ui/components/action-menu";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { EmptyState } from "@okrenahealth/ui/components/empty-state";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
+import { StatusLabel } from "@okrenahealth/ui/components/status-label";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
+import { DocumentsCompleteIllustration } from "@okrenahealth/ui/illustrations/documents-complete-illustration";
+import { ScrollRegion } from "@okrenahealth/ui/components/scroll-region";
 import { AddProblemDialog } from "~/features/clinical-record/components/add-problem-dialog";
 import {
   CLINICAL_RECORD_LIMITS as LIMITS,

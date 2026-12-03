@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { StateNotice } from "@healthalyst/ui/components/notice-banner";
+import { StateNotice } from "@okrenahealth/ui/components/notice-banner";
 import { SCHEDULE_PERMISSIONS } from "~/features/schedule-setup/config/schedule-setup";
 import { useWorkspace } from "~/shared/workspace/workspace-context";
 

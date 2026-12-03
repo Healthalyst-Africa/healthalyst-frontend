@@ -1,5 +1,5 @@
 {
-  "name": "@healthalyst/organization",
+  "name": "@okrenahealth/organization",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -11,11 +11,11 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@healthalyst/config": "workspace:*",
-    "@healthalyst/icons": "workspace:*",
-    "@healthalyst/platform-api": "workspace:*",
-    "@healthalyst/pwa": "workspace:*",
-    "@healthalyst/ui": "workspace:*",
+    "@okrenahealth/config": "workspace:*",
+    "@okrenahealth/icons": "workspace:*",
+    "@okrenahealth/platform-api": "workspace:*",
+    "@okrenahealth/pwa": "workspace:*",
+    "@okrenahealth/ui": "workspace:*",
     "@tanstack/react-query": "^5.108.0",
     "axios": "^1.21.1",
     "next": "16.4.6",
@@ -24,8 +24,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@healthalyst/eslint-config": "workspace:*",
-    "@healthalyst/typescript-config": "workspace:*",
+    "@okrenahealth/eslint-config": "workspace:*",
+    "@okrenahealth/typescript-config": "workspace:*",
     "@types/node": "^26.6.6",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",

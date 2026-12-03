@@ -1,6 +1,6 @@
 # Shared interface components
 
-`@healthalyst/ui` owns all shadcn primitives in the healthalyst-frontend monorepo, including
+`@okrenahealth/ui` owns all shadcn primitives in the healthalyst-frontend monorepo, including
 components currently consumed by only one application. Keep tokens and primitive
 behavior product-neutral. Product branding and content belong in the owning application. Reusable visual
 structure belongs here, composed from these primitives and supplied with
@@ -9,7 +9,7 @@ application content and semantic theme values.
 ## Public imports
 
 Applications import only the dedicated compositions in
-`@healthalyst/ui/components/<name>`:
+`@okrenahealth/ui/components/<name>`:
 
 | Need                                       | Component                                        |
 | ------------------------------------------ | ------------------------------------------------ |
@@ -55,12 +55,12 @@ Applications import only the dedicated compositions in
 |                                            | `search-field`, `section-heading`,               |
 |                                            | `workflow-heading`                               |
 
-The shadcn primitives in `@healthalyst/ui/primitives/<name>` are building
+The shadcn primitives in `@okrenahealth/ui/primitives/<name>` are building
 blocks for those compositions only. Applications must not import them; when an
 application needs something new, add or extend a composition here.
 
-- `@healthalyst/ui/lib/utilities` exports the approved `cn` helper.
-- `@healthalyst/ui/styles.css` provides neutral theme variables.
+- `@okrenahealth/ui/lib/utilities` exports the approved `cn` helper.
+- `@okrenahealth/ui/styles.css` provides neutral theme variables.
 
 `ActionButton` is the only consumer of the underlying button primitive. Apps and
 other compositions must use it for loading, disabled and icon behaviour.
@@ -79,8 +79,8 @@ other compositions must use it for loading, disabled and icon behaviour.
 - `config/`: neutral sidebar and photograph rotation defaults.
 - `lib/`: the existing class-name utility required by shadcn configuration.
 
-Import form contracts through `@healthalyst/ui/types/form-definition` and
-operations through `@healthalyst/ui/forms/form-definition`. Keep component-local
+Import form contracts through `@okrenahealth/ui/types/form-definition` and
+operations through `@okrenahealth/ui/forms/form-definition`. Keep component-local
 properties beside the component; do not export every internal file.
 
 The input, textarea, and accordion sources were installed from the official
@@ -131,7 +131,7 @@ few app-specific rules they need.
 
 ## Illustrations
 
-`@healthalyst/ui/illustrations/<name>` exports decorative illustrations as
+`@okrenahealth/ui/illustrations/<name>` exports decorative illustrations as
 React components. Every illustration used by an application lives here, never
 in an application's `public` folder.
 

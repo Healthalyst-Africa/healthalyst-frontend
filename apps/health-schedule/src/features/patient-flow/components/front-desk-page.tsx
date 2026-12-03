@@ -10,17 +10,17 @@ import {
   RegisterPatientIcon,
   UnknownPatientIcon,
   WaitingPatientsIcon,
-} from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { ActionMenu } from "@healthalyst/ui/components/action-menu";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { DataTable } from "@healthalyst/ui/components/data-table";
-import { MetricSummary } from "@healthalyst/ui/components/metric-summary";
-import { StateNotice } from "@healthalyst/ui/components/notice-banner";
-import { SearchField } from "@healthalyst/ui/components/search-field";
-import { EmptyReviewQueueIllustration } from "@healthalyst/ui/illustrations/empty-review-queue-illustration";
-import { EmptySearchIllustration } from "@healthalyst/ui/illustrations/empty-search-illustration";
-import type { DataTableColumn } from "@healthalyst/ui/types/data-table";
+} from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { ActionMenu } from "@okrenahealth/ui/components/action-menu";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { DataTable } from "@okrenahealth/ui/components/data-table";
+import { MetricSummary } from "@okrenahealth/ui/components/metric-summary";
+import { StateNotice } from "@okrenahealth/ui/components/notice-banner";
+import { SearchField } from "@okrenahealth/ui/components/search-field";
+import { EmptyReviewQueueIllustration } from "@okrenahealth/ui/illustrations/empty-review-queue-illustration";
+import { EmptySearchIllustration } from "@okrenahealth/ui/illustrations/empty-search-illustration";
+import type { DataTableColumn } from "@okrenahealth/ui/types/data-table";
 import type { WorkspaceBranch } from "~/features/branch-selection/schemas/branch-schema";
 import {
   CheckInDialog,

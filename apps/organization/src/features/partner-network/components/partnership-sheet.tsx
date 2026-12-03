@@ -1,17 +1,17 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { PreferredIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { CheckboxField } from "@healthalyst/ui/components/checkbox-field";
-import { DetailSheet } from "@healthalyst/ui/components/detail-sheet";
-import { FeedbackDialog } from "@healthalyst/ui/components/feedback-dialog";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
-import { SummaryDetailList } from "@healthalyst/ui/components/review-summary";
-import { StatusLabel } from "@healthalyst/ui/components/status-label";
-import { TextAreaField } from "@healthalyst/ui/components/text-area-field";
-import { TextField } from "@healthalyst/ui/components/text-field";
+import { PreferredIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { CheckboxField } from "@okrenahealth/ui/components/checkbox-field";
+import { DetailSheet } from "@okrenahealth/ui/components/detail-sheet";
+import { FeedbackDialog } from "@okrenahealth/ui/components/feedback-dialog";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
+import { SummaryDetailList } from "@okrenahealth/ui/components/review-summary";
+import { StatusLabel } from "@okrenahealth/ui/components/status-label";
+import { TextAreaField } from "@okrenahealth/ui/components/text-area-field";
+import { TextField } from "@okrenahealth/ui/components/text-field";
 import {
   ACCESS_LEVEL_LABELS,
   DATA_SHARING_AGREEMENT_VERSION,

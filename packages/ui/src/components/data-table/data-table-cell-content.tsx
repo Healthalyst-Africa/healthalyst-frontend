@@ -1,6 +1,6 @@
-import { StatusLabel } from "@healthalyst/ui/components/status-label";
-import { VisitProgress } from "@healthalyst/ui/components/visit-progress";
-import type { DataTableCell } from "@healthalyst/ui/types/data-table";
+import { StatusLabel } from "@okrenahealth/ui/components/status-label";
+import { VisitProgress } from "@okrenahealth/ui/components/visit-progress";
+import type { DataTableCell } from "@okrenahealth/ui/types/data-table";
 
 export function DataTableCellContent({ cell }: { cell: DataTableCell }) {
   if (cell.kind === "status") {

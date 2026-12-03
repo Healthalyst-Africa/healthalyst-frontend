@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { PlatformSession } from "@healthalyst/platform-api/authentication-service";
+import type { PlatformSession } from "@okrenahealth/platform-api/authentication-service";
 import { resolveProductAccess } from "~/features/product-access/utilities/resolve-product-access";
 
 const ORGANIZATION_IDENTIFIER = "8a7f1c1e-5b8e-4c6f-9c3a-2f1d0e9b7a61";

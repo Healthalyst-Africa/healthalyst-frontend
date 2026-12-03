@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { FormMessage } from "@healthalyst/ui/components/form-message";
-import { TextField } from "@healthalyst/ui/components/text-field";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { FormMessage } from "@okrenahealth/ui/components/form-message";
+import { TextField } from "@okrenahealth/ui/components/text-field";
 import { StaffAuthLayout } from "~/features/staff-auth/components/staff-auth-layout";
 import { StaffSignInLink } from "~/features/staff-auth/components/staff-sign-in-link";
 import { STAFF_EMAIL_ADDRESS_MAXIMUM_LENGTH } from "~/features/staff-auth/config/staff-password-recovery";

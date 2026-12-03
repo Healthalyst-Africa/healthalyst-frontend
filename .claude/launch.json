@@ -4,19 +4,19 @@
     {
       "name": "organization",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@healthalyst/organization", "dev"],
+      "runtimeArgs": ["--filter", "@okrenahealth/organization", "dev"],
       "port": 3005
     },
     {
       "name": "health-schedule",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@healthalyst/health-schedule", "dev"],
+      "runtimeArgs": ["--filter", "@okrenahealth/health-schedule", "dev"],
       "port": 3006
     },
     {
       "name": "super-admin",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@healthalyst/super-admin", "dev"],
+      "runtimeArgs": ["--filter", "@okrenahealth/super-admin", "dev"],
       "port": 3007
     },
     {
@@ -24,7 +24,7 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": [
         "--filter",
-        "@healthalyst/organization",
+        "@okrenahealth/organization",
         "exec",
         "next",
         "start",
@@ -38,7 +38,7 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": [
         "--filter",
-        "@healthalyst/health-schedule",
+        "@okrenahealth/health-schedule",
         "exec",
         "next",
         "start",
@@ -52,7 +52,7 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": [
         "--filter",
-        "@healthalyst/super-admin",
+        "@okrenahealth/super-admin",
         "exec",
         "next",
         "start",

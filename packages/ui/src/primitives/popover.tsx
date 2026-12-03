@@ -3,7 +3,7 @@
 import * as React from "react";
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 const Popover = PopoverPrimitive.Root;
 

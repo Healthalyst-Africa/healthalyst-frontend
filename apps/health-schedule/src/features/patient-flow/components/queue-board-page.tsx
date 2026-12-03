@@ -1,15 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { CallPatientIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { DataTable } from "@healthalyst/ui/components/data-table";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
-import { ToolbarSelect } from "@healthalyst/ui/components/toolbar-select";
-import { EmptyReviewQueueIllustration } from "@healthalyst/ui/illustrations/empty-review-queue-illustration";
-import type { DataTableColumn } from "@healthalyst/ui/types/data-table";
+import { CallPatientIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { DataTable } from "@okrenahealth/ui/components/data-table";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
+import { ToolbarSelect } from "@okrenahealth/ui/components/toolbar-select";
+import { EmptyReviewQueueIllustration } from "@okrenahealth/ui/illustrations/empty-review-queue-illustration";
+import type { DataTableColumn } from "@okrenahealth/ui/types/data-table";
 import type { WorkspaceBranch } from "~/features/branch-selection/schemas/branch-schema";
 import { PatientFlowFrame } from "~/features/patient-flow/components/patient-flow-frame";
 import {

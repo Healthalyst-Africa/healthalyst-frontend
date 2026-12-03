@@ -3,13 +3,13 @@
 Shared NestJS Platform authentication contracts and browser transport. Each app
 owns its workflows, providers, query cache, and API address.
 
-| Public import                                      | Responsibility                                                          |
-| -------------------------------------------------- | ----------------------------------------------------------------------- |
-| `@healthalyst/platform-api/authentication-service` | Typed auth operations and identity types                                |
-| `@healthalyst/platform-api/http-client`            | Platform Axios instance, product client factory, local session clearing |
-| `@healthalyst/platform-api/api-error`              | Validated backend and transport errors                                  |
-| `@healthalyst/platform-api/config`                 | Public-request policy and session events                                |
-| `@healthalyst/platform-api/next-config`            | Fixed `/v1` transport rewrite for cookie-compatible environments        |
+| Public import                                       | Responsibility                                                          |
+| --------------------------------------------------- | ----------------------------------------------------------------------- |
+| `@okrenahealth/platform-api/authentication-service` | Typed auth operations and identity types                                |
+| `@okrenahealth/platform-api/http-client`            | Platform Axios instance, product client factory, local session clearing |
+| `@okrenahealth/platform-api/api-error`              | Validated backend and transport errors                                  |
+| `@okrenahealth/platform-api/config`                 | Public-request policy and session events                                |
+| `@okrenahealth/platform-api/next-config`            | Fixed `/v1` transport rewrite for cookie-compatible environments        |
 
 ```text
 src/

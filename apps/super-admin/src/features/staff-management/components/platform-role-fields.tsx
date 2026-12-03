@@ -1,5 +1,5 @@
-import { CheckboxField } from "@healthalyst/ui/components/checkbox-field";
-import { LabelledControlGroup } from "@healthalyst/ui/components/labelled-control-group";
+import { CheckboxField } from "@okrenahealth/ui/components/checkbox-field";
+import { LabelledControlGroup } from "@okrenahealth/ui/components/labelled-control-group";
 import {
   GRANTABLE_PLATFORM_ROLES,
   PLATFORM_ROLE_PRESENTATION,

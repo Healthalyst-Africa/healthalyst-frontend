@@ -6,9 +6,9 @@ export const IMPORT_RESTRICTIONS = {
   applicationIsolation: {
     group: [
       "**/apps/**",
-      "@healthalyst/organization",
-      "@healthalyst/health-schedule",
-      "@healthalyst/super-admin",
+      "@okrenahealth/organization",
+      "@okrenahealth/health-schedule",
+      "@okrenahealth/super-admin",
     ],
     message:
       "Applications are independent. Import a shared package instead of another application.",
@@ -24,17 +24,17 @@ export const IMPORT_RESTRICTIONS = {
       "@heroicons/*",
     ],
     message:
-      "Import icons from @healthalyst/icons. It owns the icon vendor and exports each icon under a semantic name.",
+      "Import icons from @okrenahealth/icons. It owns the icon vendor and exports each icon under a semantic name.",
   },
   sharedPrimitives: {
-    group: ["@healthalyst/ui/primitives/*"],
+    group: ["@okrenahealth/ui/primitives/*"],
     message:
-      "Applications never use shadcn primitives directly. Compose a dedicated component in packages/ui/src/components and import it from @healthalyst/ui/components.",
+      "Applications never use shadcn primitives directly. Compose a dedicated component in packages/ui/src/components and import it from @okrenahealth/ui/components.",
   },
   buttonPrimitive: {
-    group: ["@healthalyst/ui/primitives/button", "**/primitives/button"],
+    group: ["@okrenahealth/ui/primitives/button", "**/primitives/button"],
     message:
-      "Use ActionButton from @healthalyst/ui/components/action-button. Only ActionButton may use the button primitive.",
+      "Use ActionButton from @okrenahealth/ui/components/action-button. Only ActionButton may use the button primitive.",
   },
   contractLayers: {
     group: [

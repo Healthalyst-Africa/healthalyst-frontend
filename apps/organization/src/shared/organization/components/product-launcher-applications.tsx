@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { LockedIcon, UpcomingIcon } from "@healthalyst/icons";
-import type { LauncherApplication } from "@healthalyst/ui/components/application-launcher-grid";
+import { LockedIcon, UpcomingIcon } from "@okrenahealth/icons";
+import type { LauncherApplication } from "@okrenahealth/ui/components/application-launcher-grid";
 import { getProductApplicationAddresses } from "~/config/application-addresses";
 import {
   ORGANIZATION_PRODUCTS,

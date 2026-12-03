@@ -3,7 +3,7 @@
  * organisation data never goes into the browser's Cache Storage: it is
  * readable by anyone with the device and outlives sign-out. Offline data
  * belongs in the encrypted, per-person store planned for
- * `@healthalyst/offline`, not here.
+ * `@okrenahealth/offline`, not here.
  */
 
 /** Paths that reach an Okrena Health API, directly or through an app's proxy. */

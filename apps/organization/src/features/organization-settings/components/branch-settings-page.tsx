@@ -2,16 +2,16 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { PageBreadcrumbs } from "@healthalyst/ui/components/page-breadcrumbs";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
-import { EditIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { BrandLoader } from "@healthalyst/ui/components/brand-loader";
-import { CheckboxField } from "@healthalyst/ui/components/checkbox-field";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { StateNotice } from "@healthalyst/ui/components/notice-banner";
-import { TextField } from "@healthalyst/ui/components/text-field";
-import { PageNotFoundIllustration } from "@healthalyst/ui/illustrations/page-not-found-illustration";
+import { PageBreadcrumbs } from "@okrenahealth/ui/components/page-breadcrumbs";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
+import { EditIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { BrandLoader } from "@okrenahealth/ui/components/brand-loader";
+import { CheckboxField } from "@okrenahealth/ui/components/checkbox-field";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { StateNotice } from "@okrenahealth/ui/components/notice-banner";
+import { TextField } from "@okrenahealth/ui/components/text-field";
+import { PageNotFoundIllustration } from "@okrenahealth/ui/illustrations/page-not-found-illustration";
 import { BRAND_MARK_SOURCE } from "~/config/brand";
 import { ORGANIZATION_ROUTES } from "~/config/routes";
 import {

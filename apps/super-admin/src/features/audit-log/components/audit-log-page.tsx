@@ -1,20 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { IntegrityCheckIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { DataTable } from "@healthalyst/ui/components/data-table";
-import { FilterBar } from "@healthalyst/ui/components/filter-bar";
-import { HintText } from "@healthalyst/ui/components/hint-text";
+import { IntegrityCheckIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { DataTable } from "@okrenahealth/ui/components/data-table";
+import { FilterBar } from "@okrenahealth/ui/components/filter-bar";
+import { HintText } from "@okrenahealth/ui/components/hint-text";
 import {
   NoticeBanner,
   StateNotice,
-} from "@healthalyst/ui/components/notice-banner";
-import { SectionHeading } from "@healthalyst/ui/components/section-heading";
-import { TextField } from "@healthalyst/ui/components/text-field";
-import { EmptySearchIllustration } from "@healthalyst/ui/illustrations/empty-search-illustration";
-import type { DataTableColumn } from "@healthalyst/ui/types/data-table";
-import { ScrollRegion } from "@healthalyst/ui/components/scroll-region";
+} from "@okrenahealth/ui/components/notice-banner";
+import { SectionHeading } from "@okrenahealth/ui/components/section-heading";
+import { TextField } from "@okrenahealth/ui/components/text-field";
+import { EmptySearchIllustration } from "@okrenahealth/ui/illustrations/empty-search-illustration";
+import type { DataTableColumn } from "@okrenahealth/ui/types/data-table";
+import { ScrollRegion } from "@okrenahealth/ui/components/scroll-region";
 import { AuditEventSheet } from "~/features/audit-log/components/audit-event-sheet";
 import {
   AUDIT_ACTOR_TYPE_LABELS,

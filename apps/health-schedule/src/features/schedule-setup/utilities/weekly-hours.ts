@@ -1,4 +1,4 @@
-import type { WeeklyHoursDay } from "@healthalyst/ui/components/weekly-hours-editor";
+import type { WeeklyHoursDay } from "@okrenahealth/ui/components/weekly-hours-editor";
 import { WEEKDAY_NAMES } from "~/features/schedule-setup/config/schedule-setup";
 import type { AvailabilityRule } from "~/features/schedule-setup/schemas/schedule-response-schemas";
 import { describeTimeOfDay } from "~/shared/time/branch-time";

@@ -2,18 +2,18 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { InviteIcon, SearchIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { DataTable } from "@healthalyst/ui/components/data-table";
+import { InviteIcon, SearchIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { DataTable } from "@okrenahealth/ui/components/data-table";
 import {
   NoticeBanner,
   StateNotice,
-} from "@healthalyst/ui/components/notice-banner";
-import { PageBreadcrumbs } from "@healthalyst/ui/components/page-breadcrumbs";
-import { SectionHeading } from "@healthalyst/ui/components/section-heading";
-import { EmptyOrganizationsIllustration } from "@healthalyst/ui/illustrations/empty-organizations-illustration";
-import { EmptySearchIllustration } from "@healthalyst/ui/illustrations/empty-search-illustration";
-import type { DataTableColumn } from "@healthalyst/ui/types/data-table";
+} from "@okrenahealth/ui/components/notice-banner";
+import { PageBreadcrumbs } from "@okrenahealth/ui/components/page-breadcrumbs";
+import { SectionHeading } from "@okrenahealth/ui/components/section-heading";
+import { EmptyOrganizationsIllustration } from "@okrenahealth/ui/illustrations/empty-organizations-illustration";
+import { EmptySearchIllustration } from "@okrenahealth/ui/illustrations/empty-search-illustration";
+import type { DataTableColumn } from "@okrenahealth/ui/types/data-table";
 import { ORGANIZATION_ROUTES } from "~/config/routes";
 import { OrganizationSettingsFrame } from "~/features/organization-settings/components/organization-settings-frame";
 import { FindPartnerSheet } from "~/features/partner-network/components/find-partner-sheet";

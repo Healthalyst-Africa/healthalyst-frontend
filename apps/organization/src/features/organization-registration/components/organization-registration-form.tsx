@@ -1,15 +1,15 @@
 "use client";
 
 import { useOrganizationRegistrationWorkflow } from "~/features/organization-registration/hooks/use-organization-registration-workflow";
-import { ChevronLeftIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { DynamicFormFields } from "@healthalyst/ui/components/dynamic-form-fields";
-import { replaceFormField } from "@healthalyst/ui/forms/form-definition";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { FormMessage } from "@healthalyst/ui/components/form-message";
-import { cn } from "@healthalyst/ui/lib/utilities";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
-import { getOrganizationRegistrationSiteKey } from "@healthalyst/config/environment";
+import { ChevronLeftIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { DynamicFormFields } from "@okrenahealth/ui/components/dynamic-form-fields";
+import { replaceFormField } from "@okrenahealth/ui/forms/form-definition";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { FormMessage } from "@okrenahealth/ui/components/form-message";
+import { cn } from "@okrenahealth/ui/lib/utilities";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
+import { getOrganizationRegistrationSiteKey } from "@okrenahealth/config/environment";
 import { useCenteredRegistrationView } from "~/components/ui/organization-registration-layout";
 import RegistrationConfirmation from "~/features/organization-registration/components/registration-confirmation";
 import TurnstileChallenge from "~/features/organization-registration/components/turnstile-challenge";

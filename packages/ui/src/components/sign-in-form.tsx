@@ -1,11 +1,11 @@
 "use client";
 
 import type { FormEvent, ReactNode, Ref } from "react";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { FormMessage } from "@healthalyst/ui/components/form-message";
-import { OneTimeCodeField } from "@healthalyst/ui/components/one-time-code-field";
-import { TextField } from "@healthalyst/ui/components/text-field";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { FormMessage } from "@okrenahealth/ui/components/form-message";
+import { OneTimeCodeField } from "@okrenahealth/ui/components/one-time-code-field";
+import { TextField } from "@okrenahealth/ui/components/text-field";
 
 type SignInFormStage =
   | { kind: "password" }

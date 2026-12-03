@@ -1,12 +1,12 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { FeedbackDialog } from "@healthalyst/ui/components/feedback-dialog";
-import { FormMessage } from "@healthalyst/ui/components/form-message";
-import { TextField } from "@healthalyst/ui/components/text-field";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { FeedbackDialog } from "@okrenahealth/ui/components/feedback-dialog";
+import { FormMessage } from "@okrenahealth/ui/components/form-message";
+import { TextField } from "@okrenahealth/ui/components/text-field";
 import {
   CURRENT_PASSWORD_MAXIMUM_LENGTH,
   INVALID_CURRENT_PASSWORD_ERROR_CODE,

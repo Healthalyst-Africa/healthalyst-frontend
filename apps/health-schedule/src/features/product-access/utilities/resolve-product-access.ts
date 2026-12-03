@@ -1,4 +1,4 @@
-import type { PlatformSession } from "@healthalyst/platform-api/authentication-service";
+import type { PlatformSession } from "@okrenahealth/platform-api/authentication-service";
 import {
   APPLICATION_IN_PROGRESS_STATUSES,
   APPLICATION_IN_REVIEW_STATUSES,

@@ -7,6 +7,6 @@ import { withSerwist } from "@serwist/turbopack";
  * @param {import("next").NextConfig} nextConfiguration
  * @returns {import("next").NextConfig}
  */
-export function withHealthAlystPwa(nextConfiguration) {
+export function withOkrenaHealthPwa(nextConfiguration) {
   return withSerwist(nextConfiguration);
 }

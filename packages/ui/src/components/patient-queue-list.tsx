@@ -1,8 +1,11 @@
 "use client";
 
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { cn } from "@healthalyst/ui/lib/utilities";
-import type { StatusIcon, StatusTone } from "@healthalyst/ui/types/status-tone";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { cn } from "@okrenahealth/ui/lib/utilities";
+import type {
+  StatusIcon,
+  StatusTone,
+} from "@okrenahealth/ui/types/status-tone";
 
 type PatientQueueFact = {
   /** A small icon that stands for the fact, such as a clock for the wait. */

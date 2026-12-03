@@ -11,13 +11,13 @@ import {
   type ReactNode,
 } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
 import {
   restorePlatformSession,
   type PlatformSession,
-} from "@healthalyst/platform-api/authentication-service";
-import { PLATFORM_SESSION_SIGNALS } from "@healthalyst/platform-api/config";
-import { clearPlatformSession as clearPlatformAccessCredential } from "@healthalyst/platform-api/http-client";
+} from "@okrenahealth/platform-api/authentication-service";
+import { PLATFORM_SESSION_SIGNALS } from "@okrenahealth/platform-api/config";
+import { clearPlatformSession as clearPlatformAccessCredential } from "@okrenahealth/platform-api/http-client";
 
 type PlatformSessionContextValue = {
   platformSession: PlatformSession | null;

@@ -97,7 +97,7 @@ function createRuntimeCaching(policy: CachingPolicy): RuntimeCaching[] {
   }));
 }
 
-export type HealthAlystServiceWorkerOptions = CachingPolicy & {
+export type OkrenaHealthServiceWorkerOptions = CachingPolicy & {
   /** Shown for a page that cannot load offline, such as `/offline`. */
   offlinePagePath: string;
 };
@@ -107,10 +107,10 @@ export type HealthAlystServiceWorkerOptions = CachingPolicy & {
  * person chooses to update, so it never reloads a page in the middle of a
  * form; the app shows the prompt.
  */
-export function startHealthAlystServiceWorker({
+export function startOkrenaHealthServiceWorker({
   offlinePagePath,
   keepPagesForOffline,
-}: HealthAlystServiceWorkerOptions): void {
+}: OkrenaHealthServiceWorkerOptions): void {
   const serwist = new Serwist({
     precacheEntries: self.__SW_MANIFEST,
     precacheOptions: { cleanupOutdatedCaches: true },

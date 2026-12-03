@@ -1,16 +1,16 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { CheckboxField } from "@healthalyst/ui/components/checkbox-field";
-import { DetailSheet } from "@healthalyst/ui/components/detail-sheet";
-import { FeedbackDialog } from "@healthalyst/ui/components/feedback-dialog";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
-import { SummaryDetailList } from "@healthalyst/ui/components/review-summary";
-import { StatusLabel } from "@healthalyst/ui/components/status-label";
-import { StepUpDialog } from "@healthalyst/ui/components/step-up-dialog";
-import { TextAreaField } from "@healthalyst/ui/components/text-area-field";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { CheckboxField } from "@okrenahealth/ui/components/checkbox-field";
+import { DetailSheet } from "@okrenahealth/ui/components/detail-sheet";
+import { FeedbackDialog } from "@okrenahealth/ui/components/feedback-dialog";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
+import { SummaryDetailList } from "@okrenahealth/ui/components/review-summary";
+import { StatusLabel } from "@okrenahealth/ui/components/status-label";
+import { StepUpDialog } from "@okrenahealth/ui/components/step-up-dialog";
+import { TextAreaField } from "@okrenahealth/ui/components/text-area-field";
 import { STAFF_AUTHENTICATOR_CONFIGURATION } from "~/features/staff-auth/config/staff-sign-in";
 import { useStepUpProtection } from "~/features/staff-auth/hooks/use-step-up-protection";
 import type { StaffIdentity } from "~/features/staff-auth/types/staff-identity";

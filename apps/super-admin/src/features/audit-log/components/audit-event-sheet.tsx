@@ -1,11 +1,11 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { DetailSheet } from "@healthalyst/ui/components/detail-sheet";
-import { HintText } from "@healthalyst/ui/components/hint-text";
-import { SummaryDetailList } from "@healthalyst/ui/components/review-summary";
-import { StatusLabel } from "@healthalyst/ui/components/status-label";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { DetailSheet } from "@okrenahealth/ui/components/detail-sheet";
+import { HintText } from "@okrenahealth/ui/components/hint-text";
+import { SummaryDetailList } from "@okrenahealth/ui/components/review-summary";
+import { StatusLabel } from "@okrenahealth/ui/components/status-label";
 import {
   AUDIT_ACTOR_TYPE_LABELS,
   AUDIT_DATE_TIME_FORMATTER,

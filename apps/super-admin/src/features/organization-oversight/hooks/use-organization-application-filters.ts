@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { FilterBarProperties } from "@healthalyst/ui/types/filter-bar";
+import type { FilterBarProperties } from "@okrenahealth/ui/types/filter-bar";
 import {
   APPLICATION_STATUS_FILTER_OPTIONS,
   ORGANIZATION_TYPE_FILTER_OPTIONS,

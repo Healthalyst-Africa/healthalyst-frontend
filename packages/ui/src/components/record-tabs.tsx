@@ -6,8 +6,8 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@healthalyst/ui/primitives/tabs";
-import { cn } from "@healthalyst/ui/lib/utilities";
+} from "@okrenahealth/ui/primitives/tabs";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 type RecordTab = {
   value: string;

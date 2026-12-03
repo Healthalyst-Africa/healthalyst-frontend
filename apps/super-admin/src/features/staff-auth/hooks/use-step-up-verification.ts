@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
-import { verifyStepUpCode } from "@healthalyst/platform-api/authentication-service";
-import type { StepUpMethod } from "@healthalyst/ui/components/step-up-dialog";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
+import { verifyStepUpCode } from "@okrenahealth/platform-api/authentication-service";
+import type { StepUpMethod } from "@okrenahealth/ui/components/step-up-dialog";
 import {
   staffAuthenticatorCodeSchema,
   staffRecoveryCodeSchema,

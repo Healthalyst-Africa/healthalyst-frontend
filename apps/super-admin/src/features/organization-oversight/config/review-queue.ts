@@ -1,6 +1,6 @@
-import type { DataTableColumn } from "@healthalyst/ui/types/data-table";
-import type { FilterBarOption } from "@healthalyst/ui/types/filter-bar";
-import type { StatusPresentation } from "@healthalyst/ui/types/status-tone";
+import type { DataTableColumn } from "@okrenahealth/ui/types/data-table";
+import type { FilterBarOption } from "@okrenahealth/ui/types/filter-bar";
+import type { StatusPresentation } from "@okrenahealth/ui/types/status-tone";
 import {
   APPLICATION_DATE_FORMATTER,
   APPLICATION_STATUS_PRESENTATION,
@@ -21,7 +21,7 @@ import {
   UnderReviewIcon,
   UploadDocumentIcon,
   VirusFoundIcon,
-} from "@healthalyst/icons";
+} from "@okrenahealth/icons";
 
 /** The address query parameter that holds the application open for review. */
 export const REVIEW_APPLICATION_QUERY_PARAMETER = "application";

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
 import {
   Dialog,
   DialogContent,
@@ -9,10 +9,10 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@healthalyst/ui/primitives/dialog";
-import { ActionFailedIllustration } from "@healthalyst/ui/illustrations/action-failed-illustration";
-import { AttentionNeededIllustration } from "@healthalyst/ui/illustrations/attention-needed-illustration";
-import { DocumentsCompleteIllustration } from "@healthalyst/ui/illustrations/documents-complete-illustration";
+} from "@okrenahealth/ui/primitives/dialog";
+import { ActionFailedIllustration } from "@okrenahealth/ui/illustrations/action-failed-illustration";
+import { AttentionNeededIllustration } from "@okrenahealth/ui/illustrations/attention-needed-illustration";
+import { DocumentsCompleteIllustration } from "@okrenahealth/ui/illustrations/documents-complete-illustration";
 
 type FeedbackDialogTone = "success" | "error" | "warning" | "information";
 
@@ -41,7 +41,7 @@ type FeedbackDialogProperties = {
   primaryAction?: FeedbackDialogAction;
   /** An optional alternative, such as "Close" beside "Try again". */
   secondaryAction?: FeedbackDialogAction;
-  /** Replaces the tone's illustration, from `@healthalyst/ui/illustrations/*`. */
+  /** Replaces the tone's illustration, from `@okrenahealth/ui/illustrations/*`. */
   illustration?: ReactNode;
 };
 

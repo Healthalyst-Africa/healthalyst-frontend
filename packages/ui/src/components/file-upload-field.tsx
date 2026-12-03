@@ -1,24 +1,24 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
-import { DeleteIcon, LoaderIcon, ReplaceFileIcon } from "@healthalyst/icons";
+import { DeleteIcon, LoaderIcon, ReplaceFileIcon } from "@okrenahealth/icons";
 import {
   FileName,
   FileStatusText,
   FileTile,
-} from "@healthalyst/ui/components/file-display/file-display";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { FieldLabelText } from "@healthalyst/ui/components/forms/field-label-text";
-import { HintText } from "@healthalyst/ui/components/hint-text";
+} from "@okrenahealth/ui/components/file-display/file-display";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { FieldLabelText } from "@okrenahealth/ui/components/forms/field-label-text";
+import { HintText } from "@okrenahealth/ui/components/hint-text";
 import {
   Dropzone,
   useDropzoneState,
   useFilePicker,
   type FileRejection,
-} from "@healthalyst/ui/primitives/dropzone";
-import { formatFileSize } from "@healthalyst/ui/lib/file-size";
-import { cn } from "@healthalyst/ui/lib/utilities";
-import type { StatusTone } from "@healthalyst/ui/types/status-tone";
+} from "@okrenahealth/ui/primitives/dropzone";
+import { formatFileSize } from "@okrenahealth/ui/lib/file-size";
+import { cn } from "@okrenahealth/ui/lib/utilities";
+import type { StatusTone } from "@okrenahealth/ui/types/status-tone";
 
 type FileUploadFieldItem = {
   identifier: string;
@@ -59,7 +59,7 @@ type FileUploadFieldProperties = {
   disabled?: boolean;
   /** An error from the application, such as a failed upload. */
   error?: string;
-  /** A decorative illustration from `@healthalyst/ui/illustrations/*`. */
+  /** A decorative illustration from `@okrenahealth/ui/illustrations/*`. */
   illustration?: ReactNode;
   onFileAccepted: (file: File) => void;
   /** Called when a dropped or chosen file is refused, after the field shows why. */

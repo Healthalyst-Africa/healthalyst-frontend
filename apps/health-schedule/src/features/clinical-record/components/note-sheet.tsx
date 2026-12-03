@@ -3,16 +3,16 @@
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { EditIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { DetailSheet } from "@healthalyst/ui/components/detail-sheet";
-import { ExpandableSection } from "@healthalyst/ui/components/expandable-section";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
-import { SectionHeading } from "@healthalyst/ui/components/section-heading";
-import { StatusLabel } from "@healthalyst/ui/components/status-label";
-import { TextAreaField } from "@healthalyst/ui/components/text-area-field";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
+import { EditIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { DetailSheet } from "@okrenahealth/ui/components/detail-sheet";
+import { ExpandableSection } from "@okrenahealth/ui/components/expandable-section";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
+import { SectionHeading } from "@okrenahealth/ui/components/section-heading";
+import { StatusLabel } from "@okrenahealth/ui/components/status-label";
+import { TextAreaField } from "@okrenahealth/ui/components/text-area-field";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
 import {
   CLINICAL_RECORD_LIMITS as LIMITS,
   NOTE_STATUS_PRESENTATION,

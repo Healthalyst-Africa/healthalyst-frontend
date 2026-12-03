@@ -1,4 +1,4 @@
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
 import type { z } from "zod";
 import {
   BRANCH_CAPABILITY_OPTIONS,

@@ -3,15 +3,15 @@
 import { useEffect, useMemo, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { DetailSheet } from "@healthalyst/ui/components/detail-sheet";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { FormMessage } from "@healthalyst/ui/components/form-message";
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
-import { SelectField } from "@healthalyst/ui/components/select-field";
-import { TextAreaField } from "@healthalyst/ui/components/text-area-field";
-import { TextField } from "@healthalyst/ui/components/text-field";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { DetailSheet } from "@okrenahealth/ui/components/detail-sheet";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { FormMessage } from "@okrenahealth/ui/components/form-message";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
+import { SelectField } from "@okrenahealth/ui/components/select-field";
+import { TextAreaField } from "@okrenahealth/ui/components/text-area-field";
+import { TextField } from "@okrenahealth/ui/components/text-field";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
 import { CLINICAL_RECORD_LIMITS as LIMITS } from "~/features/clinical-record/config/clinical-record";
 import {
   useNoteActions,

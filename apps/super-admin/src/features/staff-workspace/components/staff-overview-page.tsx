@@ -1,7 +1,7 @@
 "use client";
 
-import { MetricSummary } from "@healthalyst/ui/components/metric-summary";
-import { SectionHeading } from "@healthalyst/ui/components/section-heading";
+import { MetricSummary } from "@okrenahealth/ui/components/metric-summary";
+import { SectionHeading } from "@okrenahealth/ui/components/section-heading";
 import { useStaffSession } from "~/infrastructure/auth/staff-session-provider";
 import { useStaffOverview } from "~/features/staff-workspace/hooks/use-staff-overview";
 import { WORKSPACE_OVERVIEW_CONFIGURATION } from "~/features/staff-workspace/config/workspace-overview";

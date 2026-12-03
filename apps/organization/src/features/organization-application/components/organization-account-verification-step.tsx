@@ -1,17 +1,17 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { StepNavigation } from "@healthalyst/ui/components/step-navigation";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { FormMessage } from "@healthalyst/ui/components/form-message";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { StepNavigation } from "@okrenahealth/ui/components/step-navigation";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { FormMessage } from "@okrenahealth/ui/components/form-message";
 import {
   NoticeBanner,
   StateNotice,
-} from "@healthalyst/ui/components/notice-banner";
-import { DocumentsCompleteIllustration } from "@healthalyst/ui/illustrations/documents-complete-illustration";
-import { TextField } from "@healthalyst/ui/components/text-field";
-import type { PlatformSession } from "@healthalyst/platform-api/authentication-service";
+} from "@okrenahealth/ui/components/notice-banner";
+import { DocumentsCompleteIllustration } from "@okrenahealth/ui/illustrations/documents-complete-illustration";
+import { TextField } from "@okrenahealth/ui/components/text-field";
+import type { PlatformSession } from "@okrenahealth/platform-api/authentication-service";
 import {
   usePhoneVerificationCodeMutation,
   usePhoneVerificationMutation,

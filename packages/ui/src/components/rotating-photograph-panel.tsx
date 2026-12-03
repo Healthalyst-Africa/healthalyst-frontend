@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { PauseIcon, PlayIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { PauseIcon, PlayIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 import type { RotatingPhotographPanelProperties } from "../types/photograph-panel";
 export type { RotatingPhotographSlide } from "../types/photograph-panel";

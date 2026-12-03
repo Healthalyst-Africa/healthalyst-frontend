@@ -4,8 +4,8 @@ import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { TextAreaField } from "@healthalyst/ui/components/text-area-field";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { TextAreaField } from "@okrenahealth/ui/components/text-area-field";
 
 type ReasonFormValues = { reason: string };
 

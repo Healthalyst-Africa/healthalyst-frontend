@@ -1,14 +1,14 @@
 "use client";
 
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { ChevronRightIcon } from "@healthalyst/icons";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { DynamicFormFields } from "@healthalyst/ui/components/dynamic-form-fields";
-import { FormMessage } from "@healthalyst/ui/components/form-message";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { ChevronRightIcon } from "@okrenahealth/icons";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { DynamicFormFields } from "@okrenahealth/ui/components/dynamic-form-fields";
+import { FormMessage } from "@okrenahealth/ui/components/form-message";
 import {
   NoticeBanner,
   StateNotice,
-} from "@healthalyst/ui/components/notice-banner";
+} from "@okrenahealth/ui/components/notice-banner";
 import { createOrganizationOnboardingFormDefinition } from "~/features/organization-application/config/organization-onboarding-form";
 import { useOrganizationOnboardingForm } from "~/features/organization-application/hooks/use-organization-onboarding-form";
 import {

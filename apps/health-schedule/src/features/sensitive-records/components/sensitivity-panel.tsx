@@ -4,15 +4,15 @@ import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { AddIcon, DeleteIcon, LockedIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { ActionMenu } from "@healthalyst/ui/components/action-menu";
-import { ChoiceCardGroup } from "@healthalyst/ui/components/choice-card-group";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
-import { TextAreaField } from "@healthalyst/ui/components/text-area-field";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
+import { AddIcon, DeleteIcon, LockedIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { ActionMenu } from "@okrenahealth/ui/components/action-menu";
+import { ChoiceCardGroup } from "@okrenahealth/ui/components/choice-card-group";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
+import { TextAreaField } from "@okrenahealth/ui/components/text-area-field";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
 import {
   SENSITIVE_RECORD_LIMITS as LIMITS,
   SENSITIVE_RECORD_PERMISSIONS,

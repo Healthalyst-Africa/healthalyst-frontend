@@ -9,7 +9,7 @@ import {
   type ReactNode,
   type SetStateAction,
 } from "react";
-import { SplitPanelLayout } from "@healthalyst/ui/components/split-panel-layout";
+import { SplitPanelLayout } from "@okrenahealth/ui/components/split-panel-layout";
 import OkrenaHealthBrand from "~/components/ui/okrena-health-brand";
 import OnboardingHeroPanel from "~/components/ui/onboarding-hero-panel";
 

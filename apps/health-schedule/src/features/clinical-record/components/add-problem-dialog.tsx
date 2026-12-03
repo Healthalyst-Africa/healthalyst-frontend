@@ -3,15 +3,15 @@
 import { useEffect, useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ChoiceCardGroup } from "@healthalyst/ui/components/choice-card-group";
-import { DatePickerField } from "@healthalyst/ui/components/date-picker-field";
-import { FieldLabelText } from "@healthalyst/ui/components/forms/field-label-text";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
-import { SearchField } from "@healthalyst/ui/components/search-field";
-import { TextAreaField } from "@healthalyst/ui/components/text-area-field";
-import { TextField } from "@healthalyst/ui/components/text-field";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
+import { ChoiceCardGroup } from "@okrenahealth/ui/components/choice-card-group";
+import { DatePickerField } from "@okrenahealth/ui/components/date-picker-field";
+import { FieldLabelText } from "@okrenahealth/ui/components/forms/field-label-text";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
+import { SearchField } from "@okrenahealth/ui/components/search-field";
+import { TextAreaField } from "@okrenahealth/ui/components/text-area-field";
+import { TextField } from "@okrenahealth/ui/components/text-field";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
 import { CLINICAL_RECORD_LIMITS as LIMITS } from "~/features/clinical-record/config/clinical-record";
 import {
   useDiagnosisSearch,

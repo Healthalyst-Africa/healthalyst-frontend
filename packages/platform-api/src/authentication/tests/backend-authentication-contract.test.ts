@@ -56,7 +56,7 @@ function createSessionResponse() {
 
 beforeAll(() => {
   mockUtilities.stubGlobal("window", new EventTarget());
-  mockUtilities.stubEnv("NEXT_PUBLIC_HEALTHALYST_PLATFORM_API_URL", "/");
+  mockUtilities.stubEnv("NEXT_PUBLIC_OKRENA_HEALTH_PLATFORM_API_URL", "/");
 });
 
 afterEach(() => {

@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { TextAreaField } from "@healthalyst/ui/components/text-area-field";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { TextAreaField } from "@okrenahealth/ui/components/text-area-field";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
 import { LEFT_REASON_MAXIMUM_LENGTH } from "~/features/patient-flow/config/patient-flow";
 import type { useQueueActions } from "~/features/patient-flow/hooks/use-patient-flow";
 import type { QueueEntry } from "~/features/patient-flow/schemas/patient-flow-response-schemas";

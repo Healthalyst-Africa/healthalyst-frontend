@@ -3,14 +3,14 @@
 import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
-import { FileUploadField } from "@healthalyst/ui/components/file-upload-field";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { SelectField } from "@healthalyst/ui/components/select-field";
-import { TextField } from "@healthalyst/ui/components/text-field";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
-import { formatFileSize } from "@healthalyst/ui/lib/file-size";
-import { DocumentDropIllustration } from "@healthalyst/ui/illustrations/document-drop-illustration";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
+import { FileUploadField } from "@okrenahealth/ui/components/file-upload-field";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { SelectField } from "@okrenahealth/ui/components/select-field";
+import { TextField } from "@okrenahealth/ui/components/text-field";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
+import { formatFileSize } from "@okrenahealth/ui/lib/file-size";
+import { DocumentDropIllustration } from "@okrenahealth/ui/illustrations/document-drop-illustration";
 import {
   DOCUMENT_ACCEPTED_FILES,
   DOCUMENT_CATEGORY_OPTIONS,

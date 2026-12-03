@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeNewPassword } from "@healthalyst/ui/forms/new-password-feedback";
+import { describeNewPassword } from "@okrenahealth/ui/forms/new-password-feedback";
 import { PASSWORD_LIMITS } from "~/features/authentication/config/authentication-limits";
 
 const LONG_PASSWORD = "correct horse battery";

@@ -32,24 +32,24 @@ importers:
       '@date-fns/tz':
         specifier: ^1.5.0
         version: 1.5.0
-      '@healthalyst/config':
-        specifier: workspace:*
-        version: link:../../packages/config
-      '@healthalyst/icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@healthalyst/platform-api':
-        specifier: workspace:*
-        version: link:../../packages/platform-api
-      '@healthalyst/pwa':
-        specifier: workspace:*
-        version: link:../../packages/pwa
-      '@healthalyst/ui':
-        specifier: workspace:*
-        version: link:../../packages/ui
       '@hookform/resolvers':
         specifier: ^7.0.7
         version: 7.0.7(ajv@8.20.0)(react-hook-form@7.92.0(@types/react@19.3.0)(react@19.3.1))(zod@4.6.7)
+      '@okrenahealth/config':
+        specifier: workspace:*
+        version: link:../../packages/config
+      '@okrenahealth/icons':
+        specifier: workspace:*
+        version: link:../../packages/icons
+      '@okrenahealth/platform-api':
+        specifier: workspace:*
+        version: link:../../packages/platform-api
+      '@okrenahealth/pwa':
+        specifier: workspace:*
+        version: link:../../packages/pwa
+      '@okrenahealth/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@tanstack/react-query':
         specifier: ^5.108.0
         version: 5.108.0(@types/react@19.3.0)(react@19.3.1)
@@ -75,10 +75,10 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@healthalyst/eslint-config':
+      '@okrenahealth/eslint-config':
         specifier: workspace:*
         version: link:../../packages/eslint-config
-      '@healthalyst/typescript-config':
+      '@okrenahealth/typescript-config':
         specifier: workspace:*
         version: link:../../packages/typescript-config
       '@types/node':
@@ -117,19 +117,19 @@ importers:
 
   apps/organization:
     dependencies:
-      '@healthalyst/config':
+      '@okrenahealth/config':
         specifier: workspace:*
         version: link:../../packages/config
-      '@healthalyst/icons':
+      '@okrenahealth/icons':
         specifier: workspace:*
         version: link:../../packages/icons
-      '@healthalyst/platform-api':
+      '@okrenahealth/platform-api':
         specifier: workspace:*
         version: link:../../packages/platform-api
-      '@healthalyst/pwa':
+      '@okrenahealth/pwa':
         specifier: workspace:*
         version: link:../../packages/pwa
-      '@healthalyst/ui':
+      '@okrenahealth/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@tanstack/react-query':
@@ -151,10 +151,10 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@healthalyst/eslint-config':
+      '@okrenahealth/eslint-config':
         specifier: workspace:*
         version: link:../../packages/eslint-config
-      '@healthalyst/typescript-config':
+      '@okrenahealth/typescript-config':
         specifier: workspace:*
         version: link:../../packages/typescript-config
       '@types/node':
@@ -193,16 +193,16 @@ importers:
 
   apps/super-admin:
     dependencies:
-      '@healthalyst/icons':
+      '@okrenahealth/icons':
         specifier: workspace:*
         version: link:../../packages/icons
-      '@healthalyst/platform-api':
+      '@okrenahealth/platform-api':
         specifier: workspace:*
         version: link:../../packages/platform-api
-      '@healthalyst/pwa':
+      '@okrenahealth/pwa':
         specifier: workspace:*
         version: link:../../packages/pwa
-      '@healthalyst/ui':
+      '@okrenahealth/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@tanstack/react-query':
@@ -221,10 +221,10 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@healthalyst/eslint-config':
+      '@okrenahealth/eslint-config':
         specifier: workspace:*
         version: link:../../packages/eslint-config
-      '@healthalyst/typescript-config':
+      '@okrenahealth/typescript-config':
         specifier: workspace:*
         version: link:../../packages/typescript-config
       '@types/node':
@@ -267,10 +267,10 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@healthalyst/eslint-config':
+      '@okrenahealth/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
-      '@healthalyst/typescript-config':
+      '@okrenahealth/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
       '@types/node':
@@ -316,10 +316,10 @@ importers:
         specifier: '>=18.2.0'
         version: 19.3.1
     devDependencies:
-      '@healthalyst/eslint-config':
+      '@okrenahealth/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
-      '@healthalyst/typescript-config':
+      '@okrenahealth/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
       '@types/react':
@@ -334,7 +334,7 @@ importers:
 
   packages/platform-api:
     dependencies:
-      '@healthalyst/config':
+      '@okrenahealth/config':
         specifier: workspace:*
         version: link:../config
       axios:
@@ -344,10 +344,10 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@healthalyst/eslint-config':
+      '@okrenahealth/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
-      '@healthalyst/typescript-config':
+      '@okrenahealth/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
       '@types/node':
@@ -378,10 +378,10 @@ importers:
         specifier: ^9.5.15
         version: 9.5.15(browserslist@4.29.3)(typescript@5.9.3)
     devDependencies:
-      '@healthalyst/eslint-config':
+      '@okrenahealth/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
-      '@healthalyst/typescript-config':
+      '@okrenahealth/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
       '@types/node':
@@ -410,7 +410,7 @@ importers:
 
   packages/ui:
     dependencies:
-      '@healthalyst/icons':
+      '@okrenahealth/icons':
         specifier: workspace:*
         version: link:../icons
       '@radix-ui/react-accordion':
@@ -492,10 +492,10 @@ importers:
         specifier: ^3.7.0
         version: 3.7.0
     devDependencies:
-      '@healthalyst/eslint-config':
+      '@okrenahealth/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
-      '@healthalyst/typescript-config':
+      '@okrenahealth/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
       '@types/react':

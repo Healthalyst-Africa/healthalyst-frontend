@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { replaceFormField } from "@healthalyst/ui/forms/form-definition";
+import { replaceFormField } from "@okrenahealth/ui/forms/form-definition";
 import { contactFormDefinition } from "~/features/organization-registration/config/organization-registration-form-definition";
 import { registrationSchema } from "~/features/organization-registration/schemas/organization-registration-schema";
 import { LOCAL_GOVERNMENT_AREA_CONFIGURATION } from "~/shared/organization/config/local-government-areas";

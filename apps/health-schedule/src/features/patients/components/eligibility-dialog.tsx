@@ -3,11 +3,11 @@
 import { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ChoiceCardGroup } from "@healthalyst/ui/components/choice-card-group";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { TextAreaField } from "@healthalyst/ui/components/text-area-field";
-import { TextField } from "@healthalyst/ui/components/text-field";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
+import { ChoiceCardGroup } from "@okrenahealth/ui/components/choice-card-group";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { TextAreaField } from "@okrenahealth/ui/components/text-area-field";
+import { TextField } from "@okrenahealth/ui/components/text-field";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
 import {
   ELIGIBILITY_PRESENTATION,
   ELIGIBILITY_RESULT_OPTIONS,

@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { CheckboxField } from "@healthalyst/ui/components/checkbox-field";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
-import { StatusLabel } from "@healthalyst/ui/components/status-label";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { CheckboxField } from "@okrenahealth/ui/components/checkbox-field";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
+import { StatusLabel } from "@okrenahealth/ui/components/status-label";
 import {
   DUPLICATE_CHECK_DELAY_MILLISECONDS,
   DUPLICATE_SCORES,

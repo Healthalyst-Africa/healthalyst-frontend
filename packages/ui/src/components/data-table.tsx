@@ -1,9 +1,9 @@
 "use client";
 
-import { ChevronRightIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { Card, CardContent } from "@healthalyst/ui/primitives/card";
-import { Skeleton } from "@healthalyst/ui/primitives/skeleton";
+import { ChevronRightIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { Card, CardContent } from "@okrenahealth/ui/primitives/card";
+import { Skeleton } from "@okrenahealth/ui/primitives/skeleton";
 import {
   Table,
   TableBody,
@@ -11,9 +11,9 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@healthalyst/ui/primitives/table";
-import { cn } from "@healthalyst/ui/lib/utilities";
-import type { DataTableProperties } from "@healthalyst/ui/types/data-table";
+} from "@okrenahealth/ui/primitives/table";
+import { cn } from "@okrenahealth/ui/lib/utilities";
+import type { DataTableProperties } from "@okrenahealth/ui/types/data-table";
 import { DataTableCardList } from "./data-table/data-table-card-list";
 import { DataTableCellContent } from "./data-table/data-table-cell-content";
 import { DataTableMessage } from "./data-table/data-table-message";

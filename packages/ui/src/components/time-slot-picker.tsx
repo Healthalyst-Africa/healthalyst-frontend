@@ -1,16 +1,16 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ChevronLeftIcon, ChevronRightIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { HintText } from "@healthalyst/ui/components/hint-text";
-import { LoadingPlaceholder } from "@healthalyst/ui/components/loading-placeholder";
-import { cn } from "@healthalyst/ui/lib/utilities";
-import { FieldLegend, FieldSet } from "@healthalyst/ui/primitives/field";
+import { ChevronLeftIcon, ChevronRightIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { HintText } from "@okrenahealth/ui/components/hint-text";
+import { LoadingPlaceholder } from "@okrenahealth/ui/components/loading-placeholder";
+import { cn } from "@okrenahealth/ui/lib/utilities";
+import { FieldLegend, FieldSet } from "@okrenahealth/ui/primitives/field";
 import {
   RadioGroup,
   RadioGroupItem,
-} from "@healthalyst/ui/primitives/radio-group";
+} from "@okrenahealth/ui/primitives/radio-group";
 
 type TimeSlotDay = {
   /** Such as `2026-11-23`. */

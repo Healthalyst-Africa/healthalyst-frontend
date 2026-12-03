@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import type { PlatformSession } from "@healthalyst/platform-api/authentication-service";
+import type { PlatformSession } from "@okrenahealth/platform-api/authentication-service";
 import { BRANCH_READ_PERMISSION } from "~/features/branch-selection/config/branch-selection";
 import type { WorkspaceBranch } from "~/features/branch-selection/schemas/branch-schema";
 import {

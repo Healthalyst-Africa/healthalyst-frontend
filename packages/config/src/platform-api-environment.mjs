@@ -11,9 +11,20 @@ const PLATFORM_API_PROXY_PATH = "/v1";
 
 export const PRODUCT_API_ENVIRONMENT_VARIABLES = {
   healthScheduleBrowserAddress:
-    "NEXT_PUBLIC_HEALTHALYST_HEALTH_SCHEDULE_API_URL",
-  healthScheduleProxyTarget: "HEALTHALYST_HEALTH_SCHEDULE_API_URL",
+    "NEXT_PUBLIC_OKRENA_HEALTH_HEALTH_SCHEDULE_API_URL",
+  healthScheduleProxyTarget: "OKRENA_HEALTH_HEALTH_SCHEDULE_API_URL",
 };
+
+/**
+ * The Okrena Health variable names replace the HealthAlyst ones. For one
+ * release the old name is still read when the new one is unset, so existing
+ * deployment settings keep working until they are renamed. Callers pass both
+ * values as literal `process.env` reads, so Next.js inlines `NEXT_PUBLIC_*`
+ * values at build time.
+ */
+export function readRenamedEnvironmentValue(currentValue, legacyValue) {
+  return currentValue?.trim() ? currentValue : legacyValue;
+}
 
 export class EnvironmentConfigurationError extends Error {
   constructor(environmentVariableName, expectedValue) {
@@ -28,7 +39,7 @@ export function parsePlatformApiAddress(configuredAddress) {
   if (normalizedAddress === "/") return normalizedAddress;
   if (!normalizedAddress) {
     throw new EnvironmentConfigurationError(
-      "NEXT_PUBLIC_HEALTHALYST_PLATFORM_API_URL",
+      "NEXT_PUBLIC_OKRENA_HEALTH_PLATFORM_API_URL",
       "must be the API origin, or / when using the configured /v1 proxy."
     );
   }
@@ -37,7 +48,7 @@ export function parsePlatformApiAddress(configuredAddress) {
     return parseSecureApiOrigin(normalizedAddress);
   } catch {
     throw new EnvironmentConfigurationError(
-      "NEXT_PUBLIC_HEALTHALYST_PLATFORM_API_URL",
+      "NEXT_PUBLIC_OKRENA_HEALTH_PLATFORM_API_URL",
       "must be the API origin, or / when using the configured /v1 proxy."
     );
   }
@@ -108,7 +119,10 @@ export function parseProductApiAddress(
 /** Reads the statically inlined HealthSchedule API address used by browser requests. */
 export function getHealthScheduleApiBrowserAddress() {
   return parseProductApiAddress(
-    process.env.NEXT_PUBLIC_HEALTHALYST_HEALTH_SCHEDULE_API_URL,
+    readRenamedEnvironmentValue(
+      process.env.NEXT_PUBLIC_OKRENA_HEALTH_HEALTH_SCHEDULE_API_URL,
+      process.env.NEXT_PUBLIC_HEALTHALYST_HEALTH_SCHEDULE_API_URL
+    ),
     PRODUCT_API_ENVIRONMENT_VARIABLES.healthScheduleBrowserAddress
   );
 }
@@ -116,6 +130,9 @@ export function getHealthScheduleApiBrowserAddress() {
 /** Reads the statically inlined public address used by browser requests. */
 export function getPlatformApiBrowserAddress() {
   return parsePlatformApiAddress(
-    process.env.NEXT_PUBLIC_HEALTHALYST_PLATFORM_API_URL
+    readRenamedEnvironmentValue(
+      process.env.NEXT_PUBLIC_OKRENA_HEALTH_PLATFORM_API_URL,
+      process.env.NEXT_PUBLIC_HEALTHALYST_PLATFORM_API_URL
+    )
   );
 }

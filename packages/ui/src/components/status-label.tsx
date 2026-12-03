@@ -1,9 +1,9 @@
-import { Badge } from "@healthalyst/ui/primitives/badge";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { Badge } from "@okrenahealth/ui/primitives/badge";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 import type {
   StatusPresentation,
   StatusTone,
-} from "@healthalyst/ui/types/status-tone";
+} from "@okrenahealth/ui/types/status-tone";
 
 /** A softened version of the text colour, so the label leads. */
 const SOFTENED_BORDER =

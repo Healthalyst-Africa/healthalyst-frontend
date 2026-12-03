@@ -10,7 +10,7 @@
     }
   ],
   "checks": [
-    "pnpm --filter @healthalyst/health-schedule exec vitest run src/shared/time/format-clock-time.eval.test.ts"
+    "pnpm --filter @okrenahealth/health-schedule exec vitest run src/shared/time/format-clock-time.eval.test.ts"
   ],
   "maximumTurns": 25,
   "maximumBudgetInDollars": 1

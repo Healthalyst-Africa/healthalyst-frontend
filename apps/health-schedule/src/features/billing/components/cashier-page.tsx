@@ -6,12 +6,12 @@ import {
   CashPaymentIcon,
   PaidIcon,
   ReversedPaymentIcon,
-} from "@healthalyst/icons";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { DataTable } from "@healthalyst/ui/components/data-table";
-import { MetricSummary } from "@healthalyst/ui/components/metric-summary";
-import { EmptyReviewQueueIllustration } from "@healthalyst/ui/illustrations/empty-review-queue-illustration";
-import type { DataTableColumn } from "@healthalyst/ui/types/data-table";
+} from "@okrenahealth/icons";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { DataTable } from "@okrenahealth/ui/components/data-table";
+import { MetricSummary } from "@okrenahealth/ui/components/metric-summary";
+import { EmptyReviewQueueIllustration } from "@okrenahealth/ui/illustrations/empty-review-queue-illustration";
+import type { DataTableColumn } from "@okrenahealth/ui/types/data-table";
 import { BillSheet } from "~/features/billing/components/bill-sheet";
 import { BILLING_PERMISSIONS } from "~/features/billing/config/billing";
 import {

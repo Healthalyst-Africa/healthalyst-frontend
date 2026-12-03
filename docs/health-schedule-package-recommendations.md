@@ -21,7 +21,7 @@ HealthSchedule screens need more than that, so this note records which
 packages to add, which to leave until a screen needs them, and which to skip.
 
 Every package added follows the repository rules: shared visual parts go in
-`packages/ui` and are used through `@healthalyst/ui`, applications never
+`packages/ui` and are used through `@okrenahealth/ui`, applications never
 render shadcn primitives directly, and validation stays in each app's Zod
 schemas.
 

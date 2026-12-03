@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { ChevronRightIcon } from "@healthalyst/icons";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { ChevronRightIcon } from "@okrenahealth/icons";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 type LauncherApplication = {
   key: string;

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { PageNotFoundIllustration } from "@healthalyst/ui/illustrations/page-not-found-illustration";
+import { PageNotFoundIllustration } from "@okrenahealth/ui/illustrations/page-not-found-illustration";
 
 type NotFoundPageProperties = {
   title?: string;

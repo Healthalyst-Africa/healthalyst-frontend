@@ -7,20 +7,20 @@ import {
   DeleteIcon,
   OpenDocumentIcon,
   UploadDocumentIcon,
-} from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { FileActionList } from "@healthalyst/ui/components/file-action-list";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { LoadingPlaceholder } from "@healthalyst/ui/components/loading-placeholder";
+} from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { FileActionList } from "@okrenahealth/ui/components/file-action-list";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { LoadingPlaceholder } from "@okrenahealth/ui/components/loading-placeholder";
 import {
   NoticeBanner,
   StateNotice,
-} from "@healthalyst/ui/components/notice-banner";
-import { TextAreaField } from "@healthalyst/ui/components/text-area-field";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
-import { formatFileSize } from "@healthalyst/ui/lib/file-size";
-import { DocumentDropIllustration } from "@healthalyst/ui/illustrations/document-drop-illustration";
+} from "@okrenahealth/ui/components/notice-banner";
+import { TextAreaField } from "@okrenahealth/ui/components/text-area-field";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
+import { formatFileSize } from "@okrenahealth/ui/lib/file-size";
+import { DocumentDropIllustration } from "@okrenahealth/ui/illustrations/document-drop-illustration";
 import { UploadDocumentDialog } from "~/features/patients/components/upload-document-dialog";
 import {
   DOCUMENT_CATEGORY_OPTIONS,

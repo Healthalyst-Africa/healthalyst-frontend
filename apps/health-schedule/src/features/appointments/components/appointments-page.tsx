@@ -7,16 +7,16 @@ import {
   ExpectedArrivalsIcon,
   NoShowIcon,
   WarningIcon,
-} from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { DayNavigator } from "@healthalyst/ui/components/day-navigator";
-import { DataTable } from "@healthalyst/ui/components/data-table";
-import { MetricSummary } from "@healthalyst/ui/components/metric-summary";
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
-import { ToolbarSelect } from "@healthalyst/ui/components/toolbar-select";
-import { EmptyCalendarDayIllustration } from "@healthalyst/ui/illustrations/empty-calendar-day-illustration";
-import type { DataTableColumn } from "@healthalyst/ui/types/data-table";
+} from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { DayNavigator } from "@okrenahealth/ui/components/day-navigator";
+import { DataTable } from "@okrenahealth/ui/components/data-table";
+import { MetricSummary } from "@okrenahealth/ui/components/metric-summary";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
+import { ToolbarSelect } from "@okrenahealth/ui/components/toolbar-select";
+import { EmptyCalendarDayIllustration } from "@okrenahealth/ui/illustrations/empty-calendar-day-illustration";
+import type { DataTableColumn } from "@okrenahealth/ui/types/data-table";
 import { useAppointmentWorkflows } from "~/features/appointments/components/appointment-workflows";
 import { WaitlistPanel } from "~/features/appointments/components/waitlist-panel";
 import {

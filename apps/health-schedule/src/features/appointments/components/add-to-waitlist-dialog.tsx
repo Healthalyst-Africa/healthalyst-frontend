@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { DatePickerField } from "@healthalyst/ui/components/date-picker-field";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { SelectField } from "@healthalyst/ui/components/select-field";
-import { TextAreaField } from "@healthalyst/ui/components/text-area-field";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
+import { DatePickerField } from "@okrenahealth/ui/components/date-picker-field";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { SelectField } from "@okrenahealth/ui/components/select-field";
+import { TextAreaField } from "@okrenahealth/ui/components/text-area-field";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
 import {
   APPOINTMENT_TEXT_LIMITS,
   SLOT_SEARCH_DAYS,

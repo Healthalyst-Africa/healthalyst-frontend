@@ -8,14 +8,14 @@ import {
   PauseIcon,
   PlayIcon,
   ResetAuthenticatorIcon,
-} from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { DetailSheet } from "@healthalyst/ui/components/detail-sheet";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
-import { SummaryDetailList } from "@healthalyst/ui/components/review-summary";
-import { StatusLabel } from "@healthalyst/ui/components/status-label";
-import { StepUpDialog } from "@healthalyst/ui/components/step-up-dialog";
+} from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { DetailSheet } from "@okrenahealth/ui/components/detail-sheet";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
+import { SummaryDetailList } from "@okrenahealth/ui/components/review-summary";
+import { StatusLabel } from "@okrenahealth/ui/components/status-label";
+import { StepUpDialog } from "@okrenahealth/ui/components/step-up-dialog";
 import { useStepUpProtection } from "~/features/account-security/hooks/use-step-up-protection";
 import { SIGN_IN_LIMITS } from "~/features/authentication/config/authentication-limits";
 import { CODE_LENGTH } from "~/features/authentication/config/authenticator-enrolment";

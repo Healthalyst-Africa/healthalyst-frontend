@@ -1,7 +1,7 @@
 /* eslint-disable no-undef */
 import { fileURLToPath } from "node:url";
-import { withHealthAlystPwa } from "@healthalyst/pwa/next-config";
-import { createPlatformApiRewritesFromEnvironment } from "@healthalyst/platform-api/next-config";
+import { withOkrenaHealthPwa } from "@okrenahealth/pwa/next-config";
+import { createPlatformApiRewritesFromEnvironment } from "@okrenahealth/platform-api/next-config";
 
 const nextConfiguration = {
   reactStrictMode: true,
@@ -19,15 +19,15 @@ const nextConfiguration = {
   output: "standalone",
   outputFileTracingRoot: fileURLToPath(new URL("../..", import.meta.url)),
   transpilePackages: [
-    "@healthalyst/config",
-    "@healthalyst/ui",
-    "@healthalyst/icons",
-    "@healthalyst/platform-api",
-    "@healthalyst/pwa",
+    "@okrenahealth/config",
+    "@okrenahealth/ui",
+    "@okrenahealth/icons",
+    "@okrenahealth/platform-api",
+    "@okrenahealth/pwa",
   ],
   typescript: {
     ignoreBuildErrors: false,
   },
 };
 
-export default withHealthAlystPwa(nextConfiguration);
+export default withOkrenaHealthPwa(nextConfiguration);

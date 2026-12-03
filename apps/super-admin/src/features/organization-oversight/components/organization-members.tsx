@@ -1,17 +1,17 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { OwnerIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { CheckboxField } from "@healthalyst/ui/components/checkbox-field";
-import { FeedbackDialog } from "@healthalyst/ui/components/feedback-dialog";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { HintText } from "@healthalyst/ui/components/hint-text";
-import { SummaryDetailList } from "@healthalyst/ui/components/review-summary";
-import { SelectField } from "@healthalyst/ui/components/select-field";
-import { StepUpDialog } from "@healthalyst/ui/components/step-up-dialog";
-import { TextAreaField } from "@healthalyst/ui/components/text-area-field";
-import { ScrollRegion } from "@healthalyst/ui/components/scroll-region";
+import { OwnerIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { CheckboxField } from "@okrenahealth/ui/components/checkbox-field";
+import { FeedbackDialog } from "@okrenahealth/ui/components/feedback-dialog";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { HintText } from "@okrenahealth/ui/components/hint-text";
+import { SummaryDetailList } from "@okrenahealth/ui/components/review-summary";
+import { SelectField } from "@okrenahealth/ui/components/select-field";
+import { StepUpDialog } from "@okrenahealth/ui/components/step-up-dialog";
+import { TextAreaField } from "@okrenahealth/ui/components/text-area-field";
+import { ScrollRegion } from "@okrenahealth/ui/components/scroll-region";
 import {
   MEMBER_STATUS_LABELS,
   OWNER_RECOVERY,

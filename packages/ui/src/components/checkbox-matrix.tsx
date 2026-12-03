@@ -1,7 +1,7 @@
 "use client";
 
-import { Card, CardContent } from "@healthalyst/ui/primitives/card";
-import { Checkbox } from "@healthalyst/ui/primitives/checkbox";
+import { Card, CardContent } from "@okrenahealth/ui/primitives/card";
+import { Checkbox } from "@okrenahealth/ui/primitives/checkbox";
 import {
   Table,
   TableBody,
@@ -9,7 +9,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@healthalyst/ui/primitives/table";
+} from "@okrenahealth/ui/primitives/table";
 
 type CheckboxMatrixColumn = { key: string; label: string };
 

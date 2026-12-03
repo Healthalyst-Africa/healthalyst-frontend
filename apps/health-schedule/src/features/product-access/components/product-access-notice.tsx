@@ -1,8 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { StateNotice } from "@healthalyst/ui/components/notice-banner";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { StateNotice } from "@okrenahealth/ui/components/notice-banner";
 import OkrenaHealthBrand from "~/components/ui/okrena-health-brand";
 import { getOrganizationAppLinks } from "~/features/organization-access/services/organization-app-links";
 import { useHealthScheduleSignOut } from "~/features/product-access/hooks/use-health-schedule-sign-out";

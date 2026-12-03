@@ -1,16 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { ReviewResultsIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { DataTable } from "@healthalyst/ui/components/data-table";
-import { DetailList } from "@healthalyst/ui/components/detail-list";
-import { DetailSheet } from "@healthalyst/ui/components/detail-sheet";
-import { ExpandableSection } from "@healthalyst/ui/components/expandable-section";
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
-import { StatusLabel } from "@healthalyst/ui/components/status-label";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
-import type { DataTableColumn } from "@healthalyst/ui/types/data-table";
+import { ReviewResultsIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { DataTable } from "@okrenahealth/ui/components/data-table";
+import { DetailList } from "@okrenahealth/ui/components/detail-list";
+import { DetailSheet } from "@okrenahealth/ui/components/detail-sheet";
+import { ExpandableSection } from "@okrenahealth/ui/components/expandable-section";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
+import { StatusLabel } from "@okrenahealth/ui/components/status-label";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
+import type { DataTableColumn } from "@okrenahealth/ui/types/data-table";
 import { HEALTH_SCHEDULE_ROUTES } from "~/config/routes";
 import {
   ORDER_KIND_LABELS,

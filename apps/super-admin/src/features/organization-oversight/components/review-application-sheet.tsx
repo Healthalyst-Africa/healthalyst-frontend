@@ -1,29 +1,29 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { OpenDocumentIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { BrandLoader } from "@healthalyst/ui/components/brand-loader";
-import { CheckboxField } from "@healthalyst/ui/components/checkbox-field";
-import { FieldLabelText } from "@healthalyst/ui/components/forms/field-label-text";
-import { DetailSheet } from "@healthalyst/ui/components/detail-sheet";
-import { FeedbackDialog } from "@healthalyst/ui/components/feedback-dialog";
-import { FileActionList } from "@healthalyst/ui/components/file-action-list";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { HintText } from "@healthalyst/ui/components/hint-text";
+import { OpenDocumentIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { BrandLoader } from "@okrenahealth/ui/components/brand-loader";
+import { CheckboxField } from "@okrenahealth/ui/components/checkbox-field";
+import { FieldLabelText } from "@okrenahealth/ui/components/forms/field-label-text";
+import { DetailSheet } from "@okrenahealth/ui/components/detail-sheet";
+import { FeedbackDialog } from "@okrenahealth/ui/components/feedback-dialog";
+import { FileActionList } from "@okrenahealth/ui/components/file-action-list";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { HintText } from "@okrenahealth/ui/components/hint-text";
 import {
   NoticeBanner,
   StateNotice,
-} from "@healthalyst/ui/components/notice-banner";
-import { EmptyOrganizationsIllustration } from "@healthalyst/ui/illustrations/empty-organizations-illustration";
-import { EmptySearchIllustration } from "@healthalyst/ui/illustrations/empty-search-illustration";
-import { SummaryDetailList } from "@healthalyst/ui/components/review-summary";
-import { SelectField } from "@healthalyst/ui/components/select-field";
-import { StatusLabel } from "@healthalyst/ui/components/status-label";
-import { StepUpDialog } from "@healthalyst/ui/components/step-up-dialog";
-import { TextAreaField } from "@healthalyst/ui/components/text-area-field";
-import { TextField } from "@healthalyst/ui/components/text-field";
-import { formatFileSize } from "@healthalyst/ui/lib/file-size";
+} from "@okrenahealth/ui/components/notice-banner";
+import { EmptyOrganizationsIllustration } from "@okrenahealth/ui/illustrations/empty-organizations-illustration";
+import { EmptySearchIllustration } from "@okrenahealth/ui/illustrations/empty-search-illustration";
+import { SummaryDetailList } from "@okrenahealth/ui/components/review-summary";
+import { SelectField } from "@okrenahealth/ui/components/select-field";
+import { StatusLabel } from "@okrenahealth/ui/components/status-label";
+import { StepUpDialog } from "@okrenahealth/ui/components/step-up-dialog";
+import { TextAreaField } from "@okrenahealth/ui/components/text-area-field";
+import { TextField } from "@okrenahealth/ui/components/text-field";
+import { formatFileSize } from "@okrenahealth/ui/lib/file-size";
 import { BRAND_MARK_SOURCE } from "~/config/brand";
 import { STAFF_AUTHENTICATOR_CONFIGURATION } from "~/features/staff-auth/config/staff-sign-in";
 import {

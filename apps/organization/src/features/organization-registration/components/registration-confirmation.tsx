@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { EmailSentIllustration } from "@healthalyst/ui/illustrations/email-sent-illustration";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { FormMessage } from "@healthalyst/ui/components/form-message";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { EmailSentIllustration } from "@okrenahealth/ui/illustrations/email-sent-illustration";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { FormMessage } from "@okrenahealth/ui/components/form-message";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
 import { useEmailVerificationResendMutation } from "~/features/authentication/hooks/use-email-verification";
 
 /** Seconds before another confirmation email can be requested. */

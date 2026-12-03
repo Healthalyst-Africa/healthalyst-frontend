@@ -1,9 +1,9 @@
 "use client";
 
 import { forwardRef, type ComponentPropsWithoutRef } from "react";
-import { SearchIcon } from "@healthalyst/icons";
-import { Input } from "@healthalyst/ui/primitives/input";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { SearchIcon } from "@okrenahealth/icons";
+import { Input } from "@okrenahealth/ui/primitives/input";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 type SearchFieldProperties = Omit<
   ComponentPropsWithoutRef<"input">,

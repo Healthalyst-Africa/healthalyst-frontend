@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { CopyIcon, DownloadIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { CheckboxField } from "@healthalyst/ui/components/checkbox-field";
-import { StateNotice } from "@healthalyst/ui/components/notice-banner";
-import { RecoveryKeyIllustration } from "@healthalyst/ui/illustrations/recovery-key-illustration";
+import { CopyIcon, DownloadIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { CheckboxField } from "@okrenahealth/ui/components/checkbox-field";
+import { StateNotice } from "@okrenahealth/ui/components/notice-banner";
+import { RecoveryKeyIllustration } from "@okrenahealth/ui/illustrations/recovery-key-illustration";
 
 type RecoveryCodesPanelProperties = {
   recoveryCodes: readonly string[];

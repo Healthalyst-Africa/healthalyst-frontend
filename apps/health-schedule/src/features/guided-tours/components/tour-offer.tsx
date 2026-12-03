@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { offerChoice } from "@healthalyst/ui/components/toast-region";
+import { offerChoice } from "@okrenahealth/ui/components/toast-region";
 import { findHelpButton } from "~/features/guided-tours/components/page-help-button";
 import { usePageHelp } from "~/features/guided-tours/hooks/use-page-help";
 import {

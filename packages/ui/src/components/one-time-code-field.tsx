@@ -5,14 +5,14 @@ import {
   Field,
   FieldError,
   FieldLabel,
-} from "@healthalyst/ui/primitives/field";
+} from "@okrenahealth/ui/primitives/field";
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSlot,
-} from "@healthalyst/ui/primitives/input-otp";
-import { FieldLabelText } from "@healthalyst/ui/components/forms/field-label-text";
-import { cn } from "@healthalyst/ui/lib/utilities";
+} from "@okrenahealth/ui/primitives/input-otp";
+import { FieldLabelText } from "@okrenahealth/ui/components/forms/field-label-text";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 type OneTimeCodeFieldProperties = {
   id: string;

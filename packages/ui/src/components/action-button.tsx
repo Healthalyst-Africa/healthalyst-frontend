@@ -1,11 +1,11 @@
 "use client";
 
 import { forwardRef, type ReactNode } from "react";
-import { LoaderIcon } from "@healthalyst/icons";
+import { LoaderIcon } from "@okrenahealth/icons";
 import {
   Button as ShadcnButton,
   type ButtonProperties as ShadcnButtonProperties,
-} from "@healthalyst/ui/primitives/button";
+} from "@okrenahealth/ui/primitives/button";
 
 type ActionButtonProperties = Omit<ShadcnButtonProperties, "asChild"> & {
   isLoading?: boolean;

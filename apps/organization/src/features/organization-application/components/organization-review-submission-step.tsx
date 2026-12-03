@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { ChevronLeftIcon } from "@healthalyst/icons";
-import { ApplicationLauncherDialog } from "@healthalyst/ui/components/application-launcher-dialog";
-import { FeedbackDialog } from "@healthalyst/ui/components/feedback-dialog";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { ChevronLeftIcon } from "@okrenahealth/icons";
+import { ApplicationLauncherDialog } from "@okrenahealth/ui/components/application-launcher-dialog";
+import { FeedbackDialog } from "@okrenahealth/ui/components/feedback-dialog";
 import {
   NoticeBannerLinks,
   StateNotice,
-} from "@healthalyst/ui/components/notice-banner";
+} from "@okrenahealth/ui/components/notice-banner";
 import {
   ReviewSections,
   SummaryChecks,
@@ -16,11 +16,11 @@ import {
   SummaryFiles,
   type ReviewLink,
   type SummaryFile,
-} from "@healthalyst/ui/components/review-summary";
-import { AttentionNeededIllustration } from "@healthalyst/ui/illustrations/attention-needed-illustration";
-import { DocumentsCompleteIllustration } from "@healthalyst/ui/illustrations/documents-complete-illustration";
-import { EmptyReviewQueueIllustration } from "@healthalyst/ui/illustrations/empty-review-queue-illustration";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
+} from "@okrenahealth/ui/components/review-summary";
+import { AttentionNeededIllustration } from "@okrenahealth/ui/illustrations/attention-needed-illustration";
+import { DocumentsCompleteIllustration } from "@okrenahealth/ui/illustrations/documents-complete-illustration";
+import { EmptyReviewQueueIllustration } from "@okrenahealth/ui/illustrations/empty-review-queue-illustration";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
 import { UNCHANGED_APPLICATION_ERROR_CODE } from "~/features/organization-application/config/organization-application";
 import { useOrganizationApplicationSubmitMutation } from "~/features/organization-application/hooks/use-organization-application";
 import { APPROVED_ORGANIZATION_STATUS } from "~/shared/organization/config/organization-status";

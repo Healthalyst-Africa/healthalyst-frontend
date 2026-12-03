@@ -6,7 +6,7 @@ import { useMutation } from "@tanstack/react-query";
 import {
   startAuthenticatorSetup,
   type PasswordStepResponse,
-} from "@healthalyst/platform-api/authentication-service";
+} from "@okrenahealth/platform-api/authentication-service";
 import {
   confirmStaffAuthenticatorSetup,
   createStaffSession,

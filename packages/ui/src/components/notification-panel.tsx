@@ -1,13 +1,13 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { NotificationIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
+import { NotificationIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@healthalyst/ui/primitives/popover";
+} from "@okrenahealth/ui/primitives/popover";
 
 type NotificationPanelProperties = {
   heading?: string;

@@ -8,16 +8,16 @@ import {
   SeePatientIcon,
   SendOnIcon,
   SkipPatientIcon,
-} from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
+} from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
 import {
   DetailList,
   type DetailListItem,
-} from "@healthalyst/ui/components/detail-list";
-import { DetailSheet } from "@healthalyst/ui/components/detail-sheet";
-import { LoadingPlaceholder } from "@healthalyst/ui/components/loading-placeholder";
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
-import { StatusLabel } from "@healthalyst/ui/components/status-label";
+} from "@okrenahealth/ui/components/detail-list";
+import { DetailSheet } from "@okrenahealth/ui/components/detail-sheet";
+import { LoadingPlaceholder } from "@okrenahealth/ui/components/loading-placeholder";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
+import { StatusLabel } from "@okrenahealth/ui/components/status-label";
 import {
   NOT_TRIAGED_TAG,
   QUEUE_ENTRY_STATUS_PRESENTATION,

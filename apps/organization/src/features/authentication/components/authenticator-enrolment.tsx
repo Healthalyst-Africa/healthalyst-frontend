@@ -1,12 +1,12 @@
 "use client";
 import { useState } from "react";
-import { BrandLoader } from "@healthalyst/ui/components/brand-loader";
+import { BrandLoader } from "@okrenahealth/ui/components/brand-loader";
 import { BRAND_MARK_SOURCE } from "~/config/brand";
 
 import { ORGANIZATION_ROUTES } from "~/config/routes";
 
 import Link from "next/link";
-import { WorkflowHeading } from "@healthalyst/ui/components/workflow-heading";
+import { WorkflowHeading } from "@okrenahealth/ui/components/workflow-heading";
 import {
   CODE_LENGTH,
   RECOVERY_CODES_FILE_HEADING,
@@ -15,19 +15,19 @@ import {
   SET_UP_STEPS,
 } from "~/features/authentication/config/authenticator-enrolment";
 import { useAuthenticatorConfirmation } from "~/features/authentication/hooks/use-authenticator-confirmation";
-import { RecoveryCodesPanel } from "@healthalyst/ui/components/recovery-codes-panel";
+import { RecoveryCodesPanel } from "@okrenahealth/ui/components/recovery-codes-panel";
 import { useAuthenticatorEnrolmentWorkflow } from "~/features/authentication/hooks/use-authenticator-enrolment-workflow";
-import { CopyIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { ExpandableSection } from "@healthalyst/ui/components/expandable-section";
-import { FormMessage } from "@healthalyst/ui/components/form-message";
-import { OneTimeCodeField } from "@healthalyst/ui/components/one-time-code-field";
-import { QrCode } from "@healthalyst/ui/components/qr-code";
+import { CopyIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { ExpandableSection } from "@okrenahealth/ui/components/expandable-section";
+import { FormMessage } from "@okrenahealth/ui/components/form-message";
+import { OneTimeCodeField } from "@okrenahealth/ui/components/one-time-code-field";
+import { QrCode } from "@okrenahealth/ui/components/qr-code";
 import type {
   AuthenticatorConfirmation,
   AuthenticatorSetup,
-} from "@healthalyst/platform-api/authentication-service";
+} from "@okrenahealth/platform-api/authentication-service";
 import type { useAuthenticatorConfirmationMutation } from "~/features/authentication/hooks/use-authenticator-enrolment";
 
 const PRIMARY_LINK_CLASS_NAME =

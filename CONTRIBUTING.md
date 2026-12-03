@@ -51,7 +51,7 @@ issue, change record or test fixture.
 ## Product scope
 
 The first product spoke is `apps/health-schedule`, package
-`@healthalyst/health-schedule`. Shared registration, administrator sign-in and
+`@okrenahealth/health-schedule`. Shared registration, administrator sign-in and
 application status live in `apps/organization`; HealthSchedule patient
 workflows are outside this onboarding slice. Do not collect patient records or
 clinical data in organisation registration.
@@ -68,7 +68,7 @@ pnpm install --frozen-lockfile
 cp -n apps/organization/.env.example apps/organization/.env.local
 cp -n apps/health-schedule/.env.example apps/health-schedule/.env.local
 cp -n apps/super-admin/.env.example apps/super-admin/.env.local
-pnpm --filter @healthalyst/organization --filter @healthalyst/health-schedule --filter @healthalyst/super-admin dev
+pnpm --filter @okrenahealth/organization --filter @okrenahealth/health-schedule --filter @okrenahealth/super-admin dev
 ```
 
 The organisation hub runs on port 3005, HealthSchedule on 3006, and Super Admin
@@ -95,7 +95,7 @@ Keep all credentials out of public environment variables and browser persistence
 - `packages/eslint-config`: shared lint rules.
 - `packages/typescript-config`: strict TypeScript presets.
 
-Applications import reusable UI through `@healthalyst/ui` exports. Do not import
+Applications import reusable UI through `@okrenahealth/ui` exports. Do not import
 source from another application or duplicate shared shadcn primitives.
 Use [code organisation](docs/code-organization.md) for feature ownership,
 configuration, contracts and dependency direction before adding folders.

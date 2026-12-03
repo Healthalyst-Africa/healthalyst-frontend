@@ -18,7 +18,7 @@ Review the diff once for each pass and tag every finding with its pass.
    untrusted input inside a workflow `run:` script.
 3. **[policy]** Compliance with `AGENTS.md`, `CLAUDE.md` and the change's
    `docs/changes/` records: shared component ownership, `ActionButton`,
-   `@healthalyst/icons`, `StatusLabel` tags, illustrations and notices,
+   `@okrenahealth/icons`, `StatusLabel` tags, illustrations and notices,
    names without abbreviations, Axios and TanStack Query boundaries, WCAG 2.2
    AA, and behaviour the specification did not ask for.
 

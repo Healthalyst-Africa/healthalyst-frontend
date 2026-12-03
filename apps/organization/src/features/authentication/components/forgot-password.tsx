@@ -4,10 +4,10 @@ import { ORGANIZATION_ROUTES } from "~/config/routes";
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { FormMessage } from "@healthalyst/ui/components/form-message";
-import { TextField } from "@healthalyst/ui/components/text-field";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { FormMessage } from "@okrenahealth/ui/components/form-message";
+import { TextField } from "@okrenahealth/ui/components/text-field";
 import OrganizationCenteredLayout from "~/components/ui/organization-centered-layout";
 import { usePasswordResetRequestMutation } from "~/features/authentication/hooks/use-platform-authentication";
 import { emailVerificationRequestSchema } from "~/features/authentication/schemas/email-verification-schema";

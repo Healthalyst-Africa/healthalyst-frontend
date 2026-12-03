@@ -1,7 +1,7 @@
 "use client";
 
-import { ChevronDownIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
+import { ChevronDownIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,8 +9,8 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
-} from "@healthalyst/ui/primitives/dropdown-menu";
-import { cn } from "@healthalyst/ui/lib/utilities";
+} from "@okrenahealth/ui/primitives/dropdown-menu";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 type ToolbarSelectOption = {
   value: string;

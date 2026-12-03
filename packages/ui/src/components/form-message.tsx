@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { FieldError } from "@healthalyst/ui/primitives/field";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { FieldError } from "@okrenahealth/ui/primitives/field";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 type FormMessageProperties = {
   /**

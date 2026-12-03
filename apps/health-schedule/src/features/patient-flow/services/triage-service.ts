@@ -1,4 +1,4 @@
-import { toPlatformApiError } from "@healthalyst/platform-api/api-error";
+import { toPlatformApiError } from "@okrenahealth/platform-api/api-error";
 import { TRIAGE_ENDPOINTS } from "~/features/patient-flow/config/triage";
 import {
   triageAssessmentSchema,

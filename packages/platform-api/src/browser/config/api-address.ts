@@ -1,7 +1,7 @@
 import {
   parsePlatformApiAddress,
   parseProductApiAddress,
-} from "@healthalyst/config/platform-api-environment";
+} from "@okrenahealth/config/platform-api-environment";
 import { PlatformApiConfigurationError } from "../errors/platform-api-configuration-error";
 
 /** Services supply /v1 paths. Configuration is an origin or the app root. */

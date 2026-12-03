@@ -1,10 +1,10 @@
 "use client";
 
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { FeedbackDialog } from "@healthalyst/ui/components/feedback-dialog";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { StepUpDialog } from "@healthalyst/ui/components/step-up-dialog";
-import { TextAreaField } from "@healthalyst/ui/components/text-area-field";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { FeedbackDialog } from "@okrenahealth/ui/components/feedback-dialog";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { StepUpDialog } from "@okrenahealth/ui/components/step-up-dialog";
+import { TextAreaField } from "@okrenahealth/ui/components/text-area-field";
 import {
   ORGANIZATION_LIFECYCLE_ACTIONS,
   ORGANIZATION_LIFECYCLE_LIMITS,

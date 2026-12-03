@@ -3,20 +3,20 @@
 import { useEffect, useState } from "react";
 import { useFieldArray, useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AddIcon, DeleteIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { CheckboxField } from "@healthalyst/ui/components/checkbox-field";
-import { DataTable } from "@healthalyst/ui/components/data-table";
-import { FilterBar } from "@healthalyst/ui/components/filter-bar";
-import { DetailSheet } from "@healthalyst/ui/components/detail-sheet";
-import { FormMessage } from "@healthalyst/ui/components/form-message";
-import { StateNotice } from "@healthalyst/ui/components/notice-banner";
-import { SelectField } from "@healthalyst/ui/components/select-field";
-import { TextField } from "@healthalyst/ui/components/text-field";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
-import { EmptyOrganizationsIllustration } from "@healthalyst/ui/illustrations/empty-organizations-illustration";
-import { EmptySearchIllustration } from "@healthalyst/ui/illustrations/empty-search-illustration";
-import type { DataTableColumn } from "@healthalyst/ui/types/data-table";
+import { AddIcon, DeleteIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { CheckboxField } from "@okrenahealth/ui/components/checkbox-field";
+import { DataTable } from "@okrenahealth/ui/components/data-table";
+import { FilterBar } from "@okrenahealth/ui/components/filter-bar";
+import { DetailSheet } from "@okrenahealth/ui/components/detail-sheet";
+import { FormMessage } from "@okrenahealth/ui/components/form-message";
+import { StateNotice } from "@okrenahealth/ui/components/notice-banner";
+import { SelectField } from "@okrenahealth/ui/components/select-field";
+import { TextField } from "@okrenahealth/ui/components/text-field";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
+import { EmptyOrganizationsIllustration } from "@okrenahealth/ui/illustrations/empty-organizations-illustration";
+import { EmptySearchIllustration } from "@okrenahealth/ui/illustrations/empty-search-illustration";
+import type { DataTableColumn } from "@okrenahealth/ui/types/data-table";
 import {
   CLINICAL_RECORD_LIMITS as LIMITS,
   CLINICAL_RECORD_PERMISSIONS,

@@ -40,7 +40,7 @@ connector was denied by its file-access check.
   Submission errors remain recoverable; locked applications show their status.
 
 The reusable page layout, progress presentation and controlled field rendering
-live in `@healthalyst/ui`. The organisation app owns form definitions, schemas,
+live in `@okrenahealth/ui`. The organisation app owns form definitions, schemas,
 draft state, API calls, account context and route decisions.
 
 ## Out of scope

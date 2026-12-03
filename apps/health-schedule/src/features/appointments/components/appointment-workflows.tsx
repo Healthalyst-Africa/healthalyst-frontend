@@ -5,8 +5,8 @@ import {
   CancelAppointmentIcon,
   NoShowIcon,
   RescheduleAppointmentIcon,
-} from "@healthalyst/icons";
-import type { ActionMenuItem } from "@healthalyst/ui/components/action-menu";
+} from "@okrenahealth/icons";
+import type { ActionMenuItem } from "@okrenahealth/ui/components/action-menu";
 import {
   AddToWaitlistDialog,
   type WaitlistCandidate,

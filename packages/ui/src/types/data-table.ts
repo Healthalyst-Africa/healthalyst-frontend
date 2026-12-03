@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import type { ActionMenuItem } from "@healthalyst/ui/types/action-menu";
-import type { StatusPresentation } from "@healthalyst/ui/types/status-tone";
-import type { VisitProgressStep } from "@healthalyst/ui/types/visit-progress";
+import type { ActionMenuItem } from "@okrenahealth/ui/types/action-menu";
+import type { StatusPresentation } from "@okrenahealth/ui/types/status-tone";
+import type { VisitProgressStep } from "@okrenahealth/ui/types/visit-progress";
 
 export type DataTableCell =
   | { kind: "text"; primary: string; secondary?: string }
@@ -36,7 +36,7 @@ export type DataTableState<RowData> =
 
 export type DataTableEmptyState = {
   /**
-   * A decorative illustration from `@healthalyst/ui/illustrations/*`. It is
+   * A decorative illustration from `@okrenahealth/ui/illustrations/*`. It is
    * hidden from assistive technology, so the title must carry the meaning.
    */
   illustration?: ReactNode;

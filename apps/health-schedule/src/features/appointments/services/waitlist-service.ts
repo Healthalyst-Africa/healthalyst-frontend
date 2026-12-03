@@ -1,4 +1,4 @@
-import { toPlatformApiError } from "@healthalyst/platform-api/api-error";
+import { toPlatformApiError } from "@okrenahealth/platform-api/api-error";
 import { APPOINTMENT_ENDPOINTS } from "~/features/appointments/config/appointments";
 import {
   appointmentSchema,

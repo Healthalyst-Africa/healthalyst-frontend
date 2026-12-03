@@ -6,8 +6,8 @@ import {
   SwitchOffIcon,
   SwitchOnIcon,
   VoidedChargeIcon,
-} from "@healthalyst/icons";
-import type { StatusPresentation } from "@healthalyst/ui/types/status-tone";
+} from "@okrenahealth/icons";
+import type { StatusPresentation } from "@okrenahealth/ui/types/status-tone";
 
 /** HealthSchedule API paths for prices, bills and payments. */
 export const BILLING_ENDPOINTS = {

@@ -4,7 +4,8 @@ import {
   getPlatformApiBrowserAddress,
   parseProductApiAddress,
   PRODUCT_API_ENVIRONMENT_VARIABLES,
-} from "@healthalyst/config/platform-api-environment";
+  readRenamedEnvironmentValue,
+} from "@okrenahealth/config/platform-api-environment";
 
 /** The proxy target must be a bare HTTPS origin, or a local HTTP origin. */
 function parseProxyTarget(upstreamAddress, environmentVariableName) {
@@ -32,12 +33,12 @@ export function createPlatformApiRewrites({ browserAddress, upstreamAddress }) {
   if (browserAddress?.trim() !== "/") return [];
   if (!upstreamAddress?.trim()) {
     throw new Error(
-      "HEALTHALYST_PLATFORM_API_URL is required when NEXT_PUBLIC_HEALTHALYST_PLATFORM_API_URL is /."
+      "OKRENA_HEALTH_PLATFORM_API_URL is required when NEXT_PUBLIC_OKRENA_HEALTH_PLATFORM_API_URL is /."
     );
   }
   const upstreamOrigin = parseProxyTarget(
     upstreamAddress,
-    "HEALTHALYST_PLATFORM_API_URL"
+    "OKRENA_HEALTH_PLATFORM_API_URL"
   );
   return [{ source: "/v1/:path*", destination: `${upstreamOrigin}/v1/:path*` }];
 }
@@ -46,7 +47,10 @@ export function createPlatformApiRewrites({ browserAddress, upstreamAddress }) {
 export function createPlatformApiRewritesFromEnvironment() {
   return createPlatformApiRewrites({
     browserAddress: getPlatformApiBrowserAddress(),
-    upstreamAddress: process.env.HEALTHALYST_PLATFORM_API_URL,
+    upstreamAddress: readRenamedEnvironmentValue(
+      process.env.OKRENA_HEALTH_PLATFORM_API_URL,
+      process.env.HEALTHALYST_PLATFORM_API_URL
+    ),
   });
 }
 
@@ -86,10 +90,16 @@ export function createProductApiRewrites({
 /** The HealthSchedule app's proxy to the HealthSchedule API. */
 export function createHealthScheduleApiRewritesFromEnvironment() {
   return createProductApiRewrites({
-    browserAddress: process.env.NEXT_PUBLIC_HEALTHALYST_HEALTH_SCHEDULE_API_URL,
+    browserAddress: readRenamedEnvironmentValue(
+      process.env.NEXT_PUBLIC_OKRENA_HEALTH_HEALTH_SCHEDULE_API_URL,
+      process.env.NEXT_PUBLIC_HEALTHALYST_HEALTH_SCHEDULE_API_URL
+    ),
     browserVariableName:
       PRODUCT_API_ENVIRONMENT_VARIABLES.healthScheduleBrowserAddress,
-    upstreamAddress: process.env.HEALTHALYST_HEALTH_SCHEDULE_API_URL,
+    upstreamAddress: readRenamedEnvironmentValue(
+      process.env.OKRENA_HEALTH_HEALTH_SCHEDULE_API_URL,
+      process.env.HEALTHALYST_HEALTH_SCHEDULE_API_URL
+    ),
     upstreamVariableName:
       PRODUCT_API_ENVIRONMENT_VARIABLES.healthScheduleProxyTarget,
   });

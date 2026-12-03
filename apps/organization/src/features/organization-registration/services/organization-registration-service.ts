@@ -1,6 +1,6 @@
-import { getPlatformHttpClient } from "@healthalyst/platform-api/http-client";
-import { PUBLIC_PLATFORM_REQUEST } from "@healthalyst/platform-api/config";
-import { toPlatformApiError } from "@healthalyst/platform-api/api-error";
+import { getPlatformHttpClient } from "@okrenahealth/platform-api/http-client";
+import { PUBLIC_PLATFORM_REQUEST } from "@okrenahealth/platform-api/config";
+import { toPlatformApiError } from "@okrenahealth/platform-api/api-error";
 import {
   policyVersionsSchema,
   organizationTypesResponseSchema,

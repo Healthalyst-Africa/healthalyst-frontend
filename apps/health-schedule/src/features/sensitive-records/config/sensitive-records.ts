@@ -1,5 +1,5 @@
-import { CompletedIcon, PendingIcon, RefusedIcon } from "@healthalyst/icons";
-import type { StatusPresentation } from "@healthalyst/ui/types/status-tone";
+import { CompletedIcon, PendingIcon, RefusedIcon } from "@okrenahealth/icons";
+import type { StatusPresentation } from "@okrenahealth/ui/types/status-tone";
 /** HealthSchedule API paths for restricted records and emergency access. */
 export const SENSITIVE_RECORD_ENDPOINTS = {
   sensitivity: (patientId: string) =>

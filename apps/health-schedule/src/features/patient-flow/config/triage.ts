@@ -1,4 +1,4 @@
-import type { StatusTone } from "@healthalyst/ui/types/status-tone";
+import type { StatusTone } from "@okrenahealth/ui/types/status-tone";
 
 export const TRIAGE_ENDPOINTS = {
   triage: (visitId: string) =>

@@ -1,4 +1,4 @@
-import baseConfiguration from "@healthalyst/eslint-config/base";
+import baseConfiguration from "@okrenahealth/eslint-config/base";
 
 const BROWSER_IMPORT_RESTRICTIONS = [
   {
@@ -6,7 +6,7 @@ const BROWSER_IMPORT_RESTRICTIONS = [
       "**/server",
       "**/server/**",
       "node:*",
-      "@healthalyst/platform-api/next-config",
+      "@okrenahealth/platform-api/next-config",
     ],
     message:
       "Browser modules cannot import server configuration or Node.js dependencies.",
@@ -16,9 +16,9 @@ const BROWSER_IMPORT_RESTRICTIONS = [
       "**/components/**",
       "**/hooks/**",
       "**/apps/**",
-      "@healthalyst/organization",
-      "@healthalyst/health-schedule",
-      "@healthalyst/super-admin",
+      "@okrenahealth/organization",
+      "@okrenahealth/health-schedule",
+      "@okrenahealth/super-admin",
     ],
     message:
       "Platform transport must remain independent of application rendering and workflow hooks.",

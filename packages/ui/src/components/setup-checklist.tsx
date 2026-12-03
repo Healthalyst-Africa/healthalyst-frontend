@@ -1,7 +1,7 @@
 import type { AnchorHTMLAttributes, ElementType } from "react";
-import { CompletedStepIcon, UpcomingStepIcon } from "@healthalyst/icons";
-import { Skeleton } from "@healthalyst/ui/primitives/skeleton";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { CompletedStepIcon, UpcomingStepIcon } from "@okrenahealth/icons";
+import { Skeleton } from "@okrenahealth/ui/primitives/skeleton";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 type SetupLinkProperties = AnchorHTMLAttributes<HTMLAnchorElement> & {
   href: string;

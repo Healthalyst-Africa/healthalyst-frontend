@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { InformationIcon } from "@healthalyst/icons";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { InformationIcon } from "@okrenahealth/icons";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /** A short tip with an information icon, such as guidance under a field. */
 export function HintText({

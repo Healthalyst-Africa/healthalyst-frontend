@@ -7,8 +7,8 @@ import {
   useState,
   type FormEvent,
 } from "react";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
-import { useNewPasswordFeedback } from "@healthalyst/ui/hooks/use-new-password-feedback";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
+import { useNewPasswordFeedback } from "@okrenahealth/ui/hooks/use-new-password-feedback";
 import { PASSWORD_LIMITS } from "~/features/authentication/config/authentication-limits";
 import { registrationSteps } from "~/features/organization-registration/config/organization-registration-form-definition";
 import { useOrganizationRegistrationMutation } from "~/features/organization-registration/hooks/use-organization-registration";

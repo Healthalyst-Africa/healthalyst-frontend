@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { FeedbackDialog } from "@healthalyst/ui/components/feedback-dialog";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { StepUpDialog } from "@healthalyst/ui/components/step-up-dialog";
-import { TextField } from "@healthalyst/ui/components/text-field";
+import { FeedbackDialog } from "@okrenahealth/ui/components/feedback-dialog";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { StepUpDialog } from "@okrenahealth/ui/components/step-up-dialog";
+import { TextField } from "@okrenahealth/ui/components/text-field";
 import { STAFF_AUTHENTICATOR_CONFIGURATION } from "~/features/staff-auth/config/staff-sign-in";
 import { useStepUpProtection } from "~/features/staff-auth/hooks/use-step-up-protection";
 import type { StaffIdentity } from "~/features/staff-auth/types/staff-identity";
