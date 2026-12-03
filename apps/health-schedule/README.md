@@ -10,13 +10,13 @@ Where people sign in depends on the device. In a desktop browser, a signed-out
 visitor is sent to the account hub's sign-in (`account.okrenahealth.com`),
 which returns them here. On a phone or tablet, and in the installed app,
 HealthSchedule signs people in itself with the shared sign-in form
-(`@healthalyst/ui/components/sign-in-form`), so an installed app never has to
+(`@okrenahealth/ui/components/sign-in-form`), so an installed app never has to
 leave to sign in. Either way the session is the same Okrena Health session the
 hub uses. Registration, first authenticator set-up, password recovery, account
 security and organisation management stay in the shared organisation app
 (`apps/organization`), so an organisation registers once and can use several
 products. HealthSchedule links there through
-`NEXT_PUBLIC_HEALTHALYST_ORGANIZATION_APP_URL`, with `?product=healthschedule`
+`NEXT_PUBLIC_OKRENA_HEALTH_ORGANIZATION_APP_URL`, with `?product=healthschedule`
 so registration pre-selects HealthSchedule; every hub link opens a new browser
 window.
 For local development, set that variable to `http://localhost:3005`.
@@ -49,7 +49,7 @@ sets it host-only, with `path=/v1/auth` and `SameSite=Strict`:
   at a different API answers 401 and clears the shared cookie, signing the
   organisation app out too.
 - Deployed, the cookie lives on the hub's host. This app sets
-  `NEXT_PUBLIC_HEALTHALYST_PLATFORM_API_URL=https://account.okrenahealth.com`,
+  `NEXT_PUBLIC_OKRENA_HEALTH_PLATFORM_API_URL=https://account.okrenahealth.com`,
   so its refresh goes to the hub's `/v1`, and as a subdomain of the same site it
   receives the shared session.
 

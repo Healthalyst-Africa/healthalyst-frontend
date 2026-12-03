@@ -8,9 +8,9 @@ import {
   type VariantProps as VariantProperties,
 } from "class-variance-authority";
 
-import { cn } from "@healthalyst/ui/lib/utilities";
-import { Label } from "@healthalyst/ui/primitives/label";
-import { Separator } from "@healthalyst/ui/primitives/separator";
+import { cn } from "@okrenahealth/ui/lib/utilities";
+import { Label } from "@okrenahealth/ui/primitives/label";
+import { Separator } from "@okrenahealth/ui/primitives/separator";
 
 function FieldSet({
   className,

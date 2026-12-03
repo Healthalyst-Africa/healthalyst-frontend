@@ -1,8 +1,8 @@
 "use client";
 
 import { forwardRef, type ComponentProps } from "react";
-import { Input } from "@healthalyst/ui/primitives/input";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { Input } from "@okrenahealth/ui/primitives/input";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 function InputGroup({ className, ...properties }: ComponentProps<"div">) {
   return (

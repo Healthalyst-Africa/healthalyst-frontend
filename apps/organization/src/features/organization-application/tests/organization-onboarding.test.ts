@@ -8,7 +8,7 @@ import {
   vi as mockUtilities,
 } from "vitest";
 import { AxiosError, AxiosHeaders } from "axios";
-import { getPlatformHttpClient } from "@healthalyst/platform-api/http-client";
+import { getPlatformHttpClient } from "@okrenahealth/platform-api/http-client";
 import { organizationOnboardingFormSchema } from "~/features/organization-application/schemas/organization-onboarding-form-schema";
 import { updateOrganizationApplication } from "~/features/organization-application/services/organization-application-service";
 import {
@@ -75,7 +75,7 @@ function createApiFailure(status: number, code: string, details: unknown = []) {
 
 beforeAll(() => {
   mockUtilities.stubGlobal("window", new EventTarget());
-  mockUtilities.stubEnv("NEXT_PUBLIC_HEALTHALYST_PLATFORM_API_URL", "/");
+  mockUtilities.stubEnv("NEXT_PUBLIC_OKRENA_HEALTH_PLATFORM_API_URL", "/");
 });
 afterEach(() => mockUtilities.restoreAllMocks());
 afterAll(() => {

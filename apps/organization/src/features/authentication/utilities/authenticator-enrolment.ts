@@ -1,4 +1,4 @@
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
 import { EXPIRED_ENROLMENT_CODES } from "~/features/authentication/config/authenticator-enrolment";
 
 export function isExpiredEnrolment(error: Error | null): boolean {

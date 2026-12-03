@@ -1,4 +1,4 @@
-import type { FieldStatus } from "@healthalyst/ui/types/field-status";
+import type { FieldStatus } from "@okrenahealth/ui/types/field-status";
 
 /** The shortest and longest password the service accepts. */
 export type PasswordLengthLimits = {

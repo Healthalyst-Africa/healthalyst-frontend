@@ -1,18 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { SetupChecklist } from "@healthalyst/ui/components/setup-checklist";
+import { SetupChecklist } from "@okrenahealth/ui/components/setup-checklist";
 import {
   WorkCardGrid,
   type WorkCard,
-} from "@healthalyst/ui/components/work-card-grid";
-import { EntranceIllustration } from "@healthalyst/ui/illustrations/entrance-illustration";
-import { HeartPulseIllustration } from "@healthalyst/ui/illustrations/heart-pulse-illustration";
-import { PersonSearchIllustration } from "@healthalyst/ui/illustrations/person-search-illustration";
-import { RestrictedRecordIllustration } from "@healthalyst/ui/illustrations/restricted-record-illustration";
-import { StethoscopeIllustration } from "@healthalyst/ui/illustrations/stethoscope-illustration";
-import { TestTubesIllustration } from "@healthalyst/ui/illustrations/test-tubes-illustration";
-import { WaitingLineIllustration } from "@healthalyst/ui/illustrations/waiting-line-illustration";
+} from "@okrenahealth/ui/components/work-card-grid";
+import { EntranceIllustration } from "@okrenahealth/ui/illustrations/entrance-illustration";
+import { HeartPulseIllustration } from "@okrenahealth/ui/illustrations/heart-pulse-illustration";
+import { PersonSearchIllustration } from "@okrenahealth/ui/illustrations/person-search-illustration";
+import { RestrictedRecordIllustration } from "@okrenahealth/ui/illustrations/restricted-record-illustration";
+import { StethoscopeIllustration } from "@okrenahealth/ui/illustrations/stethoscope-illustration";
+import { TestTubesIllustration } from "@okrenahealth/ui/illustrations/test-tubes-illustration";
+import { WaitingLineIllustration } from "@okrenahealth/ui/illustrations/waiting-line-illustration";
 import { HEALTH_SCHEDULE_ROUTES } from "~/config/routes";
 import { BranchSelectionNotice } from "~/features/branch-selection/components/branch-selection-notice";
 import { TourOffer } from "~/features/guided-tours/components/tour-offer";

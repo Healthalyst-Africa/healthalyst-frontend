@@ -5,11 +5,11 @@ import {
   Field,
   FieldError,
   FieldLabel,
-} from "@healthalyst/ui/primitives/field";
-import { HintText } from "@healthalyst/ui/components/hint-text";
-import { Checkbox } from "@healthalyst/ui/primitives/checkbox";
-import { FieldLabelText } from "@healthalyst/ui/components/forms/field-label-text";
-import { cn } from "@healthalyst/ui/lib/utilities";
+} from "@okrenahealth/ui/primitives/field";
+import { HintText } from "@okrenahealth/ui/components/hint-text";
+import { Checkbox } from "@okrenahealth/ui/primitives/checkbox";
+import { FieldLabelText } from "@okrenahealth/ui/components/forms/field-label-text";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 type CheckboxFieldProperties = {
   id: string;

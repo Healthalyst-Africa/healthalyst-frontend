@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
 import { useRecordNoShow } from "~/features/appointments/hooks/use-appointments";
 import type { Appointment } from "~/features/appointments/schemas/appointment-response-schemas";
 import { describeBookingError } from "~/features/appointments/utilities/appointment-presentation";

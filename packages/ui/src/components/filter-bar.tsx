@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { FilterIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { SearchField } from "@healthalyst/ui/components/search-field";
-import { SelectField } from "@healthalyst/ui/components/select-field";
-import { Label } from "@healthalyst/ui/primitives/label";
+import { FilterIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { SearchField } from "@okrenahealth/ui/components/search-field";
+import { SelectField } from "@okrenahealth/ui/components/select-field";
+import { Label } from "@okrenahealth/ui/primitives/label";
 import {
   Sheet,
   SheetContent,
@@ -14,12 +14,12 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@healthalyst/ui/primitives/sheet";
-import { cn } from "@healthalyst/ui/lib/utilities";
+} from "@okrenahealth/ui/primitives/sheet";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 import type {
   FilterBarProperties,
   FilterBarSelectFilter,
-} from "@healthalyst/ui/types/filter-bar";
+} from "@okrenahealth/ui/types/filter-bar";
 
 /** The listbox cannot hold an empty value, so "all options" uses this one. */
 const ALL_OPTIONS_VALUE = "__all__";

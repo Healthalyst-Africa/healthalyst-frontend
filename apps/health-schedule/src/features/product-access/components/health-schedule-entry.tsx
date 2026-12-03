@@ -1,9 +1,9 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { BrandLoader } from "@healthalyst/ui/components/brand-loader";
-import { StateNotice } from "@healthalyst/ui/components/notice-banner";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { BrandLoader } from "@okrenahealth/ui/components/brand-loader";
+import { StateNotice } from "@okrenahealth/ui/components/notice-banner";
 import { BRAND_MARK_SOURCE } from "~/config/brand";
 import {
   ProductAccessNotice,

@@ -10,8 +10,8 @@ import {
   CheckIcon,
   ChevronDownIcon,
   OpenDocumentIcon,
-} from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
+} from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,7 +20,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@healthalyst/ui/primitives/dropdown-menu";
+} from "@okrenahealth/ui/primitives/dropdown-menu";
 
 type WorkspaceSwitcherItemBase = {
   label: string;

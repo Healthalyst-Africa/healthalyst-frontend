@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { MergeRecordsIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { StateNotice } from "@healthalyst/ui/components/notice-banner";
-import { StatusLabel } from "@healthalyst/ui/components/status-label";
+import { MergeRecordsIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { StateNotice } from "@okrenahealth/ui/components/notice-banner";
+import { StatusLabel } from "@okrenahealth/ui/components/status-label";
 import { HEALTH_SCHEDULE_ROUTES } from "~/config/routes";
 import { MergeDialog } from "~/features/patients/components/merge-dialog";
 import {

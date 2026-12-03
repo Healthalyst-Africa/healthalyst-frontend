@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
 import {
   ORGANIZATION_PROFILE_FIELD_NAMES,
   ORGANIZATION_PROFILE_REQUIRED_FIELD_NAMES,

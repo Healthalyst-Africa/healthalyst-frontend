@@ -1,7 +1,7 @@
 "use client";
 
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
 import { LOCAL_GOVERNMENT_AREA_FIELD_TEXT } from "~/shared/organization/config/local-government-areas";
 import type { LocalGovernmentAreaChoice } from "~/shared/organization/hooks/use-local-government-area-choice";
 

@@ -9,18 +9,18 @@ import {
   ReversedPaymentIcon,
   VoidedChargeIcon,
   WaiverIcon,
-} from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { ActionMenu } from "@healthalyst/ui/components/action-menu";
-import { DataTable } from "@healthalyst/ui/components/data-table";
-import { DetailList } from "@healthalyst/ui/components/detail-list";
-import { DetailSheet } from "@healthalyst/ui/components/detail-sheet";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { LoadingPlaceholder } from "@healthalyst/ui/components/loading-placeholder";
-import { StateNotice } from "@healthalyst/ui/components/notice-banner";
-import { StatusLabel } from "@healthalyst/ui/components/status-label";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
-import type { DataTableColumn } from "@healthalyst/ui/types/data-table";
+} from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { ActionMenu } from "@okrenahealth/ui/components/action-menu";
+import { DataTable } from "@okrenahealth/ui/components/data-table";
+import { DetailList } from "@okrenahealth/ui/components/detail-list";
+import { DetailSheet } from "@okrenahealth/ui/components/detail-sheet";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { LoadingPlaceholder } from "@okrenahealth/ui/components/loading-placeholder";
+import { StateNotice } from "@okrenahealth/ui/components/notice-banner";
+import { StatusLabel } from "@okrenahealth/ui/components/status-label";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
+import type { DataTableColumn } from "@okrenahealth/ui/types/data-table";
 import { AddChargeDialog } from "~/features/billing/components/add-charge-dialog";
 import { TakePaymentDialog } from "~/features/billing/components/take-payment-dialog";
 import { WaiveDialog } from "~/features/billing/components/waive-dialog";

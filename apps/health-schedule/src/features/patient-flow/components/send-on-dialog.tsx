@@ -3,9 +3,9 @@
 import { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { SelectField } from "@healthalyst/ui/components/select-field";
-import { TextAreaField } from "@healthalyst/ui/components/text-area-field";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { SelectField } from "@okrenahealth/ui/components/select-field";
+import { TextAreaField } from "@okrenahealth/ui/components/text-area-field";
 import { CHECK_IN_NOTE_MAXIMUM_LENGTH } from "~/features/patient-flow/config/patient-flow";
 import {
   transferFormSchema,

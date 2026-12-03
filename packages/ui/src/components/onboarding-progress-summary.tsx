@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDownIcon } from "@healthalyst/icons";
+import { ChevronDownIcon } from "@okrenahealth/icons";
 import {
   Sheet,
   SheetContent,
@@ -9,12 +9,12 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@healthalyst/ui/primitives/sheet";
+} from "@okrenahealth/ui/primitives/sheet";
 import {
   OnboardingStepList,
   type OnboardingProgressStep,
-} from "@healthalyst/ui/components/onboarding-progress";
-import { cn } from "@healthalyst/ui/lib/utilities";
+} from "@okrenahealth/ui/components/onboarding-progress";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 const RING_RADIUS = 15;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;

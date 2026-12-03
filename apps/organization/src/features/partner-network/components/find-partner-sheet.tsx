@@ -1,16 +1,16 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { CheckboxField } from "@healthalyst/ui/components/checkbox-field";
-import { DataTable } from "@healthalyst/ui/components/data-table";
-import { DetailSheet } from "@healthalyst/ui/components/detail-sheet";
-import { FilterBar } from "@healthalyst/ui/components/filter-bar";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { HintText } from "@healthalyst/ui/components/hint-text";
-import { SelectField } from "@healthalyst/ui/components/select-field";
-import { TextField } from "@healthalyst/ui/components/text-field";
-import { EmptySearchIllustration } from "@healthalyst/ui/illustrations/empty-search-illustration";
-import type { DataTableColumn } from "@healthalyst/ui/types/data-table";
+import { CheckboxField } from "@okrenahealth/ui/components/checkbox-field";
+import { DataTable } from "@okrenahealth/ui/components/data-table";
+import { DetailSheet } from "@okrenahealth/ui/components/detail-sheet";
+import { FilterBar } from "@okrenahealth/ui/components/filter-bar";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { HintText } from "@okrenahealth/ui/components/hint-text";
+import { SelectField } from "@okrenahealth/ui/components/select-field";
+import { TextField } from "@okrenahealth/ui/components/text-field";
+import { EmptySearchIllustration } from "@okrenahealth/ui/illustrations/empty-search-illustration";
+import type { DataTableColumn } from "@okrenahealth/ui/types/data-table";
 import {
   PARTNER_FIELD_LIMITS,
   SERVICE_CATEGORY_LABELS,

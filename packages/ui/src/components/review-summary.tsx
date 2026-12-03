@@ -6,19 +6,19 @@ import {
   DocumentIcon,
   SuccessIcon,
   WarningIcon,
-} from "@healthalyst/icons";
+} from "@okrenahealth/icons";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@healthalyst/ui/primitives/accordion";
+} from "@okrenahealth/ui/primitives/accordion";
 import {
   FileStatusText,
   FileTile,
-} from "@healthalyst/ui/components/file-display/file-display";
-import { cn } from "@healthalyst/ui/lib/utilities";
-import type { StatusTone } from "@healthalyst/ui/types/status-tone";
+} from "@okrenahealth/ui/components/file-display/file-display";
+import { cn } from "@okrenahealth/ui/lib/utilities";
+import type { StatusTone } from "@okrenahealth/ui/types/status-tone";
 
 /** A link to the place where something can be changed or finished. */
 type ReviewLink = {

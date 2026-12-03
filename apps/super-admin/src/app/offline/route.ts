@@ -1,4 +1,4 @@
-import { createOfflineDocument } from "@healthalyst/pwa/offline-document";
+import { createOfflineDocument } from "@okrenahealth/pwa/offline-document";
 import { WEB_APP_CONFIGURATION } from "~/config/web-app";
 
 /** Built once, stored by the service worker and shown when a page cannot load offline. */

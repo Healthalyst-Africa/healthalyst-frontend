@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { StatusLabel } from "@healthalyst/ui/components/status-label";
-import type { StatusPresentation } from "@healthalyst/ui/types/status-tone";
+import { StatusLabel } from "@okrenahealth/ui/components/status-label";
+import type { StatusPresentation } from "@okrenahealth/ui/types/status-tone";
 
 type SignedInSession = {
   key: string;

@@ -1,4 +1,4 @@
-import type { StatusPresentation } from "@healthalyst/ui/types/status-tone";
+import type { StatusPresentation } from "@okrenahealth/ui/types/status-tone";
 import {
   AccountSecurityIcon,
   DeactivatedIcon,
@@ -6,7 +6,7 @@ import {
   JoinedIcon,
   PauseIcon,
   TwoStepOffIcon,
-} from "@healthalyst/icons";
+} from "@okrenahealth/icons";
 
 export const PLATFORM_ROLES = [
   "SUPER_ADMIN",

@@ -5,7 +5,7 @@ import {
   HERO_SLIDES,
 } from "~/config/authentication-showcase";
 import Image from "next/image";
-import { RotatingPhotographPanel } from "@healthalyst/ui/components/rotating-photograph-panel";
+import { RotatingPhotographPanel } from "@okrenahealth/ui/components/rotating-photograph-panel";
 import OkrenaHealthBrand from "~/components/ui/okrena-health-brand";
 
 const photographSlides = HERO_SLIDES.map((slide, slideIndex) => ({

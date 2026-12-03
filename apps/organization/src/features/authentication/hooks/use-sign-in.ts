@@ -5,7 +5,7 @@ import {
   signInWithPassword,
   signOut,
   verifySignInCode,
-} from "@healthalyst/platform-api/authentication-service";
+} from "@okrenahealth/platform-api/authentication-service";
 
 export function usePasswordSignInMutation() {
   return useMutation({ mutationFn: signInWithPassword });

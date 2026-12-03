@@ -1,9 +1,9 @@
 "use client";
 
-import { AddIcon, DeleteIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { Input } from "@healthalyst/ui/primitives/input";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { AddIcon, DeleteIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { Input } from "@okrenahealth/ui/primitives/input";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 type WeeklyHoursPeriod = {
   /** Stable within the editor, so rows keep focus while times change. */

@@ -1,8 +1,8 @@
 import {
   PlatformApiError,
   toPlatformApiError,
-} from "@healthalyst/platform-api/api-error";
-import { getPlatformHttpClient } from "@healthalyst/platform-api/http-client";
+} from "@okrenahealth/platform-api/api-error";
+import { getPlatformHttpClient } from "@okrenahealth/platform-api/http-client";
 import { BRANCHES_ENDPOINT } from "~/features/branch-selection/config/branch-selection";
 import {
   workspaceBranchListSchema,

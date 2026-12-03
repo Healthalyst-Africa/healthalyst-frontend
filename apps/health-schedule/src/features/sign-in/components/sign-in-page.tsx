@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { StateNotice } from "@healthalyst/ui/components/notice-banner";
-import { SignInForm } from "@healthalyst/ui/components/sign-in-form";
-import { SplitPanelLayout } from "@healthalyst/ui/components/split-panel-layout";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { StateNotice } from "@okrenahealth/ui/components/notice-banner";
+import { SignInForm } from "@okrenahealth/ui/components/sign-in-form";
+import { SplitPanelLayout } from "@okrenahealth/ui/components/split-panel-layout";
 import { RenameNotice } from "~/features/sign-in/components/rename-notice";
 import { useRenameNotice } from "~/features/sign-in/hooks/use-rename-notice";
 import { usePlatformSession } from "~/infrastructure/auth/platform-session-provider";

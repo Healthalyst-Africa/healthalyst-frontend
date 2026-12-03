@@ -1,13 +1,13 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { LoadingPlaceholder } from "@healthalyst/ui/components/loading-placeholder";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { LoadingPlaceholder } from "@okrenahealth/ui/components/loading-placeholder";
 import {
   NoticeBanner,
   StateNotice,
-} from "@healthalyst/ui/components/notice-banner";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
+} from "@okrenahealth/ui/components/notice-banner";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
 import { SENSITIVE_RECORD_LIMITS } from "~/features/sensitive-records/config/sensitive-records";
 import {
   useRecordSensitivity,

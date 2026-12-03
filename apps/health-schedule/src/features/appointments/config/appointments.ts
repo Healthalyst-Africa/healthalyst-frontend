@@ -1,4 +1,4 @@
-import type { StatusPresentation } from "@healthalyst/ui/types/status-tone";
+import type { StatusPresentation } from "@okrenahealth/ui/types/status-tone";
 import {
   ArrivedIcon,
   CancelAppointmentIcon,
@@ -11,7 +11,7 @@ import {
   NotCheckedInIcon,
   ReleasedTimeIcon,
   WaitlistIcon,
-} from "@healthalyst/icons";
+} from "@okrenahealth/icons";
 
 /** HealthSchedule API paths for free times, bookings and the waitlist. */
 export const APPOINTMENT_ENDPOINTS = {

@@ -3,20 +3,20 @@
 import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { RevokeIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { ChoiceCardGroup } from "@healthalyst/ui/components/choice-card-group";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { ExpandableSection } from "@healthalyst/ui/components/expandable-section";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { FormSection } from "@healthalyst/ui/components/form-section";
-import { LoadingPlaceholder } from "@healthalyst/ui/components/loading-placeholder";
-import { StateNotice } from "@healthalyst/ui/components/notice-banner";
-import { SelectField } from "@healthalyst/ui/components/select-field";
-import { StatusLabel } from "@healthalyst/ui/components/status-label";
-import { TextAreaField } from "@healthalyst/ui/components/text-area-field";
-import { TextField } from "@healthalyst/ui/components/text-field";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
+import { RevokeIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { ChoiceCardGroup } from "@okrenahealth/ui/components/choice-card-group";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { ExpandableSection } from "@okrenahealth/ui/components/expandable-section";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { FormSection } from "@okrenahealth/ui/components/form-section";
+import { LoadingPlaceholder } from "@okrenahealth/ui/components/loading-placeholder";
+import { StateNotice } from "@okrenahealth/ui/components/notice-banner";
+import { SelectField } from "@okrenahealth/ui/components/select-field";
+import { StatusLabel } from "@okrenahealth/ui/components/status-label";
+import { TextAreaField } from "@okrenahealth/ui/components/text-area-field";
+import { TextField } from "@okrenahealth/ui/components/text-field";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
 import {
   CONSENT_FIELD_LIMITS,
   CONSENT_METHOD_OPTIONS,

@@ -4,7 +4,7 @@ import {
   type VariantProps as VariantProperties,
 } from "class-variance-authority";
 
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 const badgeVariants = createClassVariants(
   "inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",

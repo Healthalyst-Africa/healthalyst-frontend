@@ -1,6 +1,6 @@
 "use client";
 
-import type { PlatformSession } from "@healthalyst/platform-api/authentication-service";
+import type { PlatformSession } from "@okrenahealth/platform-api/authentication-service";
 import { usePlatformSession } from "~/infrastructure/auth/platform-session-provider";
 import { usePlatformContextSwitchMutation } from "~/features/authentication/hooks/use-platform-authentication";
 import { useSignOutMutation } from "~/features/authentication/hooks/use-sign-in";

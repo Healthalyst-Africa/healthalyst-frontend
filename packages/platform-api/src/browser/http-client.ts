@@ -1,5 +1,5 @@
 import { PLATFORM_SESSION_SIGNALS } from "../config/browser-config";
-import { getPlatformApiBrowserAddress } from "@healthalyst/config/platform-api-environment";
+import { getPlatformApiBrowserAddress } from "@okrenahealth/config/platform-api-environment";
 import {
   createPlatformClient,
   type PlatformClient,

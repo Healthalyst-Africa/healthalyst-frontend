@@ -1,19 +1,19 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { HintText } from "@healthalyst/ui/components/hint-text";
+import { HintText } from "@okrenahealth/ui/components/hint-text";
 import {
   FieldError,
   FieldLegend,
   FieldSet,
-} from "@healthalyst/ui/primitives/field";
+} from "@okrenahealth/ui/primitives/field";
 import {
   RadioGroup,
   RadioGroupItem,
-} from "@healthalyst/ui/primitives/radio-group";
-import { FieldLabelText } from "@healthalyst/ui/components/forms/field-label-text";
-import { cn } from "@healthalyst/ui/lib/utilities";
-import type { StatusTone } from "@healthalyst/ui/types/status-tone";
+} from "@okrenahealth/ui/primitives/radio-group";
+import { FieldLabelText } from "@okrenahealth/ui/components/forms/field-label-text";
+import { cn } from "@okrenahealth/ui/lib/utilities";
+import type { StatusTone } from "@okrenahealth/ui/types/status-tone";
 
 type ChoiceCardOption = {
   value: string;

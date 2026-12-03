@@ -2,10 +2,10 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { ApplicationLauncherGrid } from "@healthalyst/ui/components/application-launcher-grid";
-import { BrandLoader } from "@healthalyst/ui/components/brand-loader";
-import { StatusPanel } from "@healthalyst/ui/components/status-panel";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { ApplicationLauncherGrid } from "@okrenahealth/ui/components/application-launcher-grid";
+import { BrandLoader } from "@okrenahealth/ui/components/brand-loader";
+import { StatusPanel } from "@okrenahealth/ui/components/status-panel";
 import OrganizationOnboardingLayout from "~/components/ui/organization-onboarding-layout";
 import { BRAND_MARK_SOURCE } from "~/config/brand";
 import { ORGANIZATION_ROUTES } from "~/config/routes";

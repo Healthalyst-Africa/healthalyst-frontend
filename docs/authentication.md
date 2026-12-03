@@ -41,21 +41,26 @@ MFA workflow returns the user to password sign-in; challenges are not persisted.
 
 Copy each app's `.env.example` into its ignored `.env.local`.
 
-| Variable                                          | Purpose                                                                          |
-| ------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_HEALTHALYST_PLATFORM_API_URL`        | Browser Platform API origin, or `/` for a same-origin `/v1` proxy                |
-| `HEALTHALYST_PLATFORM_API_URL`                    | Fixed upstream origin for that proxy; only needed when the public address is `/` |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY`                  | Public registration challenge key in the organisation hub                        |
-| `NEXT_PUBLIC_HEALTHALYST_ORGANIZATION_APP_URL`    | Hub navigation destination in HealthSchedule                                     |
-| `NEXT_PUBLIC_HEALTHALYST_SUPER_ADMIN_APP_URL`     | Super Admin destination for platform staff signing in through the hub            |
-| `NEXT_PUBLIC_HEALTHALYST_HEALTH_SCHEDULE_APP_URL` | HealthSchedule destination after sign-in and in the hub's product launcher       |
+| Variable                                            | Purpose                                                                          |
+| --------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_OKRENA_HEALTH_PLATFORM_API_URL`        | Browser Platform API origin, or `/` for a same-origin `/v1` proxy                |
+| `OKRENA_HEALTH_PLATFORM_API_URL`                    | Fixed upstream origin for that proxy; only needed when the public address is `/` |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY`                    | Public registration challenge key in the organisation hub                        |
+| `NEXT_PUBLIC_OKRENA_HEALTH_ORGANIZATION_APP_URL`    | Hub navigation destination in HealthSchedule                                     |
+| `NEXT_PUBLIC_OKRENA_HEALTH_SUPER_ADMIN_APP_URL`     | Super Admin destination for platform staff signing in through the hub            |
+| `NEXT_PUBLIC_OKRENA_HEALTH_HEALTH_SCHEDULE_APP_URL` | HealthSchedule destination after sign-in and in the hub's product launcher       |
+
+These names replaced the `HEALTHALYST_` ones in the Okrena Health rename. For
+one release `@okrenahealth/config` and the `/v1` rewrite still read the old
+name when the new one is unset, so deployments keep working until their
+settings are renamed. Set the new names; the fallback is then removed.
 
 Set the Super Admin destination to `http://localhost:3007` locally and to the
 deployed Super Admin app address for deployed builds.
 
 The public environment names and their URL/key validation live in
-`@healthalyst/config`. The Platform API package owns the `/v1` rewrite and reads
-the server-only `HEALTHALYST_PLATFORM_API_URL`. Keep each app's `.env.local` and
+`@okrenahealth/config`. The Platform API package owns the `/v1` rewrite and reads
+the server-only `OKRENA_HEALTH_PLATFORM_API_URL`. Keep each app's `.env.local` and
 deployment values in that app's environment: the apps build and deploy
 independently. `NEXT_PUBLIC_*` values are embedded in the browser bundle during
 the build, so they must be set for the intended environment before building.
@@ -63,8 +68,8 @@ the build, so they must be set for the intended environment before building.
 For local development against Render:
 
 ```dotenv
-NEXT_PUBLIC_HEALTHALYST_PLATFORM_API_URL=/
-HEALTHALYST_PLATFORM_API_URL=https://healthalyst-platform-api-dev.onrender.com
+NEXT_PUBLIC_OKRENA_HEALTH_PLATFORM_API_URL=/
+OKRENA_HEALTH_PLATFORM_API_URL=https://healthalyst-platform-api-dev.onrender.com
 ```
 
 Next.js rewrites `/v1/:path*` to the fixed Platform origin, preserving API paths,
@@ -81,8 +86,8 @@ HealthSchedule at `https://healthschedule.okrenahealth.com` and Super Admin
 at `https://admin.okrenahealth.com`. The hub keeps `/` and proxies `/v1` to
 the Platform API, so the HttpOnly refresh cookie is set on the hub's host.
 HealthSchedule and Super Admin set
-`NEXT_PUBLIC_HEALTHALYST_PLATFORM_API_URL=https://account.okrenahealth.com`
-and leave out `HEALTHALYST_PLATFORM_API_URL`. All three refresh through
+`NEXT_PUBLIC_OKRENA_HEALTH_PLATFORM_API_URL=https://account.okrenahealth.com`
+and leave out `OKRENA_HEALTH_PLATFORM_API_URL`. All three refresh through
 `https://account.okrenahealth.com/v1/auth/refresh`; the apps are subdomains
 of one site, so the `SameSite=Strict` cookie goes with each request and they
 share one session. Every product's sign-in therefore depends on the hub's host
@@ -144,10 +149,10 @@ between apps and organisations, and there is no OAuth SSO hand-off.
 
 HealthSchedule has one client for the HealthSchedule API, in
 `apps/health-schedule/src/infrastructure/api`. Its address,
-`NEXT_PUBLIC_HEALTHALYST_HEALTH_SCHEDULE_API_URL`, is either the API origin or
+`NEXT_PUBLIC_OKRENA_HEALTH_HEALTH_SCHEDULE_API_URL`, is either the API origin or
 this app's proxy path, `/health-schedule-api`. Use the proxy: the API does not
 accept browser `PATCH`, `PUT` or `DELETE` requests from other origins, and
-deployed hosts may not be on its origin list. `HEALTHALYST_HEALTH_SCHEDULE_API_URL`
+deployed hosts may not be on its origin list. `OKRENA_HEALTH_HEALTH_SCHEDULE_API_URL`
 is the proxy's fixed target. Before opening the workspace, HealthSchedule calls
 its own `GET /v1/organization`; a `PRODUCT_NOT_ENABLED` or product-audience
 refusal shows a "still being set up" notice with a retry, because approval can

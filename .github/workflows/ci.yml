@@ -42,7 +42,7 @@ jobs:
         # The Next.js config refuses to build without a Platform API address,
         # and HealthSchedule refuses to build without its API address.
         env:
-          NEXT_PUBLIC_HEALTHALYST_PLATFORM_API_URL: /
-          HEALTHALYST_PLATFORM_API_URL: https://healthalyst-platform-api-dev.onrender.com
-          NEXT_PUBLIC_HEALTHALYST_HEALTH_SCHEDULE_API_URL: /health-schedule-api
-          HEALTHALYST_HEALTH_SCHEDULE_API_URL: https://healthalyst-healthschedule-api-dev.onrender.com
+          NEXT_PUBLIC_OKRENA_HEALTH_PLATFORM_API_URL: /
+          OKRENA_HEALTH_PLATFORM_API_URL: https://healthalyst-platform-api-dev.onrender.com
+          NEXT_PUBLIC_OKRENA_HEALTH_HEALTH_SCHEDULE_API_URL: /health-schedule-api
+          OKRENA_HEALTH_HEALTH_SCHEDULE_API_URL: https://healthalyst-healthschedule-api-dev.onrender.com

@@ -3,11 +3,11 @@
 import { useEffect } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
-import { SelectField } from "@healthalyst/ui/components/select-field";
-import { TextField } from "@healthalyst/ui/components/text-field";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
+import { SelectField } from "@okrenahealth/ui/components/select-field";
+import { TextField } from "@okrenahealth/ui/components/text-field";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
 import { CALENDAR_KIND_OPTIONS } from "~/features/schedule-setup/config/schedule-setup";
 import {
   useCreateScheduleCalendar,

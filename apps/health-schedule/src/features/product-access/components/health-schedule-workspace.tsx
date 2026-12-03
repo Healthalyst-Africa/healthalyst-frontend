@@ -1,10 +1,10 @@
 "use client";
 
 import type { ReactNode } from "react";
-import type { PlatformSession } from "@healthalyst/platform-api/authentication-service";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { BrandLoader } from "@healthalyst/ui/components/brand-loader";
-import { StateNotice } from "@healthalyst/ui/components/notice-banner";
+import type { PlatformSession } from "@okrenahealth/platform-api/authentication-service";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { BrandLoader } from "@okrenahealth/ui/components/brand-loader";
+import { StateNotice } from "@okrenahealth/ui/components/notice-banner";
 import { BRAND_MARK_SOURCE } from "~/config/brand";
 import { HealthScheduleShell } from "~/features/product-access/components/health-schedule-shell";
 import {

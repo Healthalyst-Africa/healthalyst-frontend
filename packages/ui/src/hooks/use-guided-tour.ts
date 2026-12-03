@@ -6,7 +6,7 @@ import "driver.js/dist/driver.css";
 import type {
   GuidedTourEnding,
   GuidedTourStep,
-} from "@healthalyst/ui/types/guided-tour";
+} from "@okrenahealth/ui/types/guided-tour";
 
 type StartGuidedTourOptions = {
   steps: readonly GuidedTourStep[];

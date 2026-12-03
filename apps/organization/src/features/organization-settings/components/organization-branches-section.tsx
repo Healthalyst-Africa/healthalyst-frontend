@@ -2,18 +2,18 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
-import { AddIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { DataTable } from "@healthalyst/ui/components/data-table";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { SectionHeading } from "@healthalyst/ui/components/section-heading";
-import { TextField } from "@healthalyst/ui/components/text-field";
-import { EmptyOrganizationsIllustration } from "@healthalyst/ui/illustrations/empty-organizations-illustration";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
+import { AddIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { DataTable } from "@okrenahealth/ui/components/data-table";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { SectionHeading } from "@okrenahealth/ui/components/section-heading";
+import { TextField } from "@okrenahealth/ui/components/text-field";
+import { EmptyOrganizationsIllustration } from "@okrenahealth/ui/illustrations/empty-organizations-illustration";
 import type {
   DataTableColumn,
   DataTableState,
-} from "@healthalyst/ui/types/data-table";
+} from "@okrenahealth/ui/types/data-table";
 import { getBranchSettingsRoute } from "~/config/routes";
 import {
   usePlatformBranchCreateMutation,

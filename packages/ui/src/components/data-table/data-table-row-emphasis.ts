@@ -1,4 +1,4 @@
-import type { DataTableRowEmphasis } from "@healthalyst/ui/types/data-table";
+import type { DataTableRowEmphasis } from "@okrenahealth/ui/types/data-table";
 
 /** Table rows: a tint fading from the leading edge, which is marked in colour. */
 export const ROW_EMPHASIS_CLASS_NAMES: Record<DataTableRowEmphasis, string> = {

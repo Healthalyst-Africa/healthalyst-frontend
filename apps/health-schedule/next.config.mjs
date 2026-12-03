@@ -1,10 +1,10 @@
 import { fileURLToPath } from "node:url";
-import { withHealthAlystPwa } from "@healthalyst/pwa/next-config";
+import { withOkrenaHealthPwa } from "@okrenahealth/pwa/next-config";
 import {
   createHealthScheduleApiRewritesFromEnvironment,
   createPlatformApiRewritesFromEnvironment,
-} from "@healthalyst/platform-api/next-config";
-import { getHealthScheduleApiBrowserAddress } from "@healthalyst/config/platform-api-environment";
+} from "@okrenahealth/platform-api/next-config";
+import { getHealthScheduleApiBrowserAddress } from "@okrenahealth/config/platform-api-environment";
 
 const NO_STORE_HEADERS = [{ key: "Cache-Control", value: "no-store" }];
 const healthScheduleApiAddress = getHealthScheduleApiBrowserAddress();
@@ -33,15 +33,15 @@ const nextConfiguration = {
   output: "standalone",
   outputFileTracingRoot: fileURLToPath(new URL("../..", import.meta.url)),
   transpilePackages: [
-    "@healthalyst/config",
-    "@healthalyst/ui",
-    "@healthalyst/icons",
-    "@healthalyst/platform-api",
-    "@healthalyst/pwa",
+    "@okrenahealth/config",
+    "@okrenahealth/ui",
+    "@okrenahealth/icons",
+    "@okrenahealth/platform-api",
+    "@okrenahealth/pwa",
   ],
   typescript: {
     ignoreBuildErrors: false,
   },
 };
 
-export default withHealthAlystPwa(nextConfiguration);
+export default withOkrenaHealthPwa(nextConfiguration);

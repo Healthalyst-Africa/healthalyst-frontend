@@ -16,8 +16,8 @@ The organisation hub keeps the matching Zod schema in
 The app-local helper in `src/shared/forms/form-validation.ts` turns schema
 errors into field messages and focuses the first invalid control.
 
-Import metadata from `@healthalyst/ui/types/form-definition`, and shared field
-name operations from `@healthalyst/ui/forms/form-definition`. The public
+Import metadata from `@okrenahealth/ui/types/form-definition`, and shared field
+name operations from `@okrenahealth/ui/forms/form-definition`. The public
 `DynamicFormFields` composition delegates to private field and label renderers;
 validation, limits, options and workflow state remain in the app.
 

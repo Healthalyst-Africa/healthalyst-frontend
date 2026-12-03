@@ -1,4 +1,4 @@
-import type { FormFieldDefinition } from "@healthalyst/ui/types/form-definition";
+import type { FormFieldDefinition } from "@okrenahealth/ui/types/form-definition";
 import { LOCAL_GOVERNMENT_AREA_FIELD_TEXT } from "~/shared/organization/config/local-government-areas";
 import type { LocalGovernmentAreaChoice } from "~/shared/organization/hooks/use-local-government-area-choice";
 

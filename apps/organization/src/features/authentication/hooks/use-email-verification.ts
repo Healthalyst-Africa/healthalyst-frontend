@@ -4,7 +4,7 @@ import { useMutation } from "@tanstack/react-query";
 import {
   resendEmailVerification,
   verifyPlatformEmailAddress,
-} from "@healthalyst/platform-api/authentication-service";
+} from "@okrenahealth/platform-api/authentication-service";
 export function useEmailVerificationResendMutation() {
   return useMutation({ mutationFn: resendEmailVerification });
 }

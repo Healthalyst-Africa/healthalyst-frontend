@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
 import { ORGANIZATION_ROUTES } from "~/config/routes";
 
 /** Where roles and their permissions are managed, from organisation settings. */

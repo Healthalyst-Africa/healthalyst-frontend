@@ -1,6 +1,6 @@
-import { PUBLIC_PLATFORM_REQUEST } from "@healthalyst/platform-api/config";
-import { getPlatformHttpClient } from "@healthalyst/platform-api/http-client";
-import { toPlatformApiError } from "@healthalyst/platform-api/api-error";
+import { PUBLIC_PLATFORM_REQUEST } from "@okrenahealth/platform-api/config";
+import { getPlatformHttpClient } from "@okrenahealth/platform-api/http-client";
+import { toPlatformApiError } from "@okrenahealth/platform-api/api-error";
 import {
   getInvitationEndpoint,
   UNEXPECTED_INVITATION_RESPONSE,

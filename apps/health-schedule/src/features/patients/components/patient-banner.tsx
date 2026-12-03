@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import {
   RecordHeader,
   type RecordHeaderStatus,
-} from "@healthalyst/ui/components/record-header";
+} from "@okrenahealth/ui/components/record-header";
 import {
   ALLERGY_SEVERITY_OPTIONS,
   COVER_TAGS,

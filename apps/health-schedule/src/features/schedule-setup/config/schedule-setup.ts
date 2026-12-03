@@ -4,8 +4,8 @@ import {
   PlayIcon,
   SwitchOffIcon,
   SwitchOnIcon,
-} from "@healthalyst/icons";
-import type { StatusPresentation } from "@healthalyst/ui/types/status-tone";
+} from "@okrenahealth/icons";
+import type { StatusPresentation } from "@okrenahealth/ui/types/status-tone";
 /** HealthSchedule API paths for schedule setup. */
 export const SCHEDULE_ENDPOINTS = {
   calendars: "/v1/schedule/resources",

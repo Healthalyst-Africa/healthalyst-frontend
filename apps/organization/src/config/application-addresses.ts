@@ -1,7 +1,7 @@
 import {
   getHealthScheduleApplicationAddress,
   getSuperAdminApplicationAddress,
-} from "@healthalyst/config/environment";
+} from "@okrenahealth/config/environment";
 import type { OrganizationProductCode } from "~/shared/organization/config/organization-products";
 
 const SUPER_ADMIN_DASHBOARD_PATH = "/dashboard";

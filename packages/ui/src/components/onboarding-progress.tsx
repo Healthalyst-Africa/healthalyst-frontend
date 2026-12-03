@@ -1,6 +1,6 @@
 import type { MouseEvent } from "react";
-import { SuccessIcon } from "@healthalyst/icons";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { SuccessIcon } from "@okrenahealth/icons";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 export type OnboardingProgressStep = {
   identifier: string;

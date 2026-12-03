@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { WaitlistIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
-import { SelectField } from "@healthalyst/ui/components/select-field";
-import { TextAreaField } from "@healthalyst/ui/components/text-area-field";
-import { TimeSlotPicker } from "@healthalyst/ui/components/time-slot-picker";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
+import { WaitlistIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
+import { SelectField } from "@okrenahealth/ui/components/select-field";
+import { TextAreaField } from "@okrenahealth/ui/components/text-area-field";
+import { TimeSlotPicker } from "@okrenahealth/ui/components/time-slot-picker";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
 import { PatientPicker } from "~/features/appointments/components/patient-picker";
 import {
   APPOINTMENT_TEXT_LIMITS,

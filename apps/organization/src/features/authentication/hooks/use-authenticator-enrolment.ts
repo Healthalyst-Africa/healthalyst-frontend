@@ -5,7 +5,7 @@ import {
   confirmAuthenticator,
   startAuthenticatorSetup,
   type AuthenticatorConfirmationRequest,
-} from "@healthalyst/platform-api/authentication-service";
+} from "@okrenahealth/platform-api/authentication-service";
 
 export function useAuthenticatorSetupMutation(enrolmentToken: string) {
   return useMutation({

@@ -3,12 +3,12 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
-import { ChevronLeftIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { LoadingPlaceholder } from "@healthalyst/ui/components/loading-placeholder";
-import { StateNotice } from "@healthalyst/ui/components/notice-banner";
-import { RecordTabs } from "@healthalyst/ui/components/record-tabs";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
+import { ChevronLeftIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { LoadingPlaceholder } from "@okrenahealth/ui/components/loading-placeholder";
+import { StateNotice } from "@okrenahealth/ui/components/notice-banner";
+import { RecordTabs } from "@okrenahealth/ui/components/record-tabs";
 import { HEALTH_SCHEDULE_ROUTES } from "~/config/routes";
 import { NotesSection } from "~/features/clinical-record/components/notes-section";
 import { ProblemsSection } from "~/features/clinical-record/components/problems-section";

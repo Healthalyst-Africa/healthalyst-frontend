@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 type DetailListItem = {
   term: string;

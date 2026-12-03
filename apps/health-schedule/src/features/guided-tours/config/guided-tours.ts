@@ -1,4 +1,4 @@
-import type { GuidedTourStep } from "@healthalyst/ui/types/guided-tour";
+import type { GuidedTourStep } from "@okrenahealth/ui/types/guided-tour";
 import type { HealthSchedulePage } from "~/features/guided-tours/config/page-guides";
 
 function anchor(name: string): string {

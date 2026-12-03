@@ -3,12 +3,12 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
 import type { z } from "zod";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
 import {
   signInWithPassword,
   verifySignInCode,
   type SignInMethod,
-} from "@healthalyst/platform-api/authentication-service";
+} from "@okrenahealth/platform-api/authentication-service";
 import {
   EXPIRED_CHALLENGE_ERROR_CODES,
   SIGN_IN_FORM_IDENTIFIER,

@@ -2,10 +2,10 @@
 
 import type { ReactNode } from "react";
 import { Controller, type UseFormReturn } from "react-hook-form";
-import { CheckboxField } from "@healthalyst/ui/components/checkbox-field";
-import { FormSection } from "@healthalyst/ui/components/form-section";
-import { SelectField } from "@healthalyst/ui/components/select-field";
-import { TextField } from "@healthalyst/ui/components/text-field";
+import { CheckboxField } from "@okrenahealth/ui/components/checkbox-field";
+import { FormSection } from "@okrenahealth/ui/components/form-section";
+import { SelectField } from "@okrenahealth/ui/components/select-field";
+import { TextField } from "@okrenahealth/ui/components/text-field";
 import {
   CONTACT_CHANNEL_OPTIONS,
   CONTACT_LANGUAGE_OPTIONS,

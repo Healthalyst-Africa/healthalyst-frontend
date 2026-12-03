@@ -1,10 +1,10 @@
 "use client";
 
-import { AddToHomeScreenIcon, ShareIcon } from "@healthalyst/icons";
-import { useConnectionStatus } from "@healthalyst/pwa/hooks/use-connection-status";
-import { useInstallOffer } from "@healthalyst/pwa/hooks/use-install-offer";
-import { useServiceWorker } from "@healthalyst/pwa/hooks/use-service-worker";
-import { AppStatusRegion } from "@healthalyst/ui/components/app-status-region";
+import { AddToHomeScreenIcon, ShareIcon } from "@okrenahealth/icons";
+import { useConnectionStatus } from "@okrenahealth/pwa/hooks/use-connection-status";
+import { useInstallOffer } from "@okrenahealth/pwa/hooks/use-install-offer";
+import { useServiceWorker } from "@okrenahealth/pwa/hooks/use-service-worker";
+import { AppStatusRegion } from "@okrenahealth/ui/components/app-status-region";
 import { WEB_APP_CONFIGURATION } from "~/config/web-app";
 
 /** Registers the service worker and shows the offline and update notices. */

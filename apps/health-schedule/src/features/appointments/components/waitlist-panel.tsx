@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { BookAppointmentIcon, DeleteIcon } from "@healthalyst/icons";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { DataTable } from "@healthalyst/ui/components/data-table";
-import { EmptyReviewQueueIllustration } from "@healthalyst/ui/illustrations/empty-review-queue-illustration";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
-import type { DataTableColumn } from "@healthalyst/ui/types/data-table";
+import { BookAppointmentIcon, DeleteIcon } from "@okrenahealth/icons";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { DataTable } from "@okrenahealth/ui/components/data-table";
+import { EmptyReviewQueueIllustration } from "@okrenahealth/ui/illustrations/empty-review-queue-illustration";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
+import type { DataTableColumn } from "@okrenahealth/ui/types/data-table";
 import {
   APPOINTMENT_TEXT_LIMITS,
   BOOKING_TAGS,

@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { SelectField } from "@healthalyst/ui/components/select-field";
-import { TextField } from "@healthalyst/ui/components/text-field";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { SelectField } from "@okrenahealth/ui/components/select-field";
+import { TextField } from "@okrenahealth/ui/components/text-field";
 import {
   PATIENT_SEX_OPTIONS,
   UNKNOWN_PATIENT_LABEL_LENGTH,

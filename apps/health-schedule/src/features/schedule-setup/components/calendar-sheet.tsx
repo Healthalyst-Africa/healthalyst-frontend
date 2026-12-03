@@ -3,18 +3,18 @@
 import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { PauseIcon, PlayIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { DetailSheet } from "@healthalyst/ui/components/detail-sheet";
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
-import { SectionHeading } from "@healthalyst/ui/components/section-heading";
-import { StatusLabel } from "@healthalyst/ui/components/status-label";
-import { TextField } from "@healthalyst/ui/components/text-field";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
+import { PauseIcon, PlayIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { DetailSheet } from "@okrenahealth/ui/components/detail-sheet";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
+import { SectionHeading } from "@okrenahealth/ui/components/section-heading";
+import { StatusLabel } from "@okrenahealth/ui/components/status-label";
+import { TextField } from "@okrenahealth/ui/components/text-field";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
 import {
   WeeklyHoursEditor,
   type WeeklyHoursDay,
-} from "@healthalyst/ui/components/weekly-hours-editor";
+} from "@okrenahealth/ui/components/weekly-hours-editor";
 import {
   NEW_WORKING_PERIOD,
   SCHEDULE_FIELD_LIMITS,

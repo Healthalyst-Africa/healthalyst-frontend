@@ -4,8 +4,8 @@ import { useState } from "react";
 import {
   describeNewPassword,
   type PasswordLengthLimits,
-} from "@healthalyst/ui/forms/new-password-feedback";
-import type { FieldStatus } from "@healthalyst/ui/types/field-status";
+} from "@okrenahealth/ui/forms/new-password-feedback";
+import type { FieldStatus } from "@okrenahealth/ui/types/field-status";
 
 type NewPasswordFieldNames = {
   password: string;

@@ -9,15 +9,15 @@ import {
   Field,
   FieldError,
   FieldLabel,
-} from "@healthalyst/ui/primitives/field";
-import { HintText } from "@healthalyst/ui/components/hint-text";
-import { Input } from "@healthalyst/ui/primitives/input";
-import { PasswordInput } from "@healthalyst/ui/components/password-input";
-import { FieldStatusMessage } from "@healthalyst/ui/components/forms/field-status-message";
-import { isFocusLeaving } from "@healthalyst/ui/lib/focus";
-import { FieldLabelText } from "@healthalyst/ui/components/forms/field-label-text";
-import { cn } from "@healthalyst/ui/lib/utilities";
-import type { FieldStatus } from "@healthalyst/ui/types/field-status";
+} from "@okrenahealth/ui/primitives/field";
+import { HintText } from "@okrenahealth/ui/components/hint-text";
+import { Input } from "@okrenahealth/ui/primitives/input";
+import { PasswordInput } from "@okrenahealth/ui/components/password-input";
+import { FieldStatusMessage } from "@okrenahealth/ui/components/forms/field-status-message";
+import { isFocusLeaving } from "@okrenahealth/ui/lib/focus";
+import { FieldLabelText } from "@okrenahealth/ui/components/forms/field-label-text";
+import { cn } from "@okrenahealth/ui/lib/utilities";
+import type { FieldStatus } from "@okrenahealth/ui/types/field-status";
 
 type TextFieldProperties = Omit<
   ComponentPropsWithoutRef<"input">,

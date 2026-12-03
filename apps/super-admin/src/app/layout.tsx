@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Inter, Young_Serif } from "next/font/google";
-import "@healthalyst/ui/styles.css";
+import "@okrenahealth/ui/styles.css";
 import "./globals.css";
 import { ApplicationQueryProvider } from "~/infrastructure/query/query-provider";
 import { StaffSessionProvider } from "~/infrastructure/auth/staff-session-provider";

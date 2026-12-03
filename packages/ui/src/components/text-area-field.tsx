@@ -9,11 +9,11 @@ import {
   Field,
   FieldError,
   FieldLabel,
-} from "@healthalyst/ui/primitives/field";
-import { HintText } from "@healthalyst/ui/components/hint-text";
-import { Textarea } from "@healthalyst/ui/primitives/textarea";
-import { FieldLabelText } from "@healthalyst/ui/components/forms/field-label-text";
-import { cn } from "@healthalyst/ui/lib/utilities";
+} from "@okrenahealth/ui/primitives/field";
+import { HintText } from "@okrenahealth/ui/components/hint-text";
+import { Textarea } from "@okrenahealth/ui/primitives/textarea";
+import { FieldLabelText } from "@okrenahealth/ui/components/forms/field-label-text";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 type TextAreaFieldProperties = Omit<
   ComponentPropsWithoutRef<"textarea">,

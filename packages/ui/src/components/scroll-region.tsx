@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /** How tall the box may grow before its content scrolls inside it. */
 const SCROLL_REGION_HEIGHTS = {

@@ -3,16 +3,16 @@
 import { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { CheckboxField } from "@healthalyst/ui/components/checkbox-field";
-import { DetailSheet } from "@healthalyst/ui/components/detail-sheet";
-import { FormMessage } from "@healthalyst/ui/components/form-message";
-import { MultiSelectField } from "@healthalyst/ui/components/multi-select-field";
-import { SectionHeading } from "@healthalyst/ui/components/section-heading";
-import { SelectField } from "@healthalyst/ui/components/select-field";
-import { TextAreaField } from "@healthalyst/ui/components/text-area-field";
-import { TextField } from "@healthalyst/ui/components/text-field";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { CheckboxField } from "@okrenahealth/ui/components/checkbox-field";
+import { DetailSheet } from "@okrenahealth/ui/components/detail-sheet";
+import { FormMessage } from "@okrenahealth/ui/components/form-message";
+import { MultiSelectField } from "@okrenahealth/ui/components/multi-select-field";
+import { SectionHeading } from "@okrenahealth/ui/components/section-heading";
+import { SelectField } from "@okrenahealth/ui/components/select-field";
+import { TextAreaField } from "@okrenahealth/ui/components/text-area-field";
+import { TextField } from "@okrenahealth/ui/components/text-field";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
 import {
   MODALITY_OPTIONS,
   SCHEDULE_FIELD_LIMITS as LIMITS,

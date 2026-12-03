@@ -2,7 +2,7 @@
 
 import { useCallback } from "react";
 import { usePathname } from "next/navigation";
-import { useGuidedTour } from "@healthalyst/ui/hooks/use-guided-tour";
+import { useGuidedTour } from "@okrenahealth/ui/hooks/use-guided-tour";
 import {
   GUIDED_TOURS,
   hasGuidedTour,

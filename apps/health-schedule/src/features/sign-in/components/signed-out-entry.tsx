@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { BrandLoader } from "@healthalyst/ui/components/brand-loader";
-import { StateNotice } from "@healthalyst/ui/components/notice-banner";
+import { BrandLoader } from "@okrenahealth/ui/components/brand-loader";
+import { StateNotice } from "@okrenahealth/ui/components/notice-banner";
 import { BRAND_MARK_SOURCE } from "~/config/brand";
 import { getOrganizationAppLinks } from "~/features/organization-access/services/organization-app-links";
 import { StatusPageLayout } from "~/features/product-access/components/product-access-notice";
@@ -31,7 +31,7 @@ export function SignedOutEntry() {
         <StateNotice tone="error" title="Sign-in is not set up">
           <p>
             The Okrena Health account address is not configured. Set
-            NEXT_PUBLIC_HEALTHALYST_ORGANIZATION_APP_URL.
+            NEXT_PUBLIC_OKRENA_HEALTH_ORGANIZATION_APP_URL.
           </p>
         </StateNotice>
       </StatusPageLayout>

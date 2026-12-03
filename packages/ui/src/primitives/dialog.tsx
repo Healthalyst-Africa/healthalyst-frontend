@@ -2,10 +2,10 @@
 
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { CloseIcon } from "@healthalyst/icons";
+import { CloseIcon } from "@okrenahealth/icons";
 
-import { cn } from "@healthalyst/ui/lib/utilities";
-import { useReturnFocus } from "@healthalyst/ui/hooks/use-return-focus";
+import { cn } from "@okrenahealth/ui/lib/utilities";
+import { useReturnFocus } from "@okrenahealth/ui/hooks/use-return-focus";
 
 const Dialog = DialogPrimitive.Root;
 

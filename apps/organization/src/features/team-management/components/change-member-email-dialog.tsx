@@ -1,11 +1,11 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { StepUpDialog } from "@healthalyst/ui/components/step-up-dialog";
-import { TextAreaField } from "@healthalyst/ui/components/text-area-field";
-import { TextField } from "@healthalyst/ui/components/text-field";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { StepUpDialog } from "@okrenahealth/ui/components/step-up-dialog";
+import { TextAreaField } from "@okrenahealth/ui/components/text-area-field";
+import { TextField } from "@okrenahealth/ui/components/text-field";
 import { useStepUpProtection } from "~/features/account-security/hooks/use-step-up-protection";
 import { SIGN_IN_LIMITS } from "~/features/authentication/config/authentication-limits";
 import { CODE_LENGTH } from "~/features/authentication/config/authenticator-enrolment";

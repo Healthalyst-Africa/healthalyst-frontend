@@ -1,16 +1,16 @@
 "use client";
-import { BrandLoader } from "@healthalyst/ui/components/brand-loader";
+import { BrandLoader } from "@okrenahealth/ui/components/brand-loader";
 import { BRAND_MARK_SOURCE, BRAND_NAME } from "~/config/brand";
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { SignOutIcon } from "@healthalyst/icons";
-import { AccountMenu } from "@healthalyst/ui/components/account-menu";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { DashboardShell } from "@healthalyst/ui/components/dashboard-shell";
-import { NotificationPanel } from "@healthalyst/ui/components/notification-panel";
-import { SearchField } from "@healthalyst/ui/components/search-field";
-import { Wordmark } from "@healthalyst/ui/components/wordmark";
+import { SignOutIcon } from "@okrenahealth/icons";
+import { AccountMenu } from "@okrenahealth/ui/components/account-menu";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { DashboardShell } from "@okrenahealth/ui/components/dashboard-shell";
+import { NotificationPanel } from "@okrenahealth/ui/components/notification-panel";
+import { SearchField } from "@okrenahealth/ui/components/search-field";
+import { Wordmark } from "@okrenahealth/ui/components/wordmark";
 import { useStaffWorkspace } from "~/features/staff-workspace/hooks/use-staff-workspace";
 import { filterWorkspaceNavigation } from "~/features/staff-workspace/utilities/filter-workspace-navigation";
 

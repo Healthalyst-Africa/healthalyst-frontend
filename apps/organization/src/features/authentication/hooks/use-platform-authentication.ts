@@ -15,7 +15,7 @@ import {
   verifyPhoneNumber,
   verifyStepUpCode,
   type SignInMethod,
-} from "@healthalyst/platform-api/authentication-service";
+} from "@okrenahealth/platform-api/authentication-service";
 import { PLATFORM_SESSIONS_QUERY_KEY } from "~/features/account-security/config/account-security";
 
 export function usePlatformSessionsQuery({ userId }: { userId: string }) {

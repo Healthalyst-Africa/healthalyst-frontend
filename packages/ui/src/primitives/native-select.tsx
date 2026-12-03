@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { cn } from "@healthalyst/ui/lib/utilities";
-import { ChevronDownIcon } from "@healthalyst/icons";
+import { cn } from "@okrenahealth/ui/lib/utilities";
+import { ChevronDownIcon } from "@okrenahealth/icons";
 
 type NativeSelectProperties = React.ComponentPropsWithoutRef<"select"> & {
   controlSize?: "small" | "default";

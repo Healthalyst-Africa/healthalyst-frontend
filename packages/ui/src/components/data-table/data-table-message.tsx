@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { EmptyState } from "@healthalyst/ui/components/empty-state";
+import { EmptyState } from "@okrenahealth/ui/components/empty-state";
 
 export function DataTableMessage({
   illustration,

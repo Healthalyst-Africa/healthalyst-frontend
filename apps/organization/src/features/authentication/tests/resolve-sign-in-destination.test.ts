@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { PlatformSession } from "@healthalyst/platform-api/authentication-service";
+import type { PlatformSession } from "@okrenahealth/platform-api/authentication-service";
 import { resolveSignInDestination } from "~/features/authentication/utilities/resolve-sign-in-destination";
 import { readProductsFromQuery } from "~/shared/organization/utilities/read-products-from-query";
 

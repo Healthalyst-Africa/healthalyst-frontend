@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import type { FormOption } from "@healthalyst/ui/types/form-definition";
+import type { FormOption } from "@okrenahealth/ui/types/form-definition";
 import {
   LOCAL_GOVERNMENT_AREA_CONFIGURATION,
   LOCAL_GOVERNMENT_AREA_FIELD_TEXT,

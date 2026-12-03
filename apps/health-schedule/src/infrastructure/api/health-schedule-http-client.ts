@@ -1,5 +1,5 @@
-import { getHealthScheduleApiBrowserAddress } from "@healthalyst/config/platform-api-environment";
-import { createProductHttpClient } from "@healthalyst/platform-api/http-client";
+import { getHealthScheduleApiBrowserAddress } from "@okrenahealth/config/platform-api-environment";
+import { createProductHttpClient } from "@okrenahealth/platform-api/http-client";
 
 type HealthScheduleHttpClient = ReturnType<typeof createProductHttpClient>;
 

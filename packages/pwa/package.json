@@ -1,5 +1,5 @@
 {
-  "name": "@healthalyst/pwa",
+  "name": "@okrenahealth/pwa",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -32,8 +32,8 @@
     "react": ">=19.0.0"
   },
   "devDependencies": {
-    "@healthalyst/eslint-config": "workspace:*",
-    "@healthalyst/typescript-config": "workspace:*",
+    "@okrenahealth/eslint-config": "workspace:*",
+    "@okrenahealth/typescript-config": "workspace:*",
     "@types/node": "^26.6.6",
     "@types/react": "19.3.0",
     "eslint": "^10.15.0",

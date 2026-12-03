@@ -1,6 +1,6 @@
-import { BrandLoader } from "@healthalyst/ui/components/brand-loader";
+import { BrandLoader } from "@okrenahealth/ui/components/brand-loader";
 import { BRAND_MARK_SOURCE } from "~/config/brand";
-import { StatusPanel } from "@healthalyst/ui/components/status-panel";
+import { StatusPanel } from "@okrenahealth/ui/components/status-panel";
 
 type AuthenticatedApplicationRedirectStateProperties = {
   isRedirecting: boolean;

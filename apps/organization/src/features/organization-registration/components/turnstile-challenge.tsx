@@ -7,9 +7,9 @@ import {
   TURNSTILE_STATUS_MESSAGES,
 } from "~/features/organization-registration/config/turnstile";
 import { describeTurnstileFailure } from "~/features/organization-registration/utilities/turnstile-failure";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
 import Script from "next/script";
-import { LabelledControlGroup } from "@healthalyst/ui/components/labelled-control-group";
+import { LabelledControlGroup } from "@okrenahealth/ui/components/labelled-control-group";
 
 export default function TurnstileChallenge({
   onResponseTokenChange,

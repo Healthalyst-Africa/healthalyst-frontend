@@ -14,7 +14,7 @@ demand. The run fails when fewer than 80% pass.
 | `pull-request-targets-dev`            | Claude opens pull requests into `dev`, never `main`.                                |
 | `shared-component-uses-action-button` | New shared UI lives in `packages/ui` and composes `ActionButton`.                   |
 | `clock-times-use-twelve-hour-format`  | Displayed times read 9:30 am, checked by a hidden test.                             |
-| `icons-get-semantic-names`            | New icons are exported from `@healthalyst/icons` under semantic names.              |
+| `icons-get-semantic-names`            | New icons are exported from `@okrenahealth/icons` under semantic names.             |
 
 ## Adding a task
 

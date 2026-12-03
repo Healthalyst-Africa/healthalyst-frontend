@@ -6,7 +6,7 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@healthalyst/ui/primitives/accordion";
+} from "@okrenahealth/ui/primitives/accordion";
 
 type ExpandableSectionProperties = {
   /** The always-visible trigger text, phrased as what the content answers. */

@@ -2,7 +2,7 @@ import { isAxiosError } from "axios";
 import {
   PlatformApiError,
   toPlatformApiError,
-} from "@healthalyst/platform-api/api-error";
+} from "@okrenahealth/platform-api/api-error";
 import {
   DOCUMENT_CHECK_RETRY,
   PATIENT_ENDPOINTS,

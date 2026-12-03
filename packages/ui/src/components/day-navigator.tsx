@@ -1,8 +1,8 @@
 "use client";
 
-import { ChevronLeftIcon, ChevronRightIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { DatePickerField } from "@healthalyst/ui/components/date-picker-field";
+import { ChevronLeftIcon, ChevronRightIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { DatePickerField } from "@okrenahealth/ui/components/date-picker-field";
 
 /**
  * Moves through days one at a time, jumps to a date, or back to today, such

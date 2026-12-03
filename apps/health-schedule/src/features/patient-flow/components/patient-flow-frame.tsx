@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { StateNotice } from "@healthalyst/ui/components/notice-banner";
+import { StateNotice } from "@okrenahealth/ui/components/notice-banner";
 import { BranchSelectionNotice } from "~/features/branch-selection/components/branch-selection-notice";
 import type { WorkspaceBranch } from "~/features/branch-selection/schemas/branch-schema";
 import { useWorkspace } from "~/shared/workspace/workspace-context";

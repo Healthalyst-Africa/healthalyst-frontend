@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { AddIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { EmptyState } from "@healthalyst/ui/components/empty-state";
-import { LoadingPlaceholder } from "@healthalyst/ui/components/loading-placeholder";
-import { StateNotice } from "@healthalyst/ui/components/notice-banner";
-import { StatusLabel } from "@healthalyst/ui/components/status-label";
-import { DocumentsCompleteIllustration } from "@healthalyst/ui/illustrations/documents-complete-illustration";
-import { ScrollRegion } from "@healthalyst/ui/components/scroll-region";
+import { AddIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { EmptyState } from "@okrenahealth/ui/components/empty-state";
+import { LoadingPlaceholder } from "@okrenahealth/ui/components/loading-placeholder";
+import { StateNotice } from "@okrenahealth/ui/components/notice-banner";
+import { StatusLabel } from "@okrenahealth/ui/components/status-label";
+import { DocumentsCompleteIllustration } from "@okrenahealth/ui/illustrations/documents-complete-illustration";
+import { ScrollRegion } from "@okrenahealth/ui/components/scroll-region";
 import { NOTE_STATUS_PRESENTATION } from "~/features/clinical-record/config/clinical-record";
 import {
   NoteEditorSheet,

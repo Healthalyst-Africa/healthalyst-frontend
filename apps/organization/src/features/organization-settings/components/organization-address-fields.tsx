@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { SelectField } from "@healthalyst/ui/components/select-field";
+import { SelectField } from "@okrenahealth/ui/components/select-field";
 import { LocalGovernmentAreaLoadNotice } from "~/shared/organization/components/local-government-area-load-notice";
 import { LOCAL_GOVERNMENT_AREA_FIELD_TEXT } from "~/shared/organization/config/local-government-areas";
 import { nigerianStateOptions } from "~/shared/organization/config/organization-reference";

@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { InviteIcon, RolesIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
+import { InviteIcon, RolesIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
 import {
   NoticeBanner,
   StateNotice,
-} from "@healthalyst/ui/components/notice-banner";
-import { PageBreadcrumbs } from "@healthalyst/ui/components/page-breadcrumbs";
+} from "@okrenahealth/ui/components/notice-banner";
+import { PageBreadcrumbs } from "@okrenahealth/ui/components/page-breadcrumbs";
 import { ORGANIZATION_ROUTES } from "~/config/routes";
 import { usePlatformBranchesQuery } from "~/features/organization-management/hooks/use-platform-organization";
 import { OrganizationSettingsFrame } from "~/features/organization-settings/components/organization-settings-frame";

@@ -7,29 +7,29 @@ import {
   WaitTimeIcon,
   PatientRecordsIcon,
   SendOnIcon,
-} from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { ActionMenu } from "@healthalyst/ui/components/action-menu";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { EmptyState } from "@healthalyst/ui/components/empty-state";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { LoadingPlaceholder } from "@healthalyst/ui/components/loading-placeholder";
-import { ReadingGrid } from "@healthalyst/ui/components/reading-grid";
-import { RecordTabs } from "@healthalyst/ui/components/record-tabs";
+} from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { ActionMenu } from "@okrenahealth/ui/components/action-menu";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { EmptyState } from "@okrenahealth/ui/components/empty-state";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { LoadingPlaceholder } from "@okrenahealth/ui/components/loading-placeholder";
+import { ReadingGrid } from "@okrenahealth/ui/components/reading-grid";
+import { RecordTabs } from "@okrenahealth/ui/components/record-tabs";
 import {
   NoticeBanner,
   StateNotice,
-} from "@healthalyst/ui/components/notice-banner";
-import { SelectField } from "@healthalyst/ui/components/select-field";
-import { StatusLabel } from "@healthalyst/ui/components/status-label";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
-import { DocumentsCompleteIllustration } from "@healthalyst/ui/illustrations/documents-complete-illustration";
-import { EmptyReviewQueueIllustration } from "@healthalyst/ui/illustrations/empty-review-queue-illustration";
+} from "@okrenahealth/ui/components/notice-banner";
+import { SelectField } from "@okrenahealth/ui/components/select-field";
+import { StatusLabel } from "@okrenahealth/ui/components/status-label";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
+import { DocumentsCompleteIllustration } from "@okrenahealth/ui/illustrations/documents-complete-illustration";
+import { EmptyReviewQueueIllustration } from "@okrenahealth/ui/illustrations/empty-review-queue-illustration";
 import {
   PatientQueueList,
   type PatientQueueFact,
-} from "@healthalyst/ui/components/patient-queue-list";
-import { ScrollRegion } from "@healthalyst/ui/components/scroll-region";
+} from "@okrenahealth/ui/components/patient-queue-list";
+import { ScrollRegion } from "@okrenahealth/ui/components/scroll-region";
 import { HEALTH_SCHEDULE_ROUTES } from "~/config/routes";
 import type { WorkspaceBranch } from "~/features/branch-selection/schemas/branch-schema";
 import { NotesSection } from "~/features/clinical-record/components/notes-section";

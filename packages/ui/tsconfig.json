@@ -1,5 +1,5 @@
 {
-  "extends": "@healthalyst/typescript-config/react-library.json",
+  "extends": "@okrenahealth/typescript-config/react-library.json",
   "compilerOptions": {
     "types": ["react"]
   },

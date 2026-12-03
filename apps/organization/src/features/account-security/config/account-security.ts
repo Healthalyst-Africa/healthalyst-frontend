@@ -1,5 +1,5 @@
-import { ThisDeviceIcon } from "@healthalyst/icons";
-import type { StatusPresentation } from "@healthalyst/ui/types/status-tone";
+import { ThisDeviceIcon } from "@okrenahealth/icons";
+import type { StatusPresentation } from "@okrenahealth/ui/types/status-tone";
 /** The Platform API's error code when an action needs a recent authenticator check. */
 export const STEP_UP_REQUIRED_ERROR_CODE = "AUTH_STEP_UP_REQUIRED";
 

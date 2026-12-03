@@ -4,9 +4,9 @@ import {
   PartnersIcon,
   ProductsIcon,
   TeamIcon,
-} from "@healthalyst/icons";
-import type { DashboardNavigationSection } from "@healthalyst/ui/components/dashboard-shell";
-import type { WorkspaceSwitcherSection } from "@healthalyst/ui/components/workspace-switcher";
+} from "@okrenahealth/icons";
+import type { DashboardNavigationSection } from "@okrenahealth/ui/components/dashboard-shell";
+import type { WorkspaceSwitcherSection } from "@okrenahealth/ui/components/workspace-switcher";
 import { ORGANIZATION_ROUTES } from "~/config/routes";
 import {
   ORGANIZATION_PRODUCTS,

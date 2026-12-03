@@ -1,4 +1,4 @@
-import type { StatusPresentation } from "@healthalyst/ui/types/status-tone";
+import type { StatusPresentation } from "@okrenahealth/ui/types/status-tone";
 import {
   CustomIcon,
   ExpiredIcon,
@@ -14,7 +14,7 @@ import {
   PendingIcon,
   RemovedMemberIcon,
   VerifiedIcon,
-} from "@healthalyst/icons";
+} from "@okrenahealth/icons";
 
 export const UNEXPECTED_TEAM_RESPONSE =
   "We received an unexpected team response from Okrena Health. Contact Okrena Health for help.";

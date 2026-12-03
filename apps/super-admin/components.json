@@ -12,10 +12,10 @@
   },
   "aliases": {
     "components": "~/components",
-    "utils": "@healthalyst/ui/lib/utilities",
+    "utils": "@okrenahealth/ui/lib/utilities",
     "hooks": "~/hooks",
     "lib": "~/lib",
-    "ui": "@healthalyst/ui/primitives"
+    "ui": "@okrenahealth/ui/primitives"
   },
   "iconLibrary": "tabler"
 }

@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { DataTable } from "@healthalyst/ui/components/data-table";
-import { FilterBar } from "@healthalyst/ui/components/filter-bar";
-import { EmptyOrganizationsIllustration } from "@healthalyst/ui/illustrations/empty-organizations-illustration";
-import { EmptySearchIllustration } from "@healthalyst/ui/illustrations/empty-search-illustration";
-import type { DataTableState } from "@healthalyst/ui/types/data-table";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { DataTable } from "@okrenahealth/ui/components/data-table";
+import { FilterBar } from "@okrenahealth/ui/components/filter-bar";
+import { EmptyOrganizationsIllustration } from "@okrenahealth/ui/illustrations/empty-organizations-illustration";
+import { EmptySearchIllustration } from "@okrenahealth/ui/illustrations/empty-search-illustration";
+import type { DataTableState } from "@okrenahealth/ui/types/data-table";
 import { APPLICATION_ROUTES } from "~/config/application-routes";
 import {
   ORGANIZATION_APPLICATION_TABLE_COLUMNS,

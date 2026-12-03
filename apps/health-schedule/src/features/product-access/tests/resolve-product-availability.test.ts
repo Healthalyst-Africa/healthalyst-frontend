@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
 import { resolveProductAvailabilityFailure } from "~/features/product-access/utilities/resolve-product-availability";
 
 function createError(status: number | null, code: string | null) {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
-import type { AuthenticatorSetup } from "@healthalyst/platform-api/authentication-service";
+import type { AuthenticatorSetup } from "@okrenahealth/platform-api/authentication-service";
 import { authenticatorCodeSchema } from "~/features/authentication/schemas/sign-in-schema";
 import {
   copyText,

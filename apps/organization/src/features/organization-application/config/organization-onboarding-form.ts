@@ -2,7 +2,7 @@ import type {
   FormDefinition,
   FormFieldDefinition,
   FormOption,
-} from "@healthalyst/ui/types/form-definition";
+} from "@okrenahealth/ui/types/form-definition";
 import { ORGANIZATION_FIELD_LIMITS } from "~/shared/organization/config/organization-validation";
 
 export function createOrganizationOnboardingFormDefinition(

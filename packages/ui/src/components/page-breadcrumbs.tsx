@@ -6,7 +6,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@healthalyst/ui/primitives/breadcrumb";
+} from "@okrenahealth/ui/primitives/breadcrumb";
 
 type BreadcrumbLinkProperties = AnchorHTMLAttributes<HTMLAnchorElement> & {
   href: string;

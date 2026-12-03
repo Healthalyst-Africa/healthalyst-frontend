@@ -1,4 +1,4 @@
-import { isAppleMobileDevice } from "@healthalyst/pwa/install-offer";
+import { isAppleMobileDevice } from "@okrenahealth/pwa/install-offer";
 import { SIGN_IN_PLACE_CONFIGURATION } from "~/features/sign-in/config/sign-in-place";
 
 /** `in-app`: HealthSchedule's own sign-in page. `hub`: the account hub. */

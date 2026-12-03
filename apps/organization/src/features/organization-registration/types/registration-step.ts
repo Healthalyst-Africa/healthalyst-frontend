@@ -1,4 +1,4 @@
-import type { FormDefinition } from "@healthalyst/ui/types/form-definition";
+import type { FormDefinition } from "@okrenahealth/ui/types/form-definition";
 
 export type PlatformRegistrationStep = {
   identifier: string;

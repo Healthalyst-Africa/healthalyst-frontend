@@ -4,17 +4,17 @@ import {
   InformationIcon,
   SuccessIcon,
   WarningIcon,
-} from "@healthalyst/icons";
+} from "@okrenahealth/icons";
 import {
   Alert,
   AlertDescription,
   AlertTitle,
-} from "@healthalyst/ui/primitives/alert";
-import { ActionFailedIllustration } from "@healthalyst/ui/illustrations/action-failed-illustration";
-import { AttentionNeededIllustration } from "@healthalyst/ui/illustrations/attention-needed-illustration";
-import { DocumentsCompleteIllustration } from "@healthalyst/ui/illustrations/documents-complete-illustration";
-import { EmptyReviewQueueIllustration } from "@healthalyst/ui/illustrations/empty-review-queue-illustration";
-import { cn } from "@healthalyst/ui/lib/utilities";
+} from "@okrenahealth/ui/primitives/alert";
+import { ActionFailedIllustration } from "@okrenahealth/ui/illustrations/action-failed-illustration";
+import { AttentionNeededIllustration } from "@okrenahealth/ui/illustrations/attention-needed-illustration";
+import { DocumentsCompleteIllustration } from "@okrenahealth/ui/illustrations/documents-complete-illustration";
+import { EmptyReviewQueueIllustration } from "@okrenahealth/ui/illustrations/empty-review-queue-illustration";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 type NoticeBannerTone =
   "neutral" | "information" | "success" | "warning" | "error";
@@ -142,7 +142,7 @@ type StateNoticeProperties = {
   children?: ReactNode;
   /**
    * Replaces the tone's default illustration, from
-   * `@healthalyst/ui/illustrations/*`. Every state notice has one.
+   * `@okrenahealth/ui/illustrations/*`. Every state notice has one.
    */
   illustration?: ReactNode;
   /** A call to action shown on the right, or below the text on small screens. */

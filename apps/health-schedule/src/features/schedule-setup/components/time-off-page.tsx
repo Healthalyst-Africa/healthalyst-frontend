@@ -1,15 +1,15 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AddIcon, DeleteIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { DataTable } from "@healthalyst/ui/components/data-table";
-import { DetailSheet } from "@healthalyst/ui/components/detail-sheet";
-import { FilterBar } from "@healthalyst/ui/components/filter-bar";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
-import { EmptyReviewQueueIllustration } from "@healthalyst/ui/illustrations/empty-review-queue-illustration";
-import type { DataTableColumn } from "@healthalyst/ui/types/data-table";
+import { AddIcon, DeleteIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { DataTable } from "@okrenahealth/ui/components/data-table";
+import { DetailSheet } from "@okrenahealth/ui/components/detail-sheet";
+import { FilterBar } from "@okrenahealth/ui/components/filter-bar";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
+import { EmptyReviewQueueIllustration } from "@okrenahealth/ui/illustrations/empty-review-queue-illustration";
+import type { DataTableColumn } from "@okrenahealth/ui/types/data-table";
 import { AddTimeOffDialog } from "~/features/schedule-setup/components/add-time-off-dialog";
 import { ScheduleSetupFrame } from "~/features/schedule-setup/components/schedule-setup-frame";
 import {

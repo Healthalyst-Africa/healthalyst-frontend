@@ -1,14 +1,14 @@
 "use client";
 
 import { forwardRef, useState, type ComponentProps } from "react";
-import { HidePasswordIcon, ShowPasswordIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
+import { HidePasswordIcon, ShowPasswordIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@healthalyst/ui/primitives/input-group";
-import { cn } from "@healthalyst/ui/lib/utilities";
+} from "@okrenahealth/ui/primitives/input-group";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 type PasswordInputProperties = Omit<
   ComponentProps<typeof InputGroupInput>,

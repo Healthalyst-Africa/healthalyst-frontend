@@ -1,18 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { AddIcon, SwitchOffIcon, SwitchOnIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { DataTable } from "@healthalyst/ui/components/data-table";
-import { FilterBar } from "@healthalyst/ui/components/filter-bar";
+import { AddIcon, SwitchOffIcon, SwitchOnIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { DataTable } from "@okrenahealth/ui/components/data-table";
+import { FilterBar } from "@okrenahealth/ui/components/filter-bar";
 import {
   NoticeBanner,
   StateNotice,
-} from "@healthalyst/ui/components/notice-banner";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
-import { EmptySearchIllustration } from "@healthalyst/ui/illustrations/empty-search-illustration";
-import { TestTubesIllustration } from "@healthalyst/ui/illustrations/test-tubes-illustration";
-import type { DataTableColumn } from "@healthalyst/ui/types/data-table";
+} from "@okrenahealth/ui/components/notice-banner";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
+import { EmptySearchIllustration } from "@okrenahealth/ui/illustrations/empty-search-illustration";
+import { TestTubesIllustration } from "@okrenahealth/ui/illustrations/test-tubes-illustration";
+import type { DataTableColumn } from "@okrenahealth/ui/types/data-table";
 import {
   ORDER_KIND_LABELS,
   ORDER_PERMISSIONS,

@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { DataTable } from "@healthalyst/ui/components/data-table";
-import { StateNotice } from "@healthalyst/ui/components/notice-banner";
-import { DocumentsCompleteIllustration } from "@healthalyst/ui/illustrations/documents-complete-illustration";
-import type { DataTableColumn } from "@healthalyst/ui/types/data-table";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { DataTable } from "@okrenahealth/ui/components/data-table";
+import { StateNotice } from "@okrenahealth/ui/components/notice-banner";
+import { DocumentsCompleteIllustration } from "@okrenahealth/ui/illustrations/documents-complete-illustration";
+import type { DataTableColumn } from "@okrenahealth/ui/types/data-table";
 import type { WorkspaceBranch } from "~/features/branch-selection/schemas/branch-schema";
 import { PatientFlowFrame } from "~/features/patient-flow/components/patient-flow-frame";
 import { VitalsForm } from "~/features/patient-flow/components/vitals-form";

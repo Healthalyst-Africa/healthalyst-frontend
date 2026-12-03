@@ -4,7 +4,7 @@ import {
   OrganizationIcon,
   PlatformStaffIcon,
   ReviewIcon,
-} from "@healthalyst/icons";
+} from "@okrenahealth/icons";
 import { APPLICATION_ROUTES } from "~/config/application-routes";
 
 /**

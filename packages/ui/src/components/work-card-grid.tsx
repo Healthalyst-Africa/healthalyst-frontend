@@ -1,7 +1,7 @@
 import type { AnchorHTMLAttributes, ElementType, ReactNode } from "react";
-import { ChevronRightIcon } from "@healthalyst/icons";
-import { Skeleton } from "@healthalyst/ui/primitives/skeleton";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { ChevronRightIcon } from "@okrenahealth/icons";
+import { Skeleton } from "@okrenahealth/ui/primitives/skeleton";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 type WorkCardLinkProperties = AnchorHTMLAttributes<HTMLAnchorElement> & {
   href: string;
@@ -15,7 +15,7 @@ type WorkCard = {
   href: string;
   /**
    * A decorative illustration for the job, from
-   * `@healthalyst/ui/illustrations/*`. The title carries the meaning.
+   * `@okrenahealth/ui/illustrations/*`. The title carries the meaning.
    */
   illustration: ReactNode;
   /** Marks a status that needs someone, such as patients waiting. */

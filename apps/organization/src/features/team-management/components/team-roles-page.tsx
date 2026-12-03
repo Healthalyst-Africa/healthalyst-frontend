@@ -2,19 +2,19 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AddIcon, DeleteIcon, EditIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { DataTable } from "@healthalyst/ui/components/data-table";
-import { DetailSheet } from "@healthalyst/ui/components/detail-sheet";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
+import { AddIcon, DeleteIcon, EditIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { DataTable } from "@okrenahealth/ui/components/data-table";
+import { DetailSheet } from "@okrenahealth/ui/components/detail-sheet";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
 import {
   NoticeBanner,
   StateNotice,
-} from "@healthalyst/ui/components/notice-banner";
-import { PageBreadcrumbs } from "@healthalyst/ui/components/page-breadcrumbs";
-import { StatusLabel } from "@healthalyst/ui/components/status-label";
-import { EmptyOrganizationsIllustration } from "@healthalyst/ui/illustrations/empty-organizations-illustration";
-import type { DataTableColumn } from "@healthalyst/ui/types/data-table";
+} from "@okrenahealth/ui/components/notice-banner";
+import { PageBreadcrumbs } from "@okrenahealth/ui/components/page-breadcrumbs";
+import { StatusLabel } from "@okrenahealth/ui/components/status-label";
+import { EmptyOrganizationsIllustration } from "@okrenahealth/ui/illustrations/empty-organizations-illustration";
+import type { DataTableColumn } from "@okrenahealth/ui/types/data-table";
 import { ORGANIZATION_ROUTES } from "~/config/routes";
 import { OrganizationSettingsFrame } from "~/features/organization-settings/components/organization-settings-frame";
 import { TeamRoleDialog } from "~/features/team-management/components/team-role-dialog";

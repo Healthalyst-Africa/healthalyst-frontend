@@ -1,16 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { StepNavigation } from "@healthalyst/ui/components/step-navigation";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { FileUploadField } from "@healthalyst/ui/components/file-upload-field";
+import { StepNavigation } from "@okrenahealth/ui/components/step-navigation";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { FileUploadField } from "@okrenahealth/ui/components/file-upload-field";
 import {
   NoticeBanner,
   StateNotice,
-} from "@healthalyst/ui/components/notice-banner";
-import { DocumentsCompleteIllustration } from "@healthalyst/ui/illustrations/documents-complete-illustration";
-import { DocumentDropIllustration } from "@healthalyst/ui/illustrations/document-drop-illustration";
-import { formatFileSize } from "@healthalyst/ui/lib/file-size";
+} from "@okrenahealth/ui/components/notice-banner";
+import { DocumentsCompleteIllustration } from "@okrenahealth/ui/illustrations/documents-complete-illustration";
+import { DocumentDropIllustration } from "@okrenahealth/ui/illustrations/document-drop-illustration";
+import { formatFileSize } from "@okrenahealth/ui/lib/file-size";
 import {
   useOrganizationDocumentDeleteMutation,
   useOrganizationDocumentUploadMutation,

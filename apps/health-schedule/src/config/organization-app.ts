@@ -1,4 +1,4 @@
-import { getOrganizationHubAddress } from "@healthalyst/config/environment";
+import { getOrganizationHubAddress } from "@okrenahealth/config/environment";
 
 export const ORGANIZATION_APP_ROUTES = {
   registration: "/",

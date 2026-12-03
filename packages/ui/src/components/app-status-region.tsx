@@ -1,9 +1,9 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { InstallAppIcon, OfflineIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
+import { InstallAppIcon, OfflineIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
 
 type AppStatusRegionProperties = {
   /** Shown while the device has no connection. */

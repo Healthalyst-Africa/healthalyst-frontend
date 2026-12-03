@@ -3,7 +3,7 @@
 import {
   ActionMenu,
   type ActionMenuItem,
-} from "@healthalyst/ui/components/action-menu";
+} from "@okrenahealth/ui/components/action-menu";
 
 /** A row's actions, kept from also triggering a click on the row. */
 export function DataTableRowActions({
