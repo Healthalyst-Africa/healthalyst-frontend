@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { CheckboxField } from "@healthalyst/ui/components/checkbox-field";
-import { MultiSelectField } from "@healthalyst/ui/components/multi-select-field";
+import { CheckboxField } from "@okrenahealth/ui/components/checkbox-field";
+import { MultiSelectField } from "@okrenahealth/ui/components/multi-select-field";
 import type { PlatformBranch } from "~/features/organization-management/types/organization-management";
 import type { TeamRole } from "~/features/team-management/types/team-management";
 

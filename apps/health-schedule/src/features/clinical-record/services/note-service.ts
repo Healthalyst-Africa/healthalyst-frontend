@@ -1,4 +1,4 @@
-import { toPlatformApiError } from "@healthalyst/platform-api/api-error";
+import { toPlatformApiError } from "@okrenahealth/platform-api/api-error";
 import { CLINICAL_RECORD_ENDPOINTS } from "~/features/clinical-record/config/clinical-record";
 import {
   clinicalNoteListSchema,

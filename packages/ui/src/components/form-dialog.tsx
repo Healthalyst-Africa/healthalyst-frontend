@@ -1,8 +1,8 @@
 "use client";
 
 import type { FormEvent, ReactNode } from "react";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { FormMessage } from "@healthalyst/ui/components/form-message";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { FormMessage } from "@okrenahealth/ui/components/form-message";
 import {
   Dialog,
   DialogContent,
@@ -10,8 +10,8 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@healthalyst/ui/primitives/dialog";
-import { cn } from "@healthalyst/ui/lib/utilities";
+} from "@okrenahealth/ui/primitives/dialog";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 type FormDialogProperties = {
   open: boolean;

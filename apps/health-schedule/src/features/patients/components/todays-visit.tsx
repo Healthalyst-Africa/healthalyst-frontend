@@ -1,7 +1,7 @@
 "use client";
 
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { VisitProgress } from "@healthalyst/ui/components/visit-progress";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { VisitProgress } from "@okrenahealth/ui/components/visit-progress";
 import { PATIENT_FLOW_PERMISSIONS } from "~/features/patient-flow/config/patient-flow";
 import { useVisitBoard } from "~/features/patient-flow/hooks/use-patient-flow";
 import { describeVisitProgress } from "~/features/patient-flow/utilities/visit-progress";

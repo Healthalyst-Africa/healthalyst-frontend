@@ -1,7 +1,7 @@
 import {
   PlatformApiError,
   toPlatformApiError,
-} from "@healthalyst/platform-api/api-error";
+} from "@okrenahealth/platform-api/api-error";
 import { HEALTH_SCHEDULE_ORGANIZATION_ENDPOINT } from "~/features/product-access/config/product-access";
 import {
   healthScheduleOrganizationSchema,

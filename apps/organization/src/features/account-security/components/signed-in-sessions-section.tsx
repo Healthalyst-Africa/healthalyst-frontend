@@ -2,16 +2,16 @@
 
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { BrandLoader } from "@healthalyst/ui/components/brand-loader";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { FeedbackDialog } from "@healthalyst/ui/components/feedback-dialog";
-import { HintText } from "@healthalyst/ui/components/hint-text";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { BrandLoader } from "@okrenahealth/ui/components/brand-loader";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { FeedbackDialog } from "@okrenahealth/ui/components/feedback-dialog";
+import { HintText } from "@okrenahealth/ui/components/hint-text";
 import {
   NoticeBanner,
   StateNotice,
-} from "@healthalyst/ui/components/notice-banner";
-import { SignedInSessionList } from "@healthalyst/ui/components/signed-in-session-list";
+} from "@okrenahealth/ui/components/notice-banner";
+import { SignedInSessionList } from "@okrenahealth/ui/components/signed-in-session-list";
 import { BRAND_MARK_SOURCE } from "~/config/brand";
 import {
   PLATFORM_SESSIONS_QUERY_KEY,

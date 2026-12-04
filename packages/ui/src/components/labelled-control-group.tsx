@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
-import { FieldLabelText } from "@healthalyst/ui/components/forms/field-label-text";
+import { FieldLabelText } from "@okrenahealth/ui/components/forms/field-label-text";
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldTitle,
-} from "@healthalyst/ui/primitives/field";
+} from "@okrenahealth/ui/primitives/field";
 
 type LabelledControlGroupProperties = {
   id: string;

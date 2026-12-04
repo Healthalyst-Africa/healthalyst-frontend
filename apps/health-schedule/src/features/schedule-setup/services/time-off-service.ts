@@ -1,4 +1,4 @@
-import { toPlatformApiError } from "@healthalyst/platform-api/api-error";
+import { toPlatformApiError } from "@okrenahealth/platform-api/api-error";
 import { SCHEDULE_ENDPOINTS } from "~/features/schedule-setup/config/schedule-setup";
 import {
   timeOffEntrySchema,

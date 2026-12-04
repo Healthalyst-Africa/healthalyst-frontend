@@ -4,8 +4,8 @@ import {
   CardContent,
   CardFooter,
   CardHeader,
-} from "@healthalyst/ui/primitives/card";
-import { cn } from "@healthalyst/ui/lib/utilities";
+} from "@okrenahealth/ui/primitives/card";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 const CONTENT_SPACING_CLASS_NAMES = {
   comfortable: "flex flex-col gap-5 px-6 py-7 md:px-8 md:py-8",

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
 
 const clients = vi.hoisted(() => ({
   post: vi.fn(),

@@ -1,4 +1,4 @@
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
 import { RENAME_NOTICE } from "~/features/staff-auth/config/rename-notice";
 
 /** Explains, once, why everyone signs in again after the rename. */

@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { RotatingPhotographPanel } from "@healthalyst/ui/components/rotating-photograph-panel";
-import { Wordmark } from "@healthalyst/ui/components/wordmark";
+import { RotatingPhotographPanel } from "@okrenahealth/ui/components/rotating-photograph-panel";
+import { Wordmark } from "@okrenahealth/ui/components/wordmark";
 import { BRAND_NAME } from "~/config/brand";
 
 const COMPANY_WORKSPACE_SLIDES = [

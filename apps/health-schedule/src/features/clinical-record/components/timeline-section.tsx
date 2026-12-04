@@ -1,14 +1,14 @@
 "use client";
 
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { EmptyState } from "@healthalyst/ui/components/empty-state";
-import { LoadingPlaceholder } from "@healthalyst/ui/components/loading-placeholder";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { EmptyState } from "@okrenahealth/ui/components/empty-state";
+import { LoadingPlaceholder } from "@okrenahealth/ui/components/loading-placeholder";
 import {
   NoticeBanner,
   StateNotice,
-} from "@healthalyst/ui/components/notice-banner";
-import { EmptyReviewQueueIllustration } from "@healthalyst/ui/illustrations/empty-review-queue-illustration";
-import { ScrollRegion } from "@healthalyst/ui/components/scroll-region";
+} from "@okrenahealth/ui/components/notice-banner";
+import { EmptyReviewQueueIllustration } from "@okrenahealth/ui/illustrations/empty-review-queue-illustration";
+import { ScrollRegion } from "@okrenahealth/ui/components/scroll-region";
 import { TIMELINE_KIND_LABELS } from "~/features/clinical-record/config/clinical-record";
 import { useTimeline } from "~/features/clinical-record/hooks/use-clinical-record";
 import type { TimelineEntry } from "~/features/clinical-record/schemas/clinical-record-response-schemas";

@@ -1,6 +1,6 @@
 "use client";
 
-import { ToolbarSelect } from "@healthalyst/ui/components/toolbar-select";
+import { ToolbarSelect } from "@okrenahealth/ui/components/toolbar-select";
 import type { BranchSelection } from "~/features/branch-selection/hooks/use-branch-selection";
 
 type ChoosableBranchSelection = Extract<

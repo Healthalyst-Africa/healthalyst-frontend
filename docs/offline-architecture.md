@@ -43,7 +43,7 @@ service worker, so dropping one does not drop the other.
 
 ## Architecture
 
-### Service worker (phase 1, `@healthalyst/pwa`)
+### Service worker (phase 1, `@okrenahealth/pwa`)
 
 - Built with [Serwist](https://serwist.pages.dev/docs/next/turbo), which the
   Next.js 16 guide recommends for full offline loading. Each app serves its
@@ -72,7 +72,7 @@ service worker, so dropping one does not drop the other.
 - The worker is registered in production builds only, so development never
   serves stale files.
 
-### Device storage and sync (phase 2, `@healthalyst/offline`)
+### Device storage and sync (phase 2, `@okrenahealth/offline`)
 
 - **Store:** IndexedDB, separate per person, organisation and branch,
   encrypted with a non-extractable Web Crypto key, wiped on sign-out. This
@@ -87,7 +87,7 @@ service worker, so dropping one does not drop the other.
   on it.
 - **Read cache:** only queries a feature lists are kept, each with an age
   limit and scope. This amends the current rule against persisting the query
-  cache: persistence is allowed only through `@healthalyst/offline`,
+  cache: persistence is allowed only through `@okrenahealth/offline`,
   allowlisted, scoped and encrypted.
 - **Signing in offline:** access tokens stay in memory. Offline, the app keeps
   working from the last confirmed identity for a limited window, behind a
@@ -109,7 +109,7 @@ and evicts the oldest cached reads first. Anything waiting to send is never
 evicted. iPhones clear site data after about seven days without use unless
 the app is on the home screen, so installing on iOS is part of onboarding.
 
-### Interface (`@healthalyst/ui`)
+### Interface (`@okrenahealth/ui`)
 
 Product-neutral components: the connection notice, the update prompt and the
 install offer (phase 1), then the sync indicator ("3 waiting to send"), the
@@ -164,7 +164,7 @@ checks `If-Match` versions on edits. Still needed:
 1. **Installable products, browser-only admin apps:** service workers, offline
    page, connection notice and update prompt in all three apps; a manifest,
    icons and the install offer in HealthSchedule only.
-2. **`@healthalyst/offline`:** store, outbox, sync engine and device profiles,
+2. **`@okrenahealth/offline`:** store, outbox, sync engine and device profiles,
    with thorough tests and no product features.
 3. **HealthSchedule offline features:** patient registration and notes first,
    since their API already supports replays.

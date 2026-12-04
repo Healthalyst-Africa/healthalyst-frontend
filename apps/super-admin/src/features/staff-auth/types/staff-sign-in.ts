@@ -1,7 +1,7 @@
 import type {
   AuthenticatorSetup,
   SignInMethod,
-} from "@healthalyst/platform-api/authentication-service";
+} from "@okrenahealth/platform-api/authentication-service";
 import type { StaffIdentity } from "~/features/staff-auth/types/staff-identity";
 
 export type StaffSignInStage =

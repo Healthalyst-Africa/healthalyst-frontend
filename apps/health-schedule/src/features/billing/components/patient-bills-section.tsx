@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { DataTable } from "@healthalyst/ui/components/data-table";
-import { StateNotice } from "@healthalyst/ui/components/notice-banner";
-import type { DataTableColumn } from "@healthalyst/ui/types/data-table";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { DataTable } from "@okrenahealth/ui/components/data-table";
+import { StateNotice } from "@okrenahealth/ui/components/notice-banner";
+import type { DataTableColumn } from "@okrenahealth/ui/types/data-table";
 import { BillSheet } from "~/features/billing/components/bill-sheet";
 import { BILLING_PERMISSIONS } from "~/features/billing/config/billing";
 import { usePatientAccounts } from "~/features/billing/hooks/use-billing";

@@ -1,14 +1,14 @@
 "use client";
 
-import { ChevronRightIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { StatusLabel } from "@healthalyst/ui/components/status-label";
-import { Skeleton } from "@healthalyst/ui/primitives/skeleton";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { ChevronRightIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { StatusLabel } from "@okrenahealth/ui/components/status-label";
+import { Skeleton } from "@okrenahealth/ui/primitives/skeleton";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 import type {
   DataTableCell,
   DataTableProperties,
-} from "@healthalyst/ui/types/data-table";
+} from "@okrenahealth/ui/types/data-table";
 import { DataTableCellContent } from "./data-table-cell-content";
 import { CARD_EMPHASIS_CLASS_NAMES } from "./data-table-row-emphasis";
 import { DataTableRowActions } from "./data-table-row-actions";

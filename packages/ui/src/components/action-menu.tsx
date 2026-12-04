@@ -5,17 +5,17 @@ import {
   ChevronDownIcon,
   LoaderIcon,
   MoreActionsIcon,
-} from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
+} from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@healthalyst/ui/primitives/dropdown-menu";
-import { cn } from "@healthalyst/ui/lib/utilities";
-import type { ActionMenuItem } from "@healthalyst/ui/types/action-menu";
+} from "@okrenahealth/ui/primitives/dropdown-menu";
+import { cn } from "@okrenahealth/ui/lib/utilities";
+import type { ActionMenuItem } from "@okrenahealth/ui/types/action-menu";
 
 /**
  * Secondary actions for one item, such as a card, behind an ellipsis button.

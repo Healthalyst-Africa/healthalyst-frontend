@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { StatusLabel } from "@healthalyst/ui/components/status-label";
-import { cn } from "@healthalyst/ui/lib/utilities";
-import type { StatusPresentation } from "@healthalyst/ui/types/status-tone";
+import { StatusLabel } from "@okrenahealth/ui/components/status-label";
+import { cn } from "@okrenahealth/ui/lib/utilities";
+import type { StatusPresentation } from "@okrenahealth/ui/types/status-tone";
 
 type RecordHeaderStatus = { key: string } & StatusPresentation;
 

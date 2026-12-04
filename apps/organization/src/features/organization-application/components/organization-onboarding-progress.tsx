@@ -1,9 +1,9 @@
 import {
   OnboardingProgress,
   type OnboardingProgressStep,
-} from "@healthalyst/ui/components/onboarding-progress";
-import { OnboardingProgressSummary } from "@healthalyst/ui/components/onboarding-progress-summary";
-import { LoadingPlaceholder } from "@healthalyst/ui/components/loading-placeholder";
+} from "@okrenahealth/ui/components/onboarding-progress";
+import { OnboardingProgressSummary } from "@okrenahealth/ui/components/onboarding-progress-summary";
+import { LoadingPlaceholder } from "@okrenahealth/ui/components/loading-placeholder";
 import type { OrganizationApplication } from "~/features/organization-application/types/organization-application";
 import {
   ONBOARDING_STEP_QUERY_PARAMETER,

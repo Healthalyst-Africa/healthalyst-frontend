@@ -1,8 +1,8 @@
-import type { FilterBarOption } from "@healthalyst/ui/types/filter-bar";
+import type { FilterBarOption } from "@okrenahealth/ui/types/filter-bar";
 import type {
   DataTableCell,
   DataTableColumn,
-} from "@healthalyst/ui/types/data-table";
+} from "@okrenahealth/ui/types/data-table";
 import type {
   OrganizationApplication,
   RegistrationStatus,
@@ -16,7 +16,7 @@ import {
   PendingIcon,
   RefusedIcon,
   UnderReviewIcon,
-} from "@healthalyst/icons";
+} from "@okrenahealth/icons";
 
 export const APPLICATION_STATUS_PRESENTATION = {
   DRAFT: { label: "Draft", tone: "highlight", icon: DraftIcon },

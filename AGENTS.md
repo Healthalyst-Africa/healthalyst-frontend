@@ -36,7 +36,7 @@ code, repository policies, or branding into it.
   filenames, protocol values, schema keys, generated lockfiles, and framework
   attributes are compatibility contracts. Keep their required spelling. Examples
   include `package.json`, `tsconfig.json`, `AGENTS.md`, `next.config.mjs`,
-  `components.json`, `@healthalyst/ui`, React's `ref` attribute, HTML's
+  `components.json`, `@okrenahealth/ui`, React's `ref` attribute, HTML's
   `id` and `src` attributes, Tailwind utility names, and environment variable names
   read by tools. This does not permit abbreviated local variables: alias imported
   symbols when needed, such as `cva as createClassVariants`.
@@ -55,22 +55,22 @@ code, repository policies, or branding into it.
   are implementation details of `packages/ui`. Compose them inside dedicated,
   reusable shared components with a clear purpose, consistent presentation,
   accessible semantics, and the required loading, empty, error, and interaction
-  states. Applications consume those components through `@healthalyst/ui`
+  states. Applications consume those components through `@okrenahealth/ui`
   exports and supply their content, data, business rules, and callbacks.
   Renaming or re-exporting a primitive, or adding a wrapper that merely forwards
   its properties, does not satisfy this rule. Review application imports and
   component boundaries before completing every interface change.
 - Every new or reworked reusable visual component, including page compositions,
   navigation, form layouts and presentation controls, belongs in `packages/ui`
-  and is consumed through `@healthalyst/ui` exports. Compose the shared shadcn
+  and is consumed through `@okrenahealth/ui` exports. Compose the shared shadcn
   primitives; keep route entry points, content and application behaviour in the
   owning app. Do not introduce a separate application-local component foundation.
-- The package is exported as `@healthalyst/ui`. Import components through its
-  published exports, for example `@healthalyst/ui/components/action-button`.
+- The package is exported as `@okrenahealth/ui`. Import components through its
+  published exports, for example `@okrenahealth/ui/components/action-button`.
   Never reach into another workspace's source using relative paths or duplicate
   primitives inside an application.
 - Product code must use the shared `ActionButton` from
-  `@healthalyst/ui/components/action-button` for buttons. Do not import or render
+  `@okrenahealth/ui/components/action-button` for buttons. Do not import or render
   the shadcn `Button` primitive directly in applications or other shared
   components. The `ActionButton` component in `packages/ui` is the only allowed
   consumer of the underlying `button` primitive; it provides shared loading,
@@ -107,7 +107,7 @@ code, repository policies, or branding into it.
   controls as custom clickable containers when a shared primitive exists.
 - Keep package exports, shared styles, Next.js transpilation, and Tailwind source
   scanning aligned when adding or moving components.
-- Product and shared UI code must import icons through the `@healthalyst/icons`
+- Product and shared UI code must import icons through the `@okrenahealth/icons`
   workspace package. Do not import an icon library directly in applications or
   `packages/ui`. Add icons to the shared package API with semantic names when
   needed. The package owns the chosen third-party icon dependency, keeping
@@ -118,10 +118,10 @@ code, repository policies, or branding into it.
 
 ### Choosing between an icon and an illustration
 
-| Need                                                                                       | Use                               |
-| ------------------------------------------------------------------------------------------ | --------------------------------- |
-| Inside text, buttons, navigation, menus, form fields, table cells, metric tiles (16–24 px) | `@healthalyst/icons`              |
-| A focal image for a state or section: empty, success, error, onboarding (48 px and larger) | `@healthalyst/ui/illustrations/*` |
+| Need                                                                                       | Use                                |
+| ------------------------------------------------------------------------------------------ | ---------------------------------- |
+| Inside text, buttons, navigation, menus, form fields, table cells, metric tiles (16–24 px) | `@okrenahealth/icons`              |
+| A focal image for a state or section: empty, success, error, onboarding (48 px and larger) | `@okrenahealth/ui/illustrations/*` |
 
 - Notices follow the same rule, enforced by two components:
   - `StateNotice` states the result of a whole page, step or panel, such as
@@ -151,7 +151,7 @@ code, repository policies, or branding into it.
   things need visibly different icons.
 - A tick or check means complete or approved; never use it for waiting or
   in-progress states.
-- Export icons from `@healthalyst/icons` under semantic names that describe
+- Export icons from `@okrenahealth/icons` under semantic names that describe
   their purpose, such as `PendingIcon` or `ApprovedIcon`, rather than the
   vendor's drawing name. Keep to the single icon family the package wraps;
   do not mix in a second icon set.
@@ -166,7 +166,7 @@ code, repository policies, or branding into it.
 - Tags are never built by hand on a page. The shared `StatusLabel` is the one
   tag component, and a table's status cell renders the same tag. Both take a
   `StatusPresentation`: `{ label, tone, icon }`, with the icon passed as a
-  component from `@healthalyst/icons`.
+  component from `@okrenahealth/icons`.
 - Define each tag once, in the owning feature's `config`, as a map that
   `satisfies Record<string, StatusPresentation>`, such as
   `TRIAGE_BAND_PRESENTATION` or `ORDER_TAGS`. Pages spread it:
@@ -192,7 +192,7 @@ code, repository policies, or branding into it.
 - Never commit raw SVG downloads, and never copy GitLab's logo or mascot, or
   any third-party brand logo; those are trademarks outside the MIT licence.
 - Applications import illustrations only through
-  `@healthalyst/ui/illustrations/<name>` and put the meaning in nearby text.
+  `@okrenahealth/ui/illustrations/<name>` and put the meaning in nearby text.
 
 ### Illustration meaning
 
@@ -295,7 +295,7 @@ code, repository policies, or branding into it.
   the API layer, use `useQuery` for reads and `useMutation` for writes, and
   invalidate or separate cached data when the signed-in identity changes. Do
   not put passwords or bearer tokens in query keys or persist the query cache,
-  except through `@healthalyst/offline` as described under "Offline and
+  except through `@okrenahealth/offline` as described under "Offline and
   installable apps".
 - Handle conflict, validation, unauthorized, forbidden, timeout, and connection
   failures explicitly. Retry only safe reads when appropriate; never retry a
@@ -330,7 +330,7 @@ code, repository policies, or branding into it.
     headings, always `font-normal` because it has a single heavy weight; Inter
     (`font-sans`) for all other text.
   - **Brand mark:** the text wordmark "Okrena Health" from
-    `@healthalyst/ui/components/wordmark`, fed by each app's `config/brand.ts`.
+    `@okrenahealth/ui/components/wordmark`, fed by each app's `config/brand.ts`.
     There is no logo image; do not add one until a logo is approved.
   - **Shape:** full-pill buttons with semibold labels; fields with a soft
     border (the control outline at 35%) that darkens on hover, and a 2 px focus
@@ -367,9 +367,9 @@ code, repository policies, or branding into it.
 
 - Follow `docs/offline-architecture.md`. Offline support is a core product
   requirement, planned in phases; check which phase a change belongs to.
-- Every app has a worker started with `startHealthAlystServiceWorker`, the
+- Every app has a worker started with `startOkrenaHealthServiceWorker`, the
   `/serwist/[path]` route and an `/offline` route that returns
-  `createOfflineDocument`, all from `@healthalyst/pwa`. Keep the offline page
+  `createOfflineDocument`, all from `@okrenahealth/pwa`. Keep the offline page
   plain HTML with no JavaScript; never make it a Next.js page. Configure each
   app in `src/config/web-app.ts`; do not import Serwist directly in applications.
 - Only service products (HealthSchedule, LabConnect and later clinical products)
@@ -387,7 +387,7 @@ code, repository policies, or branding into it.
 - A new version waits for the person to choose "Update now"; never skip waiting
   or reload automatically while someone may be filling in a form.
 - Persisting query or record data on the device is allowed only through the
-  planned `@healthalyst/offline` package: allowlisted, scoped per person,
+  planned `@okrenahealth/offline` package: allowlisted, scoped per person,
   organisation and branch, encrypted and wiped on sign-out.
 
 ## Security and privacy

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { OnboardingLayout } from "@healthalyst/ui/components/onboarding-layout";
-import { Wordmark } from "@healthalyst/ui/components/wordmark";
+import { OnboardingLayout } from "@okrenahealth/ui/components/onboarding-layout";
+import { Wordmark } from "@okrenahealth/ui/components/wordmark";
 import { BRAND_NAME } from "~/config/brand";
 import { ORGANIZATION_ROUTES } from "~/config/routes";
 

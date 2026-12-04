@@ -7,7 +7,7 @@ import {
   type ElementType,
   type ReactNode,
 } from "react";
-import { OpenDocumentIcon } from "@healthalyst/icons";
+import { OpenDocumentIcon } from "@okrenahealth/icons";
 import {
   Sidebar,
   SidebarContent,
@@ -24,8 +24,8 @@ import {
   SidebarRail,
   SidebarTrigger,
   useSidebar,
-} from "@healthalyst/ui/primitives/sidebar";
-import { cn } from "@healthalyst/ui/lib/utilities";
+} from "@okrenahealth/ui/primitives/sidebar";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 type DashboardNavigationItem = {
   label: string;

@@ -16,7 +16,7 @@ import type {
   Patient,
   PatientCoverage,
 } from "~/features/patients/schemas/patient-response-schemas";
-import type { StatusPresentation } from "@healthalyst/ui/types/status-tone";
+import type { StatusPresentation } from "@okrenahealth/ui/types/status-tone";
 
 /** The name staff use, or the description of an unidentified patient. */
 export function describePatientFullName(

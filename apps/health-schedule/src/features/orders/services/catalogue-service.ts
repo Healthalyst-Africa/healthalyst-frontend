@@ -1,4 +1,4 @@
-import { toPlatformApiError } from "@healthalyst/platform-api/api-error";
+import { toPlatformApiError } from "@okrenahealth/platform-api/api-error";
 import { ORDER_ENDPOINTS } from "~/features/orders/config/orders";
 import {
   orderableServiceSchema,

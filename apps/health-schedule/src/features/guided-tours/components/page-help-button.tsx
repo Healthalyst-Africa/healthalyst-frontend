@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { PageGuideDialog } from "@healthalyst/ui/components/page-guide-dialog";
+import { PageGuideDialog } from "@okrenahealth/ui/components/page-guide-dialog";
 import { usePageHelp } from "~/features/guided-tours/hooks/use-page-help";
 
 const HELP_BUTTON_SELECTOR = '[data-tour="page-help"]';

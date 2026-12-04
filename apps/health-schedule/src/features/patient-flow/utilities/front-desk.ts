@@ -1,6 +1,6 @@
-import { InProgressIcon, WaitTimeIcon } from "@healthalyst/icons";
-import type { StatusPresentation } from "@healthalyst/ui/types/status-tone";
-import type { DataTableRowEmphasis } from "@healthalyst/ui/types/data-table";
+import { InProgressIcon, WaitTimeIcon } from "@okrenahealth/icons";
+import type { StatusPresentation } from "@okrenahealth/ui/types/status-tone";
+import type { DataTableRowEmphasis } from "@okrenahealth/ui/types/data-table";
 import { differenceInYears, format, parseISO } from "date-fns";
 import {
   PATIENT_SEX_OPTIONS,

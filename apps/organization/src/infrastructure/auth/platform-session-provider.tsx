@@ -10,14 +10,14 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { clearPlatformSession as clearPlatformAccessCredential } from "@healthalyst/platform-api/http-client";
-import { PLATFORM_SESSION_SIGNALS } from "@healthalyst/platform-api/config";
+import { clearPlatformSession as clearPlatformAccessCredential } from "@okrenahealth/platform-api/http-client";
+import { PLATFORM_SESSION_SIGNALS } from "@okrenahealth/platform-api/config";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   restorePlatformSession,
   type PlatformSession,
-} from "@healthalyst/platform-api/authentication-service";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
+} from "@okrenahealth/platform-api/authentication-service";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
 
 type PlatformSessionContextValue = {
   platformSession: PlatformSession | null;

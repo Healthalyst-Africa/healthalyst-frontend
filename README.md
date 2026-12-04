@@ -66,9 +66,9 @@ the frontend never receives storage credentials.
 
 ```sh
 pnpm install
-pnpm --filter @healthalyst/organization dev
-pnpm --filter @healthalyst/health-schedule dev
-pnpm --filter @healthalyst/super-admin dev
+pnpm --filter @okrenahealth/organization dev
+pnpm --filter @okrenahealth/health-schedule dev
+pnpm --filter @okrenahealth/super-admin dev
 pnpm build
 pnpm lint
 pnpm check-types

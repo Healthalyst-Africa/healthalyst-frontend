@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
 import {
   chargeFormSchema,
   paymentFormSchema,

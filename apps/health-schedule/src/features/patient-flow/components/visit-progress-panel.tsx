@@ -1,6 +1,6 @@
 "use client";
 
-import { VisitProgress } from "@healthalyst/ui/components/visit-progress";
+import { VisitProgress } from "@okrenahealth/ui/components/visit-progress";
 import { useVisitDetail } from "~/features/patient-flow/hooks/use-patient-flow";
 import { describeVisitStops } from "~/features/patient-flow/utilities/visit-progress";
 import { describeBranchClockTime } from "~/shared/time/branch-time";

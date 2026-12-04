@@ -5,9 +5,9 @@ import {
   LoaderIcon,
   SuccessIcon,
   WarningIcon,
-} from "@healthalyst/icons";
-import { cn } from "@healthalyst/ui/lib/utilities";
-import type { StatusTone } from "@healthalyst/ui/types/status-tone";
+} from "@okrenahealth/icons";
+import { cn } from "@okrenahealth/ui/lib/utilities";
+import type { StatusTone } from "@okrenahealth/ui/types/status-tone";
 
 const FILE_STATUS_PRESENTATION: Record<
   StatusTone,

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { SplitPanelLayout } from "@healthalyst/ui/components/split-panel-layout";
+import { SplitPanelLayout } from "@okrenahealth/ui/components/split-panel-layout";
 import OkrenaHealthBrand from "~/components/ui/okrena-health-brand";
 
 type OrganizationCenteredLayoutProperties = {

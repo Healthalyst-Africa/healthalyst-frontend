@@ -1,3 +1,3 @@
 import type { NextConfig } from "next";
 
-export function withHealthAlystPwa(nextConfiguration: NextConfig): NextConfig;
+export function withOkrenaHealthPwa(nextConfiguration: NextConfig): NextConfig;

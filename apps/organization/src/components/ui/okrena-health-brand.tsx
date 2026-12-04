@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Wordmark } from "@healthalyst/ui/components/wordmark";
+import { Wordmark } from "@okrenahealth/ui/components/wordmark";
 import { BRAND_HOME_LABEL, BRAND_NAME } from "~/config/brand";
 import { ORGANIZATION_ROUTES } from "~/config/routes";
 

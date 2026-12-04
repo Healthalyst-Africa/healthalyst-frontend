@@ -3,10 +3,10 @@
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { TextAreaField } from "@healthalyst/ui/components/text-area-field";
-import { TextField } from "@healthalyst/ui/components/text-field";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { TextAreaField } from "@okrenahealth/ui/components/text-area-field";
+import { TextField } from "@okrenahealth/ui/components/text-field";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
 import { BILLING_TEXT_LIMITS } from "~/features/billing/config/billing";
 import { useWaiveAmount } from "~/features/billing/hooks/use-billing";
 import {

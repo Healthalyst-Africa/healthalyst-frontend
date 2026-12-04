@@ -1,4 +1,4 @@
-import type { StatusPresentation } from "@healthalyst/ui/types/status-tone";
+import type { StatusPresentation } from "@okrenahealth/ui/types/status-tone";
 import {
   AllergyIcon,
   CompletedIcon,
@@ -27,7 +27,7 @@ import {
   UploadDocumentIcon,
   VirusFoundIcon,
   WaitingForPayerIcon,
-} from "@healthalyst/icons";
+} from "@okrenahealth/icons";
 
 /** HealthSchedule API paths for patient records. */
 export const PATIENT_ENDPOINTS = {

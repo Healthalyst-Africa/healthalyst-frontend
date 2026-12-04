@@ -9,7 +9,7 @@ import type { ComponentType } from "react";
 export type StatusTone =
   "neutral" | "information" | "warning" | "highlight" | "positive" | "negative";
 
-/** An icon from `@healthalyst/icons`, passed as a component, not an element. */
+/** An icon from `@okrenahealth/icons`, passed as a component, not an element. */
 export type StatusIcon = ComponentType<{ className?: string }>;
 
 /**

@@ -165,8 +165,8 @@ Product API clients share their app's Platform credential lifecycle and send
 bearer tokens without cookies. See [authentication](authentication.md).
 
 `ui/src/primitives` holds the shadcn registry primitives, exported as
-`@healthalyst/ui/primitives/*`. `ui/src/components` holds the dedicated
-compositions built from them, exported as `@healthalyst/ui/components/*`.
+`@okrenahealth/ui/primitives/*`. `ui/src/components` holds the dedicated
+compositions built from them, exported as `@okrenahealth/ui/components/*`.
 Private form rendering
 helpers live in `components/forms`, reusable form metadata in `types`, and form
 operations in `forms`. Motion behaviour lives in a hook, with rotation defaults

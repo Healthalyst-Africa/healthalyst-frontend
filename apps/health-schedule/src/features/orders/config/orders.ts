@@ -1,4 +1,4 @@
-import type { StatusPresentation } from "@healthalyst/ui/types/status-tone";
+import type { StatusPresentation } from "@okrenahealth/ui/types/status-tone";
 import {
   ArrivedIcon,
   AwaitingPaymentIcon,
@@ -24,7 +24,7 @@ import {
   SwitchOffIcon,
   SwitchOnIcon,
   UrgentIcon,
-} from "@healthalyst/icons";
+} from "@okrenahealth/icons";
 
 /** HealthSchedule API paths for the test catalogue, orders and results. */
 export const ORDER_ENDPOINTS = {

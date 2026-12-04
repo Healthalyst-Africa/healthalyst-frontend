@@ -1,8 +1,8 @@
 "use client";
 
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { LoadingPlaceholder } from "@healthalyst/ui/components/loading-placeholder";
-import { StateNotice } from "@healthalyst/ui/components/notice-banner";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { LoadingPlaceholder } from "@okrenahealth/ui/components/loading-placeholder";
+import { StateNotice } from "@okrenahealth/ui/components/notice-banner";
 import { BranchPicker } from "~/features/branch-selection/components/branch-picker";
 import type { BranchSelection } from "~/features/branch-selection/hooks/use-branch-selection";
 

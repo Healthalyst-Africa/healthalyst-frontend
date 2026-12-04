@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { NotFoundPage } from "@healthalyst/ui/components/not-found-page";
-import { Wordmark } from "@healthalyst/ui/components/wordmark";
+import { NotFoundPage } from "@okrenahealth/ui/components/not-found-page";
+import { Wordmark } from "@okrenahealth/ui/components/wordmark";
 import { BRAND_HOME_LABEL, BRAND_NAME } from "~/config/brand";
 
 export default function NotFound() {

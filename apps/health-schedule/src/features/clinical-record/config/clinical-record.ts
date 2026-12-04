@@ -8,8 +8,8 @@ import {
   SignedIcon,
   SwitchOffIcon,
   SwitchOnIcon,
-} from "@healthalyst/icons";
-import type { StatusPresentation } from "@healthalyst/ui/types/status-tone";
+} from "@okrenahealth/icons";
+import type { StatusPresentation } from "@okrenahealth/ui/types/status-tone";
 /** HealthSchedule API paths for notes, problems, diagnoses and the timeline. */
 export const CLINICAL_RECORD_ENDPOINTS = {
   patientNotes: (patientId: string) =>

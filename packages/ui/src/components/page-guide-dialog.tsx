@@ -1,7 +1,7 @@
 "use client";
 
-import { GuidedTourIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
+import { GuidedTourIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
 import {
   Dialog,
   DialogContent,
@@ -10,7 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@healthalyst/ui/primitives/dialog";
+} from "@okrenahealth/ui/primitives/dialog";
 
 type PageGuideDialogProperties = {
   open: boolean;

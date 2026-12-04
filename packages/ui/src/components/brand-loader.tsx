@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 type BrandLoaderProperties = {
   /** A transparent image of the brand mark; its shape is filled with gold. */

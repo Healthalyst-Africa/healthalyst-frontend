@@ -26,8 +26,8 @@ diagnosing a failure.
 
 | Purpose                 | Command                                          | Healthy result                    |
 | ----------------------- | ------------------------------------------------ | --------------------------------- |
-| Types for one workspace | `pnpm --filter @healthalyst/<name> check-types`  | Exit code 0, no errors            |
-| Tests for one workspace | `pnpm --filter @healthalyst/<name> test`         | `Test Files  N passed`            |
+| Types for one workspace | `pnpm --filter @okrenahealth/<name> check-types` | Exit code 0, no errors            |
+| Tests for one workspace | `pnpm --filter @okrenahealth/<name> test`        | `Test Files  N passed`            |
 | Lint, including policy  | `pnpm lint`                                      | `Tasks: N successful, N total`    |
 | Repository scripts      | `pnpm test-scripts`                              | `fail 0`                          |
 | Every gate              | `pnpm test-all`                                  | Exit code 0 after the build       |
@@ -64,8 +64,8 @@ never in git.
 - Screenshots go to Slack, never into the repository.
 - Times read 9:30 am, never 24-hour.
 - Required fields carry an asterisk; labels never say "(optional)".
-- Applications never import `@healthalyst/ui/primitives/*`; lint enforces it.
-- Buttons are `ActionButton`; icons come from `@healthalyst/icons`; tags are
+- Applications never import `@okrenahealth/ui/primitives/*`; lint enforces it.
+- Buttons are `ActionButton`; icons come from `@okrenahealth/icons`; tags are
   `StatusLabel` with a `StatusPresentation` defined in the feature's config.
 - `StateNotice` is for a whole page, step or panel; `NoticeBanner` is inline.
 - No abbreviations in names except `cn`, `ctx` and `FAQ`.

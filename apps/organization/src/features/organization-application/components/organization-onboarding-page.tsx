@@ -3,11 +3,11 @@
 import { ORGANIZATION_ROUTES } from "~/config/routes";
 
 import { Suspense, useEffect } from "react";
-import { BrandLoader } from "@healthalyst/ui/components/brand-loader";
+import { BrandLoader } from "@okrenahealth/ui/components/brand-loader";
 import { BRAND_MARK_SOURCE } from "~/config/brand";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
 import { useRouter } from "next/navigation";
-import { StatusPanel } from "@healthalyst/ui/components/status-panel";
+import { StatusPanel } from "@okrenahealth/ui/components/status-panel";
 import OrganizationOnboardingLayout from "~/components/ui/organization-onboarding-layout";
 import { OrganizationOnboardingWorkspace } from "~/features/organization-application/components/organization-onboarding-workspace";
 import { usePlatformSession } from "~/infrastructure/auth/platform-session-provider";

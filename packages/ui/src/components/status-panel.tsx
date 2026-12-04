@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
 
 type StatusPanelProperties = {
   /** `loading` announces progress politely; `error` interrupts as an alert. */

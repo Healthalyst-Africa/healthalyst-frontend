@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { AddIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { DataTable } from "@healthalyst/ui/components/data-table";
-import { FilterBar } from "@healthalyst/ui/components/filter-bar";
-import { EmptyOrganizationsIllustration } from "@healthalyst/ui/illustrations/empty-organizations-illustration";
-import type { DataTableColumn } from "@healthalyst/ui/types/data-table";
+import { AddIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { DataTable } from "@okrenahealth/ui/components/data-table";
+import { FilterBar } from "@okrenahealth/ui/components/filter-bar";
+import { EmptyOrganizationsIllustration } from "@okrenahealth/ui/illustrations/empty-organizations-illustration";
+import type { DataTableColumn } from "@okrenahealth/ui/types/data-table";
 import { AppointmentTypeSheet } from "~/features/schedule-setup/components/appointment-type-sheet";
 import { ScheduleSetupFrame } from "~/features/schedule-setup/components/schedule-setup-frame";
 import {

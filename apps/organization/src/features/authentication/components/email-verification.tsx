@@ -1,5 +1,5 @@
 "use client";
-import { BrandLoader } from "@healthalyst/ui/components/brand-loader";
+import { BrandLoader } from "@okrenahealth/ui/components/brand-loader";
 import { BRAND_MARK_SOURCE } from "~/config/brand";
 
 import { ORGANIZATION_ROUTES } from "~/config/routes";
@@ -7,12 +7,12 @@ import { ORGANIZATION_ROUTES } from "~/config/routes";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { EmailSentIllustration } from "@healthalyst/ui/illustrations/email-sent-illustration";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { FormMessage } from "@healthalyst/ui/components/form-message";
-import { TextField } from "@healthalyst/ui/components/text-field";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { EmailSentIllustration } from "@okrenahealth/ui/illustrations/email-sent-illustration";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { FormMessage } from "@okrenahealth/ui/components/form-message";
+import { TextField } from "@okrenahealth/ui/components/text-field";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
 import AuthenticatorEnrolment from "~/features/authentication/components/authenticator-enrolment";
 import {
   useEmailVerificationMutation,

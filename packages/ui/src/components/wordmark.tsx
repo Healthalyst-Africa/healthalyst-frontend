@@ -1,5 +1,5 @@
 import type { AnchorHTMLAttributes, ElementType } from "react";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 type WordmarkLinkProperties = AnchorHTMLAttributes<HTMLAnchorElement> & {
   href: string;

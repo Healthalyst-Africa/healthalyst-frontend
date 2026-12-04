@@ -2,9 +2,9 @@ import {
   CompletedStepIcon,
   CurrentStepIcon,
   UpcomingStepIcon,
-} from "@healthalyst/icons";
-import { cn } from "@healthalyst/ui/lib/utilities";
-import type { VisitProgressStep } from "@healthalyst/ui/types/visit-progress";
+} from "@okrenahealth/icons";
+import { cn } from "@okrenahealth/ui/lib/utilities";
+import type { VisitProgressStep } from "@okrenahealth/ui/types/visit-progress";
 
 const STEP_STATE_NAMES = {
   done: "done",

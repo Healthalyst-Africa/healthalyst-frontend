@@ -9,11 +9,11 @@ import {
   type PlatformProfile,
   type PlatformSession,
   type SignInMethod,
-} from "@healthalyst/platform-api/authentication-service";
+} from "@okrenahealth/platform-api/authentication-service";
 import {
   PlatformApiError,
   toPlatformApiError,
-} from "@healthalyst/platform-api/api-error";
+} from "@okrenahealth/platform-api/api-error";
 
 import type { StaffIdentity } from "~/features/staff-auth/types/staff-identity";
 

@@ -1,17 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { AddIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { ChoiceCardGroup } from "@healthalyst/ui/components/choice-card-group";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { DataTable } from "@healthalyst/ui/components/data-table";
-import { LoadingPlaceholder } from "@healthalyst/ui/components/loading-placeholder";
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
-import { SearchField } from "@healthalyst/ui/components/search-field";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
-import { EmptySearchIllustration } from "@healthalyst/ui/illustrations/empty-search-illustration";
-import type { DataTableColumn } from "@healthalyst/ui/types/data-table";
+import { AddIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { ChoiceCardGroup } from "@okrenahealth/ui/components/choice-card-group";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { DataTable } from "@okrenahealth/ui/components/data-table";
+import { LoadingPlaceholder } from "@okrenahealth/ui/components/loading-placeholder";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
+import { SearchField } from "@okrenahealth/ui/components/search-field";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
+import { EmptySearchIllustration } from "@okrenahealth/ui/illustrations/empty-search-illustration";
+import type { DataTableColumn } from "@okrenahealth/ui/types/data-table";
 import {
   PriceItemDialog,
   type PriceItemEditing,

@@ -1,5 +1,5 @@
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
-import type { StatusPresentation } from "@healthalyst/ui/types/status-tone";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
+import type { StatusPresentation } from "@okrenahealth/ui/types/status-tone";
 import {
   BILL_TAGS,
   PAYMENT_METHOD_OPTIONS,

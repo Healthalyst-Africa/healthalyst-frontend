@@ -1,5 +1,5 @@
-import { Skeleton } from "@healthalyst/ui/primitives/skeleton";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { Skeleton } from "@okrenahealth/ui/primitives/skeleton";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 const BLOCK_HEIGHT_CLASS_NAMES = {
   rule: "h-2",

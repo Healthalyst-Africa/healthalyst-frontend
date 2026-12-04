@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import {
   FileStatusText,
   FileTile,
-} from "@healthalyst/ui/components/file-display/file-display";
-import type { StatusTone } from "@healthalyst/ui/types/status-tone";
-import { cn } from "@healthalyst/ui/lib/utilities";
+} from "@okrenahealth/ui/components/file-display/file-display";
+import type { StatusTone } from "@okrenahealth/ui/types/status-tone";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 type FileActionListItem = {
   key: string;

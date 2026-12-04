@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { CheckboxField } from "@healthalyst/ui/components/checkbox-field";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
-import { SectionHeading } from "@healthalyst/ui/components/section-heading";
-import { SelectField } from "@healthalyst/ui/components/select-field";
-import { StepUpDialog } from "@healthalyst/ui/components/step-up-dialog";
-import { TextField } from "@healthalyst/ui/components/text-field";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { CheckboxField } from "@okrenahealth/ui/components/checkbox-field";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
+import { SectionHeading } from "@okrenahealth/ui/components/section-heading";
+import { SelectField } from "@okrenahealth/ui/components/select-field";
+import { StepUpDialog } from "@okrenahealth/ui/components/step-up-dialog";
+import { TextField } from "@okrenahealth/ui/components/text-field";
 import { useStepUpProtection } from "~/features/account-security/hooks/use-step-up-protection";
 import { SIGN_IN_LIMITS } from "~/features/authentication/config/authentication-limits";
 import { CODE_LENGTH } from "~/features/authentication/config/authenticator-enrolment";

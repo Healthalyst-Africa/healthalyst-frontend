@@ -1,4 +1,4 @@
-import type { PlatformSession } from "@healthalyst/platform-api/authentication-service";
+import type { PlatformSession } from "@okrenahealth/platform-api/authentication-service";
 import {
   ORGANIZATION_PRODUCTS,
   type OrganizationProductCode,

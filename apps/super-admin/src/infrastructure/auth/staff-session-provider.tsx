@@ -10,9 +10,9 @@ import {
   type ReactNode,
 } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { clearPlatformSession } from "@healthalyst/platform-api/http-client";
-import { PLATFORM_SESSION_SIGNALS } from "@healthalyst/platform-api/config";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
+import { clearPlatformSession } from "@okrenahealth/platform-api/http-client";
+import { PLATFORM_SESSION_SIGNALS } from "@okrenahealth/platform-api/config";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
 import { getCurrentStaffIdentity } from "~/features/staff-auth/services/staff-service";
 
 import type { StaffIdentity } from "~/features/staff-auth/types/staff-identity";

@@ -6,11 +6,11 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@healthalyst/ui/primitives/dialog";
+} from "@okrenahealth/ui/primitives/dialog";
 import {
   ApplicationLauncherGrid,
   type LauncherApplication,
-} from "@healthalyst/ui/components/application-launcher-grid";
+} from "@okrenahealth/ui/components/application-launcher-grid";
 
 type ApplicationLauncherDialogProperties = {
   open: boolean;

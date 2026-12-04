@@ -4,11 +4,11 @@ import {
   Field,
   FieldError,
   FieldLabel,
-} from "@healthalyst/ui/primitives/field";
+} from "@okrenahealth/ui/primitives/field";
 import {
   NativeSelect,
   NativeSelectOption,
-} from "@healthalyst/ui/primitives/native-select";
+} from "@okrenahealth/ui/primitives/native-select";
 import {
   Select,
   SelectContent,
@@ -17,10 +17,10 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from "@healthalyst/ui/primitives/select";
-import { FieldLabelText } from "@healthalyst/ui/components/forms/field-label-text";
-import { HintText } from "@healthalyst/ui/components/hint-text";
-import { cn } from "@healthalyst/ui/lib/utilities";
+} from "@okrenahealth/ui/primitives/select";
+import { FieldLabelText } from "@okrenahealth/ui/components/forms/field-label-text";
+import { HintText } from "@okrenahealth/ui/components/hint-text";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 type SelectFieldOption = {
   value: string;

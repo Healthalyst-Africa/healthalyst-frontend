@@ -7,7 +7,7 @@ import {
   SheetDescription,
   SheetHeader,
   SheetTitle,
-} from "@healthalyst/ui/primitives/sheet";
+} from "@okrenahealth/ui/primitives/sheet";
 
 type DetailSheetProperties = {
   open: boolean;

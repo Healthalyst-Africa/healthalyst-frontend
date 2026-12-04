@@ -13,7 +13,7 @@ import type {
   PatientMerge,
 } from "~/features/patients/schemas/patient-response-schemas";
 import { describeDate } from "~/features/patients/utilities/patient-presentation";
-import type { StatusPresentation } from "@healthalyst/ui/types/status-tone";
+import type { StatusPresentation } from "@okrenahealth/ui/types/status-tone";
 
 const BLANK = "Blank";
 

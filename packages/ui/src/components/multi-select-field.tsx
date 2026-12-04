@@ -5,12 +5,12 @@ import {
   Field,
   FieldError,
   FieldLabel,
-} from "@healthalyst/ui/primitives/field";
-import { HintText } from "@healthalyst/ui/components/hint-text";
-import { MultiSelect } from "@healthalyst/ui/components/multi-select";
-import { FieldLabelText } from "@healthalyst/ui/components/forms/field-label-text";
-import { cn } from "@healthalyst/ui/lib/utilities";
-import type { FormOption } from "@healthalyst/ui/types/form-definition";
+} from "@okrenahealth/ui/primitives/field";
+import { HintText } from "@okrenahealth/ui/components/hint-text";
+import { MultiSelect } from "@okrenahealth/ui/components/multi-select";
+import { FieldLabelText } from "@okrenahealth/ui/components/forms/field-label-text";
+import { cn } from "@okrenahealth/ui/lib/utilities";
+import type { FormOption } from "@okrenahealth/ui/types/form-definition";
 
 type MultiSelectFieldProperties = {
   id: string;

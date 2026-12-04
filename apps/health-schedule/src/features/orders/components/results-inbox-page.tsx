@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { DataTable } from "@healthalyst/ui/components/data-table";
-import { StateNotice } from "@healthalyst/ui/components/notice-banner";
-import { EmptyReviewQueueIllustration } from "@healthalyst/ui/illustrations/empty-review-queue-illustration";
-import type { DataTableColumn } from "@healthalyst/ui/types/data-table";
+import { DataTable } from "@okrenahealth/ui/components/data-table";
+import { StateNotice } from "@okrenahealth/ui/components/notice-banner";
+import { EmptyReviewQueueIllustration } from "@okrenahealth/ui/illustrations/empty-review-queue-illustration";
+import type { DataTableColumn } from "@okrenahealth/ui/types/data-table";
 import { ResultSheet } from "~/features/orders/components/result-sheet";
 import { ORDER_PERMISSIONS } from "~/features/orders/config/orders";
 import { useResultsInbox } from "~/features/orders/hooks/use-orders";

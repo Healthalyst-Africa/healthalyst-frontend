@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 /**
  * A group of related fields under a heading, two to a row from tablet width

@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 type EmptyStateProperties = {
   /**
-   * A decorative illustration from `@healthalyst/ui/illustrations/*`. It is
+   * A decorative illustration from `@okrenahealth/ui/illustrations/*`. It is
    * hidden from assistive technology, so the title must carry the meaning.
    */
   illustration?: ReactNode;

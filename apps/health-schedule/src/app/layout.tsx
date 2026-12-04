@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import type React from "react";
 import { Inter, Young_Serif } from "next/font/google";
-import "@healthalyst/ui/styles.css";
+import "@okrenahealth/ui/styles.css";
 import "./globals.css";
-import { ToastRegion } from "@healthalyst/ui/components/toast-region";
+import { ToastRegion } from "@okrenahealth/ui/components/toast-region";
 import { PlatformSessionProvider } from "~/infrastructure/auth/platform-session-provider";
 import { ApplicationQueryProvider } from "~/infrastructure/query/query-provider";
 import { WEB_APP_CONFIGURATION } from "~/config/web-app";

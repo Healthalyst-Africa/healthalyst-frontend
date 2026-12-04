@@ -8,11 +8,11 @@ import {
   UrgentIcon,
   WaitingPatientsIcon,
   WalkInIcon,
-} from "@healthalyst/icons";
+} from "@okrenahealth/icons";
 import type {
   StatusPresentation,
   StatusTone,
-} from "@healthalyst/ui/types/status-tone";
+} from "@okrenahealth/ui/types/status-tone";
 
 /** HealthSchedule API paths for check-in, queues and today's appointments. */
 export const PATIENT_FLOW_ENDPOINTS = {

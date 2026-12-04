@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { PageBreadcrumbs } from "@healthalyst/ui/components/page-breadcrumbs";
+import { PageBreadcrumbs } from "@okrenahealth/ui/components/page-breadcrumbs";
 import { ORGANIZATION_ROUTES } from "~/config/routes";
 import { OrganizationBranchesSection } from "~/features/organization-settings/components/organization-branches-section";
 import { OrganizationOwnershipSection } from "~/features/organization-settings/components/organization-ownership-section";

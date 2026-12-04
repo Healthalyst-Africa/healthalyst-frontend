@@ -1,4 +1,4 @@
-import type { StatusPresentation } from "@healthalyst/ui/types/status-tone";
+import type { StatusPresentation } from "@okrenahealth/ui/types/status-tone";
 import {
   APPOINTMENT_STATUS_PRESENTATION,
   BOOKING_TAGS,

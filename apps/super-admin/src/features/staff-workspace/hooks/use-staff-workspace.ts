@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
-import { signOut } from "@healthalyst/platform-api/authentication-service";
+import { signOut } from "@okrenahealth/platform-api/authentication-service";
 import { useStaffSession } from "~/infrastructure/auth/staff-session-provider";
 import { APPLICATION_ROUTES } from "~/config/application-routes";
 

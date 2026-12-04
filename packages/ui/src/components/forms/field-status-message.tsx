@@ -1,9 +1,9 @@
 "use client";
 
-import { SuccessIcon } from "@healthalyst/icons";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { SuccessIcon } from "@okrenahealth/icons";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
-import type { FieldStatus } from "@healthalyst/ui/types/field-status";
+import type { FieldStatus } from "@okrenahealth/ui/types/field-status";
 
 export type { FieldStatus };
 

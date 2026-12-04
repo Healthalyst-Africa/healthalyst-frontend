@@ -1,6 +1,6 @@
 import type { ReactNode, RefObject } from "react";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { SplitPanelLayout } from "@healthalyst/ui/components/split-panel-layout";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { SplitPanelLayout } from "@okrenahealth/ui/components/split-panel-layout";
 import {
   StaffAuthBrand,
   StaffAuthShowcase,

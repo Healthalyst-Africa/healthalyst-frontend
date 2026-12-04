@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { Suspense, useState } from "react";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { BrandLoader } from "@healthalyst/ui/components/brand-loader";
-import { DataTable } from "@healthalyst/ui/components/data-table";
-import { FilterBar } from "@healthalyst/ui/components/filter-bar";
-import { EmptyReviewQueueIllustration } from "@healthalyst/ui/illustrations/empty-review-queue-illustration";
-import { EmptySearchIllustration } from "@healthalyst/ui/illustrations/empty-search-illustration";
-import type { DataTableState } from "@healthalyst/ui/types/data-table";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { BrandLoader } from "@okrenahealth/ui/components/brand-loader";
+import { DataTable } from "@okrenahealth/ui/components/data-table";
+import { FilterBar } from "@okrenahealth/ui/components/filter-bar";
+import { EmptyReviewQueueIllustration } from "@okrenahealth/ui/illustrations/empty-review-queue-illustration";
+import { EmptySearchIllustration } from "@okrenahealth/ui/illustrations/empty-search-illustration";
+import type { DataTableState } from "@okrenahealth/ui/types/data-table";
 import { APPLICATION_ROUTES } from "~/config/application-routes";
 import { BRAND_MARK_SOURCE } from "~/config/brand";
 import { ReviewApplicationSheet } from "~/features/organization-oversight/components/review-application-sheet";

@@ -1,8 +1,8 @@
 "use client";
 
 import type { MouseEvent } from "react";
-import { ChevronLeftIcon, ChevronRightIcon } from "@healthalyst/icons";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import { ChevronLeftIcon, ChevronRightIcon } from "@okrenahealth/icons";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 type StepLink = {
   /** Where the link leads, such as "organisation details". */

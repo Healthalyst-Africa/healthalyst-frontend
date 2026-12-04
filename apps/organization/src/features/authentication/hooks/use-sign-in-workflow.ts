@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
-import type { PlatformSession } from "@healthalyst/platform-api/authentication-service";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
+import type { PlatformSession } from "@okrenahealth/platform-api/authentication-service";
 import { usePlatformSession } from "~/infrastructure/auth/platform-session-provider";
 import { useAuthenticatedApplicationRedirect } from "~/features/authentication/hooks/use-authenticated-application-redirect";
 import {

@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { BrandLoader } from "@healthalyst/ui/components/brand-loader";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { BrandLoader } from "@okrenahealth/ui/components/brand-loader";
 import {
   NoticeBanner,
   StateNotice,
-} from "@healthalyst/ui/components/notice-banner";
-import { SummaryDetailList } from "@healthalyst/ui/components/review-summary";
+} from "@okrenahealth/ui/components/notice-banner";
+import { SummaryDetailList } from "@okrenahealth/ui/components/review-summary";
 import { BRAND_MARK_SOURCE } from "~/config/brand";
 import { ORGANIZATION_ROUTES } from "~/config/routes";
 import { useCenteredRegistrationView } from "~/components/ui/organization-registration-layout";

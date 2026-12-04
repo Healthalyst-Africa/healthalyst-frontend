@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation } from "@tanstack/react-query";
-import { switchPlatformContext } from "@healthalyst/platform-api/authentication-service";
+import { switchPlatformContext } from "@okrenahealth/platform-api/authentication-service";
 import { usePlatformSession } from "~/infrastructure/auth/platform-session-provider";
 
 /**

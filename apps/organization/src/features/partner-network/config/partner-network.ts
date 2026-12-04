@@ -1,4 +1,4 @@
-import type { StatusPresentation } from "@healthalyst/ui/types/status-tone";
+import type { StatusPresentation } from "@okrenahealth/ui/types/status-tone";
 import {
   ExpiredIcon,
   InvitationWithdrawnIcon,
@@ -8,7 +8,7 @@ import {
   PauseIcon,
   PendingIcon,
   RefusedIcon,
-} from "@healthalyst/icons";
+} from "@okrenahealth/icons";
 
 export const PARTNER_ENDPOINTS = {
   partnerships: "/v1/partners",

@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, type ReactNode } from "react";
-import type { PlatformSession } from "@healthalyst/platform-api/authentication-service";
+import type { PlatformSession } from "@okrenahealth/platform-api/authentication-service";
 import type { BranchSelection } from "~/features/branch-selection/hooks/use-branch-selection";
 
 type WorkspaceContextValue = {

@@ -1,8 +1,8 @@
 "use client";
 
 import { toast } from "sonner";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { Toaster } from "@healthalyst/ui/primitives/sonner";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { Toaster } from "@okrenahealth/ui/primitives/sonner";
 
 /**
  * Where short messages appear, at the bottom right. Render it once per app.

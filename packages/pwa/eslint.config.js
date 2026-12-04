@@ -1,3 +1,3 @@
-import baseConfiguration from "@healthalyst/eslint-config/base";
+import baseConfiguration from "@okrenahealth/eslint-config/base";
 
 export default baseConfiguration;

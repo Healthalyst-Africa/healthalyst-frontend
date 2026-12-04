@@ -1,14 +1,14 @@
 "use client";
-import { BrandLoader } from "@healthalyst/ui/components/brand-loader";
+import { BrandLoader } from "@okrenahealth/ui/components/brand-loader";
 import { BRAND_MARK_SOURCE } from "~/config/brand";
 
 import Link from "next/link";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { FormMessage } from "@healthalyst/ui/components/form-message";
-import { OneTimeCodeField } from "@healthalyst/ui/components/one-time-code-field";
-import { QrCode } from "@healthalyst/ui/components/qr-code";
-import { RecoveryCodesPanel } from "@healthalyst/ui/components/recovery-codes-panel";
-import { TextField } from "@healthalyst/ui/components/text-field";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { FormMessage } from "@okrenahealth/ui/components/form-message";
+import { OneTimeCodeField } from "@okrenahealth/ui/components/one-time-code-field";
+import { QrCode } from "@okrenahealth/ui/components/qr-code";
+import { RecoveryCodesPanel } from "@okrenahealth/ui/components/recovery-codes-panel";
+import { TextField } from "@okrenahealth/ui/components/text-field";
 import { useStaffSignInFlow } from "~/features/staff-auth/hooks/use-staff-sign-in-flow";
 import {
   STAFF_AUTHENTICATOR_CONFIGURATION,

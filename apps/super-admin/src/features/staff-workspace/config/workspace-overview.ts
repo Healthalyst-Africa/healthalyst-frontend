@@ -3,7 +3,7 @@ import {
   ApprovedIcon,
   ChangesRequestedIcon,
   PendingIcon,
-} from "@healthalyst/icons";
+} from "@okrenahealth/icons";
 
 export const WORKSPACE_OVERVIEW_CONFIGURATION = {
   recentApplicationLimit: 5,

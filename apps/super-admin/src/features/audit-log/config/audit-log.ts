@@ -1,5 +1,5 @@
-import type { StatusPresentation } from "@healthalyst/ui/types/status-tone";
-import { CompletedIcon, RefusedIcon } from "@healthalyst/icons";
+import type { StatusPresentation } from "@okrenahealth/ui/types/status-tone";
+import { CompletedIcon, RefusedIcon } from "@okrenahealth/icons";
 
 /** Platform roles the API accepts for reading and checking the audit log. */
 export const AUDIT_LOG_ROLES = ["SUPER_ADMIN", "READ_ONLY_AUDITOR"] as const;

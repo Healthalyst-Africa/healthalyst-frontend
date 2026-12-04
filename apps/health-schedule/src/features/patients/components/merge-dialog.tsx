@@ -4,18 +4,18 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { ChoiceCardGroup } from "@healthalyst/ui/components/choice-card-group";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { FormSection } from "@healthalyst/ui/components/form-section";
-import { LoadingPlaceholder } from "@healthalyst/ui/components/loading-placeholder";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { ChoiceCardGroup } from "@okrenahealth/ui/components/choice-card-group";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { FormSection } from "@okrenahealth/ui/components/form-section";
+import { LoadingPlaceholder } from "@okrenahealth/ui/components/loading-placeholder";
 import {
   NoticeBanner,
   StateNotice,
-} from "@healthalyst/ui/components/notice-banner";
-import { TextAreaField } from "@healthalyst/ui/components/text-area-field";
-import { announceSuccess } from "@healthalyst/ui/components/toast-region";
+} from "@okrenahealth/ui/components/notice-banner";
+import { TextAreaField } from "@okrenahealth/ui/components/text-area-field";
+import { announceSuccess } from "@okrenahealth/ui/components/toast-region";
 import { HEALTH_SCHEDULE_ROUTES } from "~/config/routes";
 import { MERGE_REASON_LENGTH } from "~/features/patients/config/patients";
 import {

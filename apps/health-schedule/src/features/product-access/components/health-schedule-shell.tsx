@@ -3,18 +3,18 @@
 import { useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { PlatformSession } from "@healthalyst/platform-api/authentication-service";
+import type { PlatformSession } from "@okrenahealth/platform-api/authentication-service";
 import {
   AccountSecurityIcon,
   OrganizationSettingsIcon,
   SignOutIcon,
-} from "@healthalyst/icons";
-import { AccountMenu } from "@healthalyst/ui/components/account-menu";
-import { BrandLoader } from "@healthalyst/ui/components/brand-loader";
-import { DashboardShell } from "@healthalyst/ui/components/dashboard-shell";
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
-import { Wordmark } from "@healthalyst/ui/components/wordmark";
-import { WorkspaceSwitcher } from "@healthalyst/ui/components/workspace-switcher";
+} from "@okrenahealth/icons";
+import { AccountMenu } from "@okrenahealth/ui/components/account-menu";
+import { BrandLoader } from "@okrenahealth/ui/components/brand-loader";
+import { DashboardShell } from "@okrenahealth/ui/components/dashboard-shell";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
+import { Wordmark } from "@okrenahealth/ui/components/wordmark";
+import { WorkspaceSwitcher } from "@okrenahealth/ui/components/workspace-switcher";
 import { BRAND_MARK_SOURCE, BRAND_NAME } from "~/config/brand";
 import { BranchPicker } from "~/features/branch-selection/components/branch-picker";
 import { useBranchSelection } from "~/features/branch-selection/hooks/use-branch-selection";

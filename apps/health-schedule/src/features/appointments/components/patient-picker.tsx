@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { ChoiceCardGroup } from "@healthalyst/ui/components/choice-card-group";
-import { LoadingPlaceholder } from "@healthalyst/ui/components/loading-placeholder";
-import { SearchField } from "@healthalyst/ui/components/search-field";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { ChoiceCardGroup } from "@okrenahealth/ui/components/choice-card-group";
+import { LoadingPlaceholder } from "@okrenahealth/ui/components/loading-placeholder";
+import { SearchField } from "@okrenahealth/ui/components/search-field";
 import type { BookingPatient } from "~/features/appointments/types/booking";
 import { PATIENT_SEARCH_CONFIGURATION } from "~/features/patient-flow/config/patient-flow";
 import { usePatientSearch } from "~/features/patient-flow/hooks/use-patient-flow";

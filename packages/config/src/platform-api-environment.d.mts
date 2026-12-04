@@ -9,8 +9,8 @@ export function parsePlatformApiAddress(
 export function getPlatformApiBrowserAddress(): string;
 
 export const PRODUCT_API_ENVIRONMENT_VARIABLES: {
-  readonly healthScheduleBrowserAddress: "NEXT_PUBLIC_HEALTHALYST_HEALTH_SCHEDULE_API_URL";
-  readonly healthScheduleProxyTarget: "HEALTHALYST_HEALTH_SCHEDULE_API_URL";
+  readonly healthScheduleBrowserAddress: "NEXT_PUBLIC_OKRENA_HEALTH_HEALTH_SCHEDULE_API_URL";
+  readonly healthScheduleProxyTarget: "OKRENA_HEALTH_HEALTH_SCHEDULE_API_URL";
 };
 
 export function parseProductApiAddress(
@@ -19,3 +19,8 @@ export function parseProductApiAddress(
 ): string;
 
 export function getHealthScheduleApiBrowserAddress(): string;
+
+export function readRenamedEnvironmentValue(
+  currentValue: string | undefined,
+  legacyValue: string | undefined
+): string | undefined;

@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { CheckboxMatrix } from "@healthalyst/ui/components/checkbox-matrix";
-import { FormMessage } from "@healthalyst/ui/components/form-message";
-import { SectionHeading } from "@healthalyst/ui/components/section-heading";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { CheckboxMatrix } from "@okrenahealth/ui/components/checkbox-matrix";
+import { FormMessage } from "@okrenahealth/ui/components/form-message";
+import { SectionHeading } from "@okrenahealth/ui/components/section-heading";
 import { usePlatformBranchCapabilitiesMutation } from "~/features/organization-management/hooks/use-platform-organization";
 import type {
   PlatformBranch,

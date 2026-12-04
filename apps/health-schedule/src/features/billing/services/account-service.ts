@@ -1,4 +1,4 @@
-import { toPlatformApiError } from "@healthalyst/platform-api/api-error";
+import { toPlatformApiError } from "@okrenahealth/platform-api/api-error";
 import { BILLING_ENDPOINTS } from "~/features/billing/config/billing";
 import {
   accountListSchema,

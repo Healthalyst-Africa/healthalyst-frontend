@@ -11,27 +11,27 @@ import {
   CollapseSidebarIcon,
   ExpandSidebarIcon,
   MenuIcon,
-} from "@healthalyst/icons";
+} from "@okrenahealth/icons";
 
-import { useIsMobile } from "@healthalyst/ui/hooks/use-mobile";
-import { cn } from "@healthalyst/ui/lib/utilities";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { Input } from "@healthalyst/ui/primitives/input";
-import { Separator } from "@healthalyst/ui/primitives/separator";
+import { useIsMobile } from "@okrenahealth/ui/hooks/use-mobile";
+import { cn } from "@okrenahealth/ui/lib/utilities";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { Input } from "@okrenahealth/ui/primitives/input";
+import { Separator } from "@okrenahealth/ui/primitives/separator";
 import {
   Sheet,
   SheetContent,
   SheetDescription,
   SheetHeader,
   SheetTitle,
-} from "@healthalyst/ui/primitives/sheet";
-import { Skeleton } from "@healthalyst/ui/primitives/skeleton";
+} from "@okrenahealth/ui/primitives/sheet";
+import { Skeleton } from "@okrenahealth/ui/primitives/skeleton";
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "@healthalyst/ui/primitives/tooltip";
+} from "@okrenahealth/ui/primitives/tooltip";
 
 type SidebarContextProperties = {
   state: "expanded" | "collapsed";

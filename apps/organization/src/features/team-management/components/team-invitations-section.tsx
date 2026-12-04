@@ -1,16 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { ResendIcon, RevokeIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { DataTable } from "@healthalyst/ui/components/data-table";
-import { DetailSheet } from "@healthalyst/ui/components/detail-sheet";
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
-import { SummaryDetailList } from "@healthalyst/ui/components/review-summary";
-import { SectionHeading } from "@healthalyst/ui/components/section-heading";
-import { StatusLabel } from "@healthalyst/ui/components/status-label";
-import { EmailSentIllustration } from "@healthalyst/ui/illustrations/email-sent-illustration";
-import type { DataTableColumn } from "@healthalyst/ui/types/data-table";
+import { ResendIcon, RevokeIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { DataTable } from "@okrenahealth/ui/components/data-table";
+import { DetailSheet } from "@okrenahealth/ui/components/detail-sheet";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
+import { SummaryDetailList } from "@okrenahealth/ui/components/review-summary";
+import { SectionHeading } from "@okrenahealth/ui/components/section-heading";
+import { StatusLabel } from "@okrenahealth/ui/components/status-label";
+import { EmailSentIllustration } from "@okrenahealth/ui/illustrations/email-sent-illustration";
+import type { DataTableColumn } from "@okrenahealth/ui/types/data-table";
 import type { PlatformBranch } from "~/features/organization-management/types/organization-management";
 import {
   INVITATION_STATUS_PRESENTATION,

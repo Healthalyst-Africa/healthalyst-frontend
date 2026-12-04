@@ -1,10 +1,10 @@
 "use client";
 
 import type { FormEvent } from "react";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { OneTimeCodeField } from "@healthalyst/ui/components/one-time-code-field";
-import { TextField } from "@healthalyst/ui/components/text-field";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { OneTimeCodeField } from "@okrenahealth/ui/components/one-time-code-field";
+import { TextField } from "@okrenahealth/ui/components/text-field";
 
 type StepUpMethod = "totp" | "recovery_code";
 

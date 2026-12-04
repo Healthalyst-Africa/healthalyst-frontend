@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { FeedbackDialog } from "@healthalyst/ui/components/feedback-dialog";
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
-import { RecoveryCodesPanel } from "@healthalyst/ui/components/recovery-codes-panel";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { FeedbackDialog } from "@okrenahealth/ui/components/feedback-dialog";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
+import { RecoveryCodesPanel } from "@okrenahealth/ui/components/recovery-codes-panel";
 import { isStepUpRequiredError } from "~/features/account-security/hooks/use-step-up-protection";
 import {
   RECOVERY_CODES_FILE_HEADING,

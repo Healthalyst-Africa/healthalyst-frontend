@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { ActivityHistory } from "@healthalyst/ui/components/activity-history";
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
-import { TextAreaField } from "@healthalyst/ui/components/text-area-field";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { ActivityHistory } from "@okrenahealth/ui/components/activity-history";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
+import { TextAreaField } from "@okrenahealth/ui/components/text-area-field";
 import { ORGANIZATION_LIFECYCLE_LIMITS } from "~/features/organization-oversight/config/organization-lifecycle";
 import { useOrganizationInternalNoteMutation } from "~/features/organization-oversight/hooks/use-organization-oversight";
 import { internalNoteSchema } from "~/features/organization-oversight/schemas/organization-lifecycle-schemas";

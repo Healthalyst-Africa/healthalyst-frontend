@@ -1,8 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { Avatar, AvatarFallback } from "@healthalyst/ui/primitives/avatar";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { Avatar, AvatarFallback } from "@okrenahealth/ui/primitives/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,8 +10,8 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@healthalyst/ui/primitives/dropdown-menu";
-import { cn } from "@healthalyst/ui/lib/utilities";
+} from "@okrenahealth/ui/primitives/dropdown-menu";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 
 type AccountMenuAction = {
   label: string;

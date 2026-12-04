@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
-import type { StepUpMethod } from "@healthalyst/ui/components/step-up-dialog";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
+import type { StepUpMethod } from "@okrenahealth/ui/components/step-up-dialog";
 import { STEP_UP_REQUIRED_ERROR_CODE } from "~/features/account-security/config/account-security";
 import { useStepUpVerificationMutation } from "~/features/authentication/hooks/use-platform-authentication";
 import {

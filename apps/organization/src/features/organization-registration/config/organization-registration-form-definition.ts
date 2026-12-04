@@ -1,5 +1,5 @@
-import { formDefinitionFieldNames } from "@healthalyst/ui/forms/form-definition";
-import type { FormDefinition } from "@healthalyst/ui/types/form-definition";
+import { formDefinitionFieldNames } from "@okrenahealth/ui/forms/form-definition";
+import type { FormDefinition } from "@okrenahealth/ui/types/form-definition";
 import type { PlatformRegistrationStep } from "~/features/organization-registration/types/registration-step";
 import {
   nigerianStateOptions,

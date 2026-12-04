@@ -1,11 +1,11 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { PlatformApiError } from "@healthalyst/platform-api/api-error";
-import { FeedbackDialog } from "@healthalyst/ui/components/feedback-dialog";
-import { FormDialog } from "@healthalyst/ui/components/form-dialog";
-import { NoticeBanner } from "@healthalyst/ui/components/notice-banner";
-import { TextAreaField } from "@healthalyst/ui/components/text-area-field";
+import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
+import { FeedbackDialog } from "@okrenahealth/ui/components/feedback-dialog";
+import { FormDialog } from "@okrenahealth/ui/components/form-dialog";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
+import { TextAreaField } from "@okrenahealth/ui/components/text-area-field";
 import type { PlatformBranch } from "~/features/organization-management/types/organization-management";
 import { TeamAccessFields } from "~/features/team-management/components/team-access-fields";
 import { TEAM_FIELD_LIMITS } from "~/features/team-management/config/team-management";

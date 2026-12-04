@@ -18,9 +18,9 @@ import {
   TestsAndScansIcon,
   TimeOffIcon,
   VitalsIcon,
-} from "@healthalyst/icons";
-import type { DashboardNavigationSection } from "@healthalyst/ui/components/dashboard-shell";
-import type { WorkspaceSwitcherSection } from "@healthalyst/ui/components/workspace-switcher";
+} from "@okrenahealth/icons";
+import type { DashboardNavigationSection } from "@okrenahealth/ui/components/dashboard-shell";
+import type { WorkspaceSwitcherSection } from "@okrenahealth/ui/components/workspace-switcher";
 import { HEALTH_SCHEDULE_ROUTES } from "~/config/routes";
 import type { OrganizationAppLinks } from "~/features/organization-access/services/organization-app-links";
 

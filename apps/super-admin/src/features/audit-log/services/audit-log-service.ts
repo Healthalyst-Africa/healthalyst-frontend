@@ -1,5 +1,5 @@
-import { toPlatformApiError } from "@healthalyst/platform-api/api-error";
-import { getPlatformHttpClient } from "@healthalyst/platform-api/http-client";
+import { toPlatformApiError } from "@okrenahealth/platform-api/api-error";
+import { getPlatformHttpClient } from "@okrenahealth/platform-api/http-client";
 import {
   AUDIT_LOG_ENDPOINTS,
   AUDIT_LOG_LIMITS,

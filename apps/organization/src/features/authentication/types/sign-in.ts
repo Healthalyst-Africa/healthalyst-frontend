@@ -1,4 +1,4 @@
-import type { SignInMethod } from "@healthalyst/platform-api/authentication-service";
+import type { SignInMethod } from "@okrenahealth/platform-api/authentication-service";
 
 export type SignInStage =
   | { kind: "password" }

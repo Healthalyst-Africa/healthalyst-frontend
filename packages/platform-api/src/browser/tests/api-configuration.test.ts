@@ -1,6 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi as mockUtilities } from "vitest";
 import {
+  getHealthScheduleApplicationAddress,
+  getOrganizationHubAddress,
+} from "@okrenahealth/config/environment";
+import { getPlatformApiBrowserAddress } from "@okrenahealth/config/platform-api-environment";
+import {
+  createHealthScheduleApiRewritesFromEnvironment,
   createPlatformApiRewrites,
+  createPlatformApiRewritesFromEnvironment,
   createProductApiRewrites,
 } from "../../../next-config.mjs";
 import {
@@ -53,7 +60,7 @@ describe("API addresses and transparent /v1 proxy", () => {
 
   it("rejects a missing proxy target instead of selecting a different backend", () => {
     expect(() => createPlatformApiRewrites({ browserAddress: "/" })).toThrow(
-      "HEALTHALYST_PLATFORM_API_URL"
+      "OKRENA_HEALTH_PLATFORM_API_URL"
     );
   });
 
@@ -71,8 +78,8 @@ describe("API addresses and transparent /v1 proxy", () => {
 const PRODUCT_API_ORIGIN =
   "https://healthalyst-healthschedule-api-dev.onrender.com";
 const PRODUCT_VARIABLE_NAMES = {
-  browserVariableName: "NEXT_PUBLIC_HEALTHALYST_HEALTH_SCHEDULE_API_URL",
-  upstreamVariableName: "HEALTHALYST_HEALTH_SCHEDULE_API_URL",
+  browserVariableName: "NEXT_PUBLIC_OKRENA_HEALTH_HEALTH_SCHEDULE_API_URL",
+  upstreamVariableName: "OKRENA_HEALTH_HEALTH_SCHEDULE_API_URL",
 };
 
 describe("Product API addresses and proxy", () => {
@@ -129,7 +136,7 @@ describe("Product API addresses and proxy", () => {
         browserAddress: "/health-schedule-api",
         ...PRODUCT_VARIABLE_NAMES,
       })
-    ).toThrow("HEALTHALYST_HEALTH_SCHEDULE_API_URL");
+    ).toThrow("OKRENA_HEALTH_HEALTH_SCHEDULE_API_URL");
   });
 
   it("rejects an insecure proxy target", () => {
@@ -139,6 +146,88 @@ describe("Product API addresses and proxy", () => {
         upstreamAddress: "http://untrusted.example.test",
         ...PRODUCT_VARIABLE_NAMES,
       })
-    ).toThrow("HEALTHALYST_HEALTH_SCHEDULE_API_URL");
+    ).toThrow("OKRENA_HEALTH_HEALTH_SCHEDULE_API_URL");
+  });
+});
+
+describe("Renamed environment variables", () => {
+  afterEach(() => {
+    mockUtilities.unstubAllEnvs();
+  });
+
+  it("reads the Okrena Health name before the HealthAlyst name", () => {
+    mockUtilities.stubEnv("NEXT_PUBLIC_OKRENA_HEALTH_PLATFORM_API_URL", "/");
+    mockUtilities.stubEnv(
+      "NEXT_PUBLIC_HEALTHALYST_PLATFORM_API_URL",
+      "https://legacy.example.test"
+    );
+    mockUtilities.stubEnv("OKRENA_HEALTH_PLATFORM_API_URL", API_ORIGIN);
+    mockUtilities.stubEnv(
+      "HEALTHALYST_PLATFORM_API_URL",
+      "https://legacy.example.test"
+    );
+
+    expect(getPlatformApiBrowserAddress()).toBe("/");
+    expect(createPlatformApiRewritesFromEnvironment()).toEqual([
+      { source: "/v1/:path*", destination: `${API_ORIGIN}/v1/:path*` },
+    ]);
+  });
+
+  it("falls back to the HealthAlyst names while deployments are renamed", () => {
+    mockUtilities.stubEnv("NEXT_PUBLIC_OKRENA_HEALTH_PLATFORM_API_URL", "");
+    mockUtilities.stubEnv("NEXT_PUBLIC_HEALTHALYST_PLATFORM_API_URL", "/");
+    mockUtilities.stubEnv("OKRENA_HEALTH_PLATFORM_API_URL", "");
+    mockUtilities.stubEnv("HEALTHALYST_PLATFORM_API_URL", API_ORIGIN);
+    mockUtilities.stubEnv(
+      "NEXT_PUBLIC_OKRENA_HEALTH_HEALTH_SCHEDULE_API_URL",
+      ""
+    );
+    mockUtilities.stubEnv(
+      "NEXT_PUBLIC_HEALTHALYST_HEALTH_SCHEDULE_API_URL",
+      "/health-schedule-api"
+    );
+    mockUtilities.stubEnv("OKRENA_HEALTH_HEALTH_SCHEDULE_API_URL", "");
+    mockUtilities.stubEnv(
+      "HEALTHALYST_HEALTH_SCHEDULE_API_URL",
+      PRODUCT_API_ORIGIN
+    );
+    mockUtilities.stubEnv("NEXT_PUBLIC_OKRENA_HEALTH_ORGANIZATION_APP_URL", "");
+    mockUtilities.stubEnv(
+      "NEXT_PUBLIC_HEALTHALYST_ORGANIZATION_APP_URL",
+      "https://account.okrenahealth.com"
+    );
+
+    expect(createPlatformApiRewritesFromEnvironment()).toEqual([
+      { source: "/v1/:path*", destination: `${API_ORIGIN}/v1/:path*` },
+    ]);
+    expect(createHealthScheduleApiRewritesFromEnvironment()).toEqual([
+      {
+        source: "/health-schedule-api/v1/:path*",
+        destination: `${PRODUCT_API_ORIGIN}/v1/:path*`,
+      },
+    ]);
+    expect(getOrganizationHubAddress()).toBe(
+      "https://account.okrenahealth.com"
+    );
+  });
+
+  it("names the Okrena Health variable when neither name is set", () => {
+    mockUtilities.stubEnv("NEXT_PUBLIC_OKRENA_HEALTH_PLATFORM_API_URL", "");
+    mockUtilities.stubEnv("NEXT_PUBLIC_HEALTHALYST_PLATFORM_API_URL", "");
+    mockUtilities.stubEnv(
+      "NEXT_PUBLIC_OKRENA_HEALTH_HEALTH_SCHEDULE_APP_URL",
+      ""
+    );
+    mockUtilities.stubEnv(
+      "NEXT_PUBLIC_HEALTHALYST_HEALTH_SCHEDULE_APP_URL",
+      "http://insecure.example.test"
+    );
+
+    expect(() => getPlatformApiBrowserAddress()).toThrow(
+      "NEXT_PUBLIC_OKRENA_HEALTH_PLATFORM_API_URL"
+    );
+    expect(() => getHealthScheduleApplicationAddress()).toThrow(
+      "NEXT_PUBLIC_OKRENA_HEALTH_HEALTH_SCHEDULE_APP_URL"
+    );
   });
 });

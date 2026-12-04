@@ -2,15 +2,15 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { RegisterPatientIcon } from "@healthalyst/icons";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { ContentPanel } from "@healthalyst/ui/components/content-panel";
-import { DataTable } from "@healthalyst/ui/components/data-table";
-import { StateNotice } from "@healthalyst/ui/components/notice-banner";
-import { SearchField } from "@healthalyst/ui/components/search-field";
-import { DocumentsCompleteIllustration } from "@healthalyst/ui/illustrations/documents-complete-illustration";
-import { EmptySearchIllustration } from "@healthalyst/ui/illustrations/empty-search-illustration";
-import type { DataTableColumn } from "@healthalyst/ui/types/data-table";
+import { RegisterPatientIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
+import { DataTable } from "@okrenahealth/ui/components/data-table";
+import { StateNotice } from "@okrenahealth/ui/components/notice-banner";
+import { SearchField } from "@okrenahealth/ui/components/search-field";
+import { DocumentsCompleteIllustration } from "@okrenahealth/ui/illustrations/documents-complete-illustration";
+import { EmptySearchIllustration } from "@okrenahealth/ui/illustrations/empty-search-illustration";
+import type { DataTableColumn } from "@okrenahealth/ui/types/data-table";
 import { HEALTH_SCHEDULE_ROUTES } from "~/config/routes";
 import { RecentMergesPanel } from "~/features/patients/components/recent-merges-panel";
 import { RegisterPatientDialog } from "~/features/patients/components/register-patient-dialog";

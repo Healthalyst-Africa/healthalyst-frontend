@@ -1,4 +1,4 @@
-import type { VisitProgressStep } from "@healthalyst/ui/types/visit-progress";
+import type { VisitProgressStep } from "@okrenahealth/ui/types/visit-progress";
 import { QUEUE_ENTRY_STATUS_PRESENTATION } from "~/features/patient-flow/config/patient-flow";
 import type {
   OpenVisit,

@@ -2,15 +2,15 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { PageBreadcrumbs } from "@healthalyst/ui/components/page-breadcrumbs";
+import { PageBreadcrumbs } from "@okrenahealth/ui/components/page-breadcrumbs";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import { SignOutIcon } from "@healthalyst/icons";
-import { AccountMenu } from "@healthalyst/ui/components/account-menu";
-import { ActionButton } from "@healthalyst/ui/components/action-button";
-import { BrandLoader } from "@healthalyst/ui/components/brand-loader";
-import { StatusPanel } from "@healthalyst/ui/components/status-panel";
-import { StepUpDialog } from "@healthalyst/ui/components/step-up-dialog";
+import { SignOutIcon } from "@okrenahealth/icons";
+import { AccountMenu } from "@okrenahealth/ui/components/account-menu";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
+import { BrandLoader } from "@okrenahealth/ui/components/brand-loader";
+import { StatusPanel } from "@okrenahealth/ui/components/status-panel";
+import { StepUpDialog } from "@okrenahealth/ui/components/step-up-dialog";
 import OrganizationOnboardingLayout from "~/components/ui/organization-onboarding-layout";
 import { getProductApplicationAddresses } from "~/config/application-addresses";
 import { BRAND_MARK_SOURCE } from "~/config/brand";

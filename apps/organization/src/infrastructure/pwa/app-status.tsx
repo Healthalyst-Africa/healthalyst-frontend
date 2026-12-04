@@ -1,8 +1,8 @@
 "use client";
 
-import { useConnectionStatus } from "@healthalyst/pwa/hooks/use-connection-status";
-import { useServiceWorker } from "@healthalyst/pwa/hooks/use-service-worker";
-import { AppStatusRegion } from "@healthalyst/ui/components/app-status-region";
+import { useConnectionStatus } from "@okrenahealth/pwa/hooks/use-connection-status";
+import { useServiceWorker } from "@okrenahealth/pwa/hooks/use-service-worker";
+import { AppStatusRegion } from "@okrenahealth/ui/components/app-status-region";
 
 /**
  * Registers the service worker and shows the offline and update notices. This

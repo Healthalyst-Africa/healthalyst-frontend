@@ -1,13 +1,13 @@
 "use client";
 
-import type { FormDefinition } from "@healthalyst/ui/types/form-definition";
-import { cn } from "@healthalyst/ui/lib/utilities";
+import type { FormDefinition } from "@okrenahealth/ui/types/form-definition";
+import { cn } from "@okrenahealth/ui/lib/utilities";
 import {
   FieldDescription,
   FieldGroup,
   FieldLegend,
   FieldSet,
-} from "@healthalyst/ui/primitives/field";
+} from "@okrenahealth/ui/primitives/field";
 import { DynamicFormField } from "./forms/dynamic-form-field";
 import type { FieldStatus } from "./forms/field-status-message";
 
