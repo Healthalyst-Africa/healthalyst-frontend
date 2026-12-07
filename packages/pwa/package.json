@@ -22,10 +22,10 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@serwist/turbopack": "^9.5.15",
-    "@serwist/window": "^9.5.15",
+    "@serwist/turbopack": "^9.6.0",
+    "@serwist/window": "^9.6.0",
     "esbuild": "^0.28.2",
-    "serwist": "^9.5.15"
+    "serwist": "^9.6.0"
   },
   "peerDependencies": {
     "next": ">=16.0.0",
@@ -34,12 +34,12 @@
   "devDependencies": {
     "@okrenahealth/eslint-config": "workspace:*",
     "@okrenahealth/typescript-config": "workspace:*",
-    "@types/node": "^26.6.6",
-    "@types/react": "19.3.0",
-    "eslint": "^10.15.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "19.3.3",
+    "eslint": "^10.16.0",
     "next": "16.4.6",
     "react": "19.3.1",
     "typescript": "^5.9.3",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   }
 }
