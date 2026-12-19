@@ -16,6 +16,7 @@ Applications import only the dedicated compositions in
 | Buttons                                    | `action-button`                                  |
 | Surfaces for a task, with heading/footer   | `content-panel`                                  |
 | Branded page loading                       | `brand-loader`                                   |
+| Company logo image, optionally a link      | `brand-mark`                                     |
 | Pages that cannot be found                 | `not-found-page`                                 |
 | Loading and failure page states            | `status-panel`, `loading-placeholder`            |
 | Empty lists, queues and no-result states   | `empty-state`                                    |

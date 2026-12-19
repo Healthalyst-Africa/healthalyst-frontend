@@ -1,6 +1,10 @@
 "use client";
 import { BrandLoader } from "@okrenahealth/ui/components/brand-loader";
-import { BRAND_MARK_SOURCE, BRAND_NAME } from "~/config/brand";
+import {
+  BRAND_LOGO_SOURCE,
+  BRAND_MARK_SOURCE,
+  BRAND_NAME,
+} from "~/config/brand";
 
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -10,7 +14,7 @@ import { ActionButton } from "@okrenahealth/ui/components/action-button";
 import { DashboardShell } from "@okrenahealth/ui/components/dashboard-shell";
 import { NotificationPanel } from "@okrenahealth/ui/components/notification-panel";
 import { SearchField } from "@okrenahealth/ui/components/search-field";
-import { Wordmark } from "@okrenahealth/ui/components/wordmark";
+import { BrandMark } from "@okrenahealth/ui/components/brand-mark";
 import { useStaffWorkspace } from "~/features/staff-workspace/hooks/use-staff-workspace";
 import { filterWorkspaceNavigation } from "~/features/staff-workspace/utilities/filter-workspace-navigation";
 
@@ -68,19 +72,31 @@ export function StaffWorkspaceLayout({ children }: { children: ReactNode }) {
     <DashboardShell
       className="super-admin-dashboard"
       brand={
-        <div className="flex w-full items-center gap-3 group-data-[collapsible=icon]:justify-center">
-          <Wordmark
-            name={BRAND_NAME}
-            presentation="monogram"
-            size="small"
-            className="shrink-0"
-          />
-          <div className="min-w-0 group-data-[collapsible=icon]:hidden">
-            <p className="truncate text-sm font-semibold">{BRAND_NAME}</p>
-            <p className="truncate text-xs text-muted-foreground">
+        <div className="flex w-full flex-col items-start group-data-[collapsible=icon]:items-center">
+          {/*
+           * "Super Admin" sits in the space above "krenahealth", to the right
+           * of the mark's cross: the lettering starts 33.4% across the logo
+           * with room left for the descender of the "p" above its tallest letters.
+           */}
+          <div className="relative group-data-[collapsible=icon]:hidden">
+            <BrandMark
+              source={BRAND_LOGO_SOURCE}
+              name={`${BRAND_NAME} Super Admin`}
+              size="large"
+            />
+            <p
+              aria-hidden="true"
+              className="absolute bottom-[50%] left-[33.4%] whitespace-nowrap text-xs font-normal leading-none text-muted-foreground"
+            >
               Super Admin
             </p>
           </div>
+          <BrandMark
+            source={BRAND_MARK_SOURCE}
+            name={BRAND_NAME}
+            size="small"
+            className="hidden group-data-[collapsible=icon]:inline-flex"
+          />
         </div>
       }
       navigationLabel="Workspace"
