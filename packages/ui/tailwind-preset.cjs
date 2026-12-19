@@ -113,7 +113,7 @@ module.exports = {
           "0%,70%,100%": { opacity: "1" },
           "20%,50%": { opacity: "0" },
         },
-        // Gold rises through the brand mark, holds, then drains upwards.
+        // The brand mark rises into view, holds, then drains upwards.
         "brand-fill": {
           "0%": { clipPath: "inset(100% 0 0 0)" },
           "45%, 68%": { clipPath: "inset(0 0 0 0)" },

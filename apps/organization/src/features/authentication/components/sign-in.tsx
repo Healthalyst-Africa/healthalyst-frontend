@@ -14,8 +14,6 @@ import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
 import AuthenticatorEnrolment from "~/features/authentication/components/authenticator-enrolment";
 import { SIGN_IN_LIMITS } from "~/features/authentication/config/authentication-limits";
 import { clearFieldError } from "~/shared/forms/form-validation";
-import { RenameNotice } from "~/features/authentication/components/rename-notice";
-import { useRenameNotice } from "~/features/authentication/hooks/use-rename-notice";
 import { AuthenticatedApplicationRedirectState } from "~/features/authentication/components/authenticated-application-redirect-state";
 import type { OrganizationProductCode } from "~/shared/organization/config/organization-products";
 
@@ -67,7 +65,6 @@ export default function SignIn({
     handleCodeSubmit,
     handleCodeChange,
   } = useSignInWorkflow({ requestedProductCodes });
-  const isRenameNoticeVisible = useRenameNotice(platformSession !== null);
 
   if (stage.kind === "enrolment-required") {
     return (
@@ -206,14 +203,7 @@ export default function SignIn({
     </OrganizationCenteredLayout>
   ) : (
     <OrganizationSignInLayout footerContent={footerContent}>
-      {isRenameNoticeVisible ? (
-        <div className="flex flex-col gap-6">
-          <RenameNotice />
-          {signInForm}
-        </div>
-      ) : (
-        signInForm
-      )}
+      {signInForm}
     </OrganizationSignInLayout>
   );
 }

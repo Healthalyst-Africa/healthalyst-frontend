@@ -329,9 +329,13 @@ code, repository policies, or branding into it.
   - **Typography:** Young Serif (`font-serif`) for page, section and panel
     headings, always `font-normal` because it has a single heavy weight; Inter
     (`font-sans`) for all other text.
-  - **Brand mark:** the text wordmark "Okrena Health" from
-    `@okrenahealth/ui/components/wordmark`, fed by each app's `config/brand.ts`.
-    There is no logo image; do not add one until a logo is approved.
+  - **Brand mark:** the designer's Okrena Health mark, through
+    `@okrenahealth/ui/components/brand-mark`, fed by each app's
+    `config/brand.ts` and the files in its `public/brand` folder (the white
+    copy is for brand-coloured panels and photographs). The same files feed
+    the loader, the favicon and the app icons. Use the files as they are;
+    never redraw the logo in code or bring back the text or "OH" monogram
+    placeholders.
   - **Shape:** full-pill buttons with semibold labels; fields with a soft
     border (the control outline at 35%) that darkens on hover, and a 2 px focus
     ring offset from the edge.
