@@ -7,9 +7,6 @@ import { ActionButton } from "@okrenahealth/ui/components/action-button";
 import { StateNotice } from "@okrenahealth/ui/components/notice-banner";
 import { SignInForm } from "@okrenahealth/ui/components/sign-in-form";
 import { SplitPanelLayout } from "@okrenahealth/ui/components/split-panel-layout";
-import { RenameNotice } from "~/features/sign-in/components/rename-notice";
-import { useRenameNotice } from "~/features/sign-in/hooks/use-rename-notice";
-import { usePlatformSession } from "~/infrastructure/auth/platform-session-provider";
 import OkrenaHealthBrand from "~/components/ui/okrena-health-brand";
 import { getOrganizationAppLinks } from "~/features/organization-access/services/organization-app-links";
 import {
@@ -95,8 +92,6 @@ export function SignInPage() {
     clearFieldError,
     switchCodeMethod,
   } = useSignInWorkflow();
-  const { platformSession } = usePlatformSession();
-  const isRenameNoticeVisible = useRenameNotice(platformSession !== null);
 
   const errorDetails =
     error instanceof PlatformApiError &&
@@ -175,9 +170,6 @@ export function SignInPage() {
         </StateNotice>
       ) : (
         <div className="flex flex-col gap-6">
-          {stage.kind === "password" && isRenameNoticeVisible && (
-            <RenameNotice />
-          )}
           <SignInForm
             identifier={SIGN_IN_FORM_IDENTIFIER}
             stage={
