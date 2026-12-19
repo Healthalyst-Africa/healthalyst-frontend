@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -20,10 +20,14 @@ const SOURCE_FOLDERS = [
 ];
 
 function readSourceFiles(folder: string): string[] {
-  return readdirSync(folder).flatMap((entry) => {
-    const path = join(folder, entry);
-    if (statSync(path).isDirectory()) return readSourceFiles(path);
-    return path.endsWith(".tsx") ? [readFileSync(path, "utf8")] : [];
+  // The listing reports each entry's type, so nothing is checked in one step
+  // and read in another (CodeQL js/file-system-race).
+  return readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(folder, entry.name);
+    if (entry.isDirectory()) return readSourceFiles(path);
+    return entry.isFile() && path.endsWith(".tsx")
+      ? [readFileSync(path, "utf8")]
+      : [];
   });
 }
 
