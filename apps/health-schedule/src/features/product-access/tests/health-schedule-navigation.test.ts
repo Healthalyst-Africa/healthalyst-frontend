@@ -143,7 +143,7 @@ describe("HealthSchedule navigation", () => {
           (item) =>
             item.opensAnotherApp &&
             item.opensInNewWindow &&
-            item.href.startsWith(HUB_ADDRESS)
+            new URL(item.href).origin === new URL(HUB_ADDRESS).origin
         )
     ).toBe(true);
   });
