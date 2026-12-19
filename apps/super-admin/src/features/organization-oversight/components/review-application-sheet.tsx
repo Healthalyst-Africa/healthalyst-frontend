@@ -53,6 +53,7 @@ import {
   OrganizationLifecycleDialogs,
 } from "~/features/organization-oversight/components/organization-lifecycle-actions";
 import { OrganizationMembers } from "~/features/organization-oversight/components/organization-members";
+import { OwnerInvitationSection } from "~/features/organization-registration/components/owner-invitation-section";
 import { OrganizationProductsSection } from "~/features/organization-oversight/components/organization-products-section";
 import { INTERNAL_NOTE_ROLES } from "~/features/organization-oversight/config/organization-lifecycle";
 import type { OrganizationDetail } from "~/features/organization-oversight/types/organization-types";
@@ -368,6 +369,17 @@ export function ReviewApplicationSheet({
                   after a minute.
                 </HintText>
               </ReviewSection>
+
+              {detail.ownerInvitation && (
+                <ReviewSection heading="Owner invitation">
+                  <OwnerInvitationSection
+                    organizationId={application.id}
+                    organizationName={organizationName}
+                    invitation={detail.ownerInvitation}
+                    staffIdentity={staffIdentity}
+                  />
+                </ReviewSection>
+              )}
 
               <ReviewSection heading="Members">
                 <OrganizationMembers
