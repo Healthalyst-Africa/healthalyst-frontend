@@ -55,7 +55,7 @@ function describeAccess(productAccess: RestrictedProductAccess): NoticeContent {
         tone: "information",
         title: "No organisation is linked to this account",
         description:
-          "HealthSchedule is used through an organisation. Sign in with an account that belongs to one, or register your organisation.",
+          "HealthSchedule is used through an organisation. Sign in with an account that belongs to one, or contact Okrena Health to set your organisation up.",
         actionLabel: "Open Okrena Health",
       };
   }

@@ -1,6 +1,13 @@
+/**
+ * Okrena Health registers organisations itself, so newcomers reach its team
+ * on the marketing website's contact page.
+ */
+export const OKRENA_HEALTH_CONTACT_ADDRESS = "https://okrenahealth.com/contact";
+
 /** Browser routes owned by the organization hub. */
 export const ORGANIZATION_ROUTES = {
-  registration: "/",
+  /** Sign-in, as at `/sign-in`. */
+  home: "/",
   signIn: "/sign-in",
   onboarding: "/onboarding",
   products: "/products",

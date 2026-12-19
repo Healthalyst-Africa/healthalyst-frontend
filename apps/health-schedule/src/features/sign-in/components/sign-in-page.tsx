@@ -1,5 +1,6 @@
 "use client";
 
+import { OKRENA_HEALTH_CONTACT_ADDRESS } from "~/config/organization-app";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
@@ -115,14 +116,14 @@ export function SignInPage() {
       compactHeader={<OkrenaHealthBrand />}
       showcase={<HealthScheduleShowcase />}
       footer={
-        stage.kind === "password" && organizationAppLinks ? (
+        stage.kind === "password" ? (
           <p className="text-center text-sm text-muted-foreground">
             New to Okrena Health?{" "}
             <HubLink
               className={LINK_CLASS_NAME}
-              href={organizationAppLinks.registration}
+              href={OKRENA_HEALTH_CONTACT_ADDRESS}
             >
-              Register your organisation
+              Talk to our team
             </HubLink>
           </p>
         ) : stage.kind === "code" ? (

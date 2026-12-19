@@ -5,7 +5,6 @@ import { buildHealthScheduleNavigation } from "~/features/product-access/utiliti
 const HUB_ADDRESS = "https://organisation.example.test";
 
 const HUB_LINKS: OrganizationAppLinks = {
-  registration: `${HUB_ADDRESS}/?product=healthschedule`,
   signIn: `${HUB_ADDRESS}/sign-in?product=healthschedule`,
   forgotPassword: `${HUB_ADDRESS}/forgot-password`,
   application: `${HUB_ADDRESS}/onboarding`,
