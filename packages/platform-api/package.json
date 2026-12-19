@@ -20,14 +20,14 @@
   },
   "dependencies": {
     "@okrenahealth/config": "workspace:*",
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@okrenahealth/eslint-config": "workspace:*",
     "@okrenahealth/typescript-config": "workspace:*",
-    "@types/node": "^26.6.6",
-    "eslint": "^10.15.0",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
     "typescript": "^5.9.3",
     "vite": "^6.4.6",
     "vitest": "^5.1.2"
