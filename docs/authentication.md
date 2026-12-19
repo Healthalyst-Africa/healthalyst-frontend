@@ -45,7 +45,6 @@ Copy each app's `.env.example` into its ignored `.env.local`.
 | --------------------------------------------------- | -------------------------------------------------------------------------------- |
 | `NEXT_PUBLIC_OKRENA_HEALTH_PLATFORM_API_URL`        | Browser Platform API origin, or `/` for a same-origin `/v1` proxy                |
 | `OKRENA_HEALTH_PLATFORM_API_URL`                    | Fixed upstream origin for that proxy; only needed when the public address is `/` |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY`                    | Public registration challenge key in the organisation hub                        |
 | `NEXT_PUBLIC_OKRENA_HEALTH_ORGANIZATION_APP_URL`    | Hub navigation destination in HealthSchedule                                     |
 | `NEXT_PUBLIC_OKRENA_HEALTH_SUPER_ADMIN_APP_URL`     | Super Admin destination for platform staff signing in through the hub            |
 | `NEXT_PUBLIC_OKRENA_HEALTH_HEALTH_SCHEDULE_APP_URL` | HealthSchedule destination after sign-in and in the hub's product launcher       |

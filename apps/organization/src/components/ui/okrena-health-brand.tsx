@@ -20,7 +20,7 @@ export default function OkrenaHealthBrand({
         tone === "inverse" ? BRAND_MARK_INVERSE_SOURCE : BRAND_MARK_SOURCE
       }
       name={BRAND_NAME}
-      href={ORGANIZATION_ROUTES.registration}
+      href={ORGANIZATION_ROUTES.home}
       accessibleName={BRAND_HOME_LABEL}
       linkComponent={Link}
     />

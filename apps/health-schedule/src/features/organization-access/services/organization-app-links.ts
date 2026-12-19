@@ -4,7 +4,6 @@ import {
 } from "~/config/organization-app";
 
 export type OrganizationAppLinks = {
-  registration: string;
   signIn: string;
   forgotPassword: string;
   application: string;
@@ -15,17 +14,16 @@ export type OrganizationAppLinks = {
 };
 
 /**
- * Organisation registration, account set-up, settings and account security
+ * Account set-up, settings and account security
  * are owned by the account hub. Desktop browsers also sign in there; phones,
  * tablets and the installed app sign in on HealthSchedule's own page. Links
- * name HealthSchedule so registration pre-selects it and account security
+ * name HealthSchedule so sign-in opens it afterwards and account security
  * returns here. Every hub page opens in a new browser window.
  */
 export function getOrganizationAppLinks(): OrganizationAppLinks | null {
   const organizationAppAddress = getOrganizationAppAddress();
   if (!organizationAppAddress) return null;
   return {
-    registration: `${organizationAppAddress}${ORGANIZATION_APP_ROUTES.registration}?product=${ORGANIZATION_APP_ROUTES.product}`,
     signIn: `${organizationAppAddress}${ORGANIZATION_APP_ROUTES.signIn}?product=${ORGANIZATION_APP_ROUTES.product}`,
     forgotPassword: `${organizationAppAddress}${ORGANIZATION_APP_ROUTES.forgotPassword}`,
     application: `${organizationAppAddress}${ORGANIZATION_APP_ROUTES.application}`,

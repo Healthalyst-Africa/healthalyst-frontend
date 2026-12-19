@@ -60,9 +60,28 @@ Organisation hub, `invitation-acceptance`:
 11. Hide the empty panel the invitation page showed when there was no link
     or it could no longer be used.
 
-Not in this change: removing the hub's public registration form and making `/`
-the sign-in page (next change), branches at creation (the setup wizard covers
-them), and correcting locked fields.
+Organisation hub, removing public registration (added at the product owner's
+request, 2026-12-19):
+
+12. `/` shows sign-in, keeping `?product=`. The registration feature, its
+    robot check and its split layout are deleted, with the robot check's
+    setting in `packages/config`, `turbo.json`, `.env.example` and the docs.
+13. The public reference data onboarding still needs (organisation types and
+    states) moves to `shared/organization`.
+14. Sign-in's "Register your organisation" becomes "New to Okrena Health? Talk
+    to our team", linking to https://okrenahealth.com/contact.
+15. Partner invitation links show the invitation and, instead of the
+    registration form, explain that Okrena Health sets organisations up, with
+    the contact link. An expired link shows the same contact link.
+
+HealthSchedule:
+
+16. Its sign-in footer and "no organisation" notice point to the contact page
+    instead of registration.
+
+Not in this change: branches at creation (the setup wizard covers them),
+correcting locked fields, and the "Not submitted" wording for organisations
+staff registered.
 
 ## Checks
 

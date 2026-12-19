@@ -2,7 +2,10 @@
 import { BrandLoader } from "@okrenahealth/ui/components/brand-loader";
 import { BRAND_MARK_SOURCE } from "~/config/brand";
 
-import { ORGANIZATION_ROUTES } from "~/config/routes";
+import {
+  OKRENA_HEALTH_CONTACT_ADDRESS,
+  ORGANIZATION_ROUTES,
+} from "~/config/routes";
 
 import Link from "next/link";
 import { useSignInWorkflow } from "~/features/authentication/hooks/use-sign-in-workflow";
@@ -114,7 +117,7 @@ export default function SignIn({
       ? stage.method === "totp"
         ? "Open your authenticator app and enter the 6-digit code for Okrena Health."
         : "Enter one of the recovery codes you saved when you set up your authenticator app. Each code works once."
-      : "Use the administrator email address and password from registration.";
+      : "Use your work email address and the password you chose.";
 
   const footerContent = (
     <div className="flex flex-col items-center gap-3">
@@ -122,12 +125,12 @@ export default function SignIn({
         {stage.kind === "password" ? (
           <>
             New to Okrena Health?{" "}
-            <Link
+            <a
               className="font-semibold text-primary underline underline-offset-4"
-              href={ORGANIZATION_ROUTES.registration}
+              href={OKRENA_HEALTH_CONTACT_ADDRESS}
             >
-              Register your organisation
-            </Link>
+              Talk to our team
+            </a>
           </>
         ) : (
           <ActionButton
