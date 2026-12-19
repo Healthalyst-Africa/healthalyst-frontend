@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { PlatformApiError } from "@okrenahealth/platform-api/api-error";
 import { ActionButton } from "@okrenahealth/ui/components/action-button";
 import { BrandLoader } from "@okrenahealth/ui/components/brand-loader";
+import { CheckboxField } from "@okrenahealth/ui/components/checkbox-field";
 import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
 import { FormMessage } from "@okrenahealth/ui/components/form-message";
 import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
@@ -16,13 +17,17 @@ import { BRAND_MARK_SOURCE } from "~/config/brand";
 import { ORGANIZATION_ROUTES } from "~/config/routes";
 import { PASSWORD_LIMITS } from "~/features/authentication/config/authentication-limits";
 import { usePlatformContextSwitchMutation } from "~/features/authentication/hooks/use-platform-authentication";
-import { INVITATION_GONE_STATUS } from "~/features/invitation-acceptance/config/invitation-acceptance";
+import {
+  INVITATION_GONE_STATUS,
+  POLICY_AGREEMENT_LABEL,
+} from "~/features/invitation-acceptance/config/invitation-acceptance";
 import {
   useInvitationAcceptanceMutation,
   useInvitationPreviewQuery,
 } from "~/features/invitation-acceptance/hooks/use-invitation-acceptance";
 import {
   invitationPasswordFormSchema,
+  POLICY_AGREEMENT_ERROR,
   type InvitationPreview,
 } from "~/features/invitation-acceptance/schemas/invitation-acceptance-schemas";
 import { usePlatformSession } from "~/infrastructure/auth/platform-session-provider";
@@ -34,6 +39,34 @@ import { readOneTimeTokenFromAddress } from "~/shared/security/read-one-time-tok
 
 const PRIMARY_LINK_CLASS_NAME =
   "inline-flex h-11 w-full items-center justify-center rounded-full bg-primary px-8 text-sm font-semibold text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+
+const POLICY_AGREEMENT_FIELD_IDENTIFIER = "invitation-policiesAccepted";
+
+/** The owner of a new organisation agrees to the policies before joining. */
+function PolicyAgreement({
+  checked,
+  disabled,
+  error,
+  onCheckedChange,
+}: {
+  checked: boolean;
+  disabled: boolean;
+  error?: string;
+  onCheckedChange: (checked: boolean) => void;
+}) {
+  return (
+    <CheckboxField
+      id={POLICY_AGREEMENT_FIELD_IDENTIFIER}
+      name="policiesAccepted"
+      label={POLICY_AGREEMENT_LABEL}
+      required
+      checked={checked}
+      disabled={disabled}
+      error={error}
+      onCheckedChange={onCheckedChange}
+    />
+  );
+}
 
 const EXPIRY_FORMATTER = new Intl.DateTimeFormat("en-NG", {
   dateStyle: "medium",
@@ -65,6 +98,7 @@ export function AcceptInvitationPage() {
     string | null | undefined
   >(undefined);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [policiesAccepted, setPoliciesAccepted] = useState(false);
   const hasReadTokenReference = useRef(false);
   const headingReference = useRef<HTMLHeadingElement>(null);
   const previewQuery = useInvitationPreviewQuery(invitationToken ?? null);
@@ -102,14 +136,40 @@ export function AcceptInvitationPage() {
     );
   }
 
+  function changePoliciesAccepted(checked: boolean) {
+    setPoliciesAccepted(checked);
+    if (checked) {
+      setFieldErrors((errors) => {
+        const remainingErrors = { ...errors };
+        delete remainingErrors.policiesAccepted;
+        return remainingErrors;
+      });
+    }
+  }
+
+  /** False, with the error shown and focused, when an owner has not agreed. */
+  function checkPolicyAgreement(): boolean {
+    if (!preview?.ownerSetup || policiesAccepted) return true;
+    setFieldErrors((errors) => ({
+      ...errors,
+      policiesAccepted: POLICY_AGREEMENT_ERROR,
+    }));
+    document.getElementById(POLICY_AGREEMENT_FIELD_IDENTIFIER)?.focus();
+    return false;
+  }
+
   function acceptAsSignedInPerson() {
-    acceptanceMutation.mutate(undefined, {
-      onSuccess: (result) => {
-        if (result.next === "SWITCH_CONTEXT") {
-          openOrganization(result.organizationId);
-        }
-      },
-    });
+    if (!checkPolicyAgreement()) return;
+    acceptanceMutation.mutate(
+      { acceptsPolicies: Boolean(preview?.ownerSetup) },
+      {
+        onSuccess: (result) => {
+          if (result.next === "SWITCH_CONTEXT") {
+            openOrganization(result.organizationId);
+          }
+        },
+      }
+    );
   }
 
   function handlePasswordSubmit(formEvent: FormEvent<HTMLFormElement>) {
@@ -119,22 +179,39 @@ export function AcceptInvitationPage() {
       invitationPasswordFormSchema,
       new FormData(formElement)
     );
-    if (!result.success) {
-      setFieldErrors(result.errors);
-      focusFirstInvalidField(formElement, result.errors);
+    const errors: Record<string, string> = result.success
+      ? {}
+      : { ...result.errors };
+    if (preview?.ownerSetup && !policiesAccepted) {
+      errors.policiesAccepted = POLICY_AGREEMENT_ERROR;
+    }
+    if (!result.success || Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      focusFirstInvalidField(formElement, errors);
       return;
     }
     setFieldErrors({});
-    acceptanceMutation.mutate(result.data.password, {
-      onError: (error) => {
-        if (error instanceof PlatformApiError) {
-          focusFirstInvalidField(formElement, error.fieldErrors);
-        }
+    acceptanceMutation.mutate(
+      {
+        password: result.data.password,
+        acceptsPolicies: Boolean(preview?.ownerSetup),
       },
-    });
+      {
+        onError: (error) => {
+          if (error instanceof PlatformApiError) {
+            focusFirstInvalidField(formElement, error.fieldErrors);
+          }
+        },
+      }
+    );
   }
 
   const organizationName = preview?.organization.name ?? "your organisation";
+  const policyError =
+    fieldErrors.policiesAccepted ??
+    (acceptanceMutation.error instanceof PlatformApiError
+      ? acceptanceMutation.error.fieldErrors.policies
+      : undefined);
   const heading = acceptance
     ? `You have joined ${organizationName}`
     : invitationToken === null
@@ -249,6 +326,14 @@ export function AcceptInvitationPage() {
             disabled={acceptanceMutation.isPending}
             error={fieldErrors.confirmPassword}
           />
+          {preview.ownerSetup && (
+            <PolicyAgreement
+              checked={policiesAccepted}
+              disabled={acceptanceMutation.isPending}
+              error={policyError}
+              onCheckedChange={changePoliciesAccepted}
+            />
+          )}
           {acceptanceMutation.error &&
             !(
               acceptanceMutation.error instanceof PlatformApiError &&
@@ -319,6 +404,14 @@ export function AcceptInvitationPage() {
             {signedInEmail}. Sign out and sign in with the invited account.
           </NoticeBanner>
         )}
+        {preview.ownerSetup && (
+          <PolicyAgreement
+            checked={policiesAccepted}
+            disabled={acceptanceMutation.isPending}
+            error={policyError}
+            onCheckedChange={changePoliciesAccepted}
+          />
+        )}
         {acceptanceMutation.error && (
           <FormMessage tone="error">
             {acceptanceMutation.error.message}
@@ -339,6 +432,9 @@ export function AcceptInvitationPage() {
     );
   }
 
+  // Without a link, or once it can no longer be used, the heading says it all.
+  const content = renderContent();
+
   return (
     <OrganizationCenteredLayout pageTitle={heading}>
       <div className="flex flex-col gap-6">
@@ -354,7 +450,7 @@ export function AcceptInvitationPage() {
             {introduction}
           </p>
         </div>
-        <ContentPanel frame="wide-screens">{renderContent()}</ContentPanel>
+        {content && <ContentPanel frame="wide-screens">{content}</ContentPanel>}
       </div>
     </OrganizationCenteredLayout>
   );
