@@ -4,8 +4,8 @@
  */
 export const WEB_APP_CONFIGURATION = {
   name: "Okrena Health organisation",
-  /** Brand green; the browser's toolbar colour where it supports one. */
-  themeColour: "#145A46",
+  /** Forest green; the browser's toolbar colour where it supports one. */
+  themeColour: "#13301E",
   offlinePagePath: "/offline",
   /** Plain HTML with no JavaScript, so it works whatever failed to load. */
   offlinePage: {
@@ -14,10 +14,10 @@ export const WEB_APP_CONFIGURATION = {
       "This page needs a connection. Check your Wi-Fi or mobile data, then try again.",
     retryLabel: "Try again",
     colours: {
-      primary: "#145A46",
+      primary: "#13301E",
       onPrimary: "#FFFFFF",
-      text: "#112C23",
-      secondaryText: "#40584E",
+      text: "#1E2420",
+      secondaryText: "#5F6B64",
       background: "#FFFFFF",
     },
   },

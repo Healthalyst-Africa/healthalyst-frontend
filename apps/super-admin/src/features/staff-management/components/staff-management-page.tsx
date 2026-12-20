@@ -87,7 +87,7 @@ export function StaffManagementPage() {
   return (
     <>
       <div>
-        <h1 className="font-serif text-title font-normal tracking-tight">
+        <h1 className="text-title font-bold tracking-tight">
           Okrena Health staff
         </h1>
         <p className="mt-2 text-lede text-muted-foreground">

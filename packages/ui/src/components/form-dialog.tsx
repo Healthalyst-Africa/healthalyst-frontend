@@ -73,7 +73,7 @@ export function FormDialog({
           className="flex min-h-0 flex-1 flex-col"
         >
           <DialogHeader className="shrink-0 gap-1 border-b px-6 pb-4 pt-7 text-left sm:px-8 sm:text-left">
-            <DialogTitle className="font-serif text-2xl font-normal leading-tight tracking-normal">
+            <DialogTitle className="text-2xl font-bold leading-tight tracking-normal">
               {title}
             </DialogTitle>
             {description && (

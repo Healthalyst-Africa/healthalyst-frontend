@@ -360,7 +360,7 @@ export function PartnersPage() {
                 currentPage="Partners"
               />
             </div>
-            <h1 className="font-serif text-display font-normal">Partners</h1>
+            <h1 className="text-display font-bold">Partners</h1>
             <p className="text-body text-muted-foreground">
               The laboratories, pharmacies and other organisations{" "}
               {settings.organizationName} works with.

@@ -9,7 +9,7 @@ import { cn } from "@okrenahealth/ui/lib/utilities";
 
 const CONTENT_SPACING_CLASS_NAMES = {
   comfortable: "flex flex-col gap-5 px-6 py-7 md:px-8 md:py-8",
-  compact: "flex flex-col gap-5 p-5 sm:p-8",
+  compact: "flex flex-col gap-8 p-5 sm:p-8",
   flush: "flex flex-col p-0",
 } as const;
 
@@ -80,12 +80,12 @@ const ContentPanel = forwardRef<HTMLDivElement, ContentPanelProperties>(
         {(heading || description) && (
           <CardHeader
             className={cn(
-              "gap-2",
+              "gap-1",
               HEADER_SPACING_CLASS_NAMES[spacing],
               frame === "wide-screens" && "max-sm:px-0"
             )}
           >
-            <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               {heading && (
                 <HeadingElement className="text-lg font-semibold leading-none tracking-tight">
                   {heading}

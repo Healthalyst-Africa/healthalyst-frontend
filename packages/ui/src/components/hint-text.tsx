@@ -17,7 +17,7 @@ export function HintText({
     <p
       id={id}
       className={cn(
-        "flex items-start gap-1.5 text-xs italic leading-5 text-muted-foreground",
+        "flex items-start gap-1.5 text-base italic leading-normal text-muted-foreground",
         className
       )}
     >

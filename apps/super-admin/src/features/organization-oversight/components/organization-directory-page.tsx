@@ -51,9 +51,7 @@ function OrganizationsList({
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-serif text-title font-normal tracking-tight">
-            Organisations
-          </h1>
+          <h1 className="text-title font-bold tracking-tight">Organisations</h1>
           <p className="mt-2 text-lede text-muted-foreground">
             Registration details and current access decisions.
           </p>

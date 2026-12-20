@@ -69,13 +69,13 @@ export function OnboardingStepList({
             <span className="flex min-w-0 flex-col gap-1 pt-2">
               <span
                 className={cn(
-                  "text-sm font-medium",
+                  "text-base font-medium leading-normal",
                   !step.current && "text-muted-foreground"
                 )}
               >
                 {step.title}
               </span>
-              <span className="text-xs leading-5 text-muted-foreground">
+              <span className="text-sm leading-normal text-muted-foreground">
                 {step.description}
               </span>
               <span className="sr-only">

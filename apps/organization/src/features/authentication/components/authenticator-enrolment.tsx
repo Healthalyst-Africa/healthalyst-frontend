@@ -31,7 +31,7 @@ import type {
 import type { useAuthenticatorConfirmationMutation } from "~/features/authentication/hooks/use-authenticator-enrolment";
 
 const PRIMARY_LINK_CLASS_NAME =
-  "inline-flex h-11 w-full items-center justify-center rounded-full bg-primary px-8 text-sm font-semibold text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+  "inline-flex h-11 w-full items-center justify-center rounded-full bg-primary px-8 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
 function ScanAndConfirm({
   setup,

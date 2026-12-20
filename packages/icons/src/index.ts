@@ -1,4 +1,7 @@
 export {
+  IconCheck as AllowedAccessIcon,
+  IconCircleHalf2 as LimitedAccessIcon,
+  IconMinus as NoAccessIcon,
   IconCheck as CheckIcon,
   IconChevronDown as ChevronDownIcon,
   IconChevronLeft as ChevronLeftIcon,

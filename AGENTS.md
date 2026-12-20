@@ -317,18 +317,20 @@ code, repository policies, or branding into it.
 - Follow the Okrena Health marketing website's design system
   (https://okrenahealth.com, `DESIGN.md` in the `marketing-module`
   repository):
-  - **Palette, "green and gold":** primary green `#145A46`, ink `#112C23`,
-    secondary text `#40584E`, cream ground `#FAF7EF`, green tint `#EAF2EC`,
-    borders `#CDDCD2`, control outline `#748B80`, brand gold `#C8A062`, pale
-    gold `#E4D0B1` for gold on green, subtle gold `#FFFCF5`, error `#B42318`.
-    Gold reaches only 2.4:1 on white: use it for markers and decoration, never
-    for text, focus or buttons on light surfaces. shadcn's `accent` token is
-    the green hover tint here; the brand gold is the `gold` tokens.
-  - **Surfaces:** pages are white (`bg-card`), like the marketing website.
-    The cream `background` token is for occasional bands only, not the page.
-  - **Typography:** Young Serif (`font-serif`) for page, section and panel
-    headings, always `font-normal` because it has a single heavy weight; Inter
-    (`font-sans`) for all other text.
+  - **Palette, "forest and gold":** forest green `#13301E` for primary
+    actions, ink `#1E2420` for text, soft ink `#5F6B64` for helper text, the
+    off-white page `#FBFBFB`, white cards `#FFFFFF`, panel fill `#F4F6F5` (also
+    the hover tint), edges `#E3E8E5`, control edge `#748B80`, brand gold
+    `#C8A062`, pale gold `#E4D0B1` for gold on green, cream `#FFFCF5`, error
+    `#B42318`. Gold reaches only 2.4:1 on white: use it for markers and
+    decoration, never for text, focus or buttons on light surfaces. shadcn's
+    `accent` token is the hover tint here; the brand gold is the `gold`
+    tokens.
+  - **Surfaces:** pages use the off-white `background`; cards, fields and
+    menus are white (`bg-card`).
+  - **Typography:** Roboto (`font-sans`) for every text, as on the marketing
+    website: bold (`font-bold`) for page, section and panel headings, medium
+    for labels and buttons, regular for body text. There is no serif font.
   - **Brand mark:** the designer's Okrena Health mark, through
     `@okrenahealth/ui/components/brand-mark`, fed by each app's
     `config/brand.ts` and the files in its `public/brand` folder (the white
@@ -336,9 +338,12 @@ code, repository policies, or branding into it.
     the loader, the favicon and the app icons. Use the files as they are;
     never redraw the logo in code or bring back the text or "OH" monogram
     placeholders.
-  - **Shape:** full-pill buttons with semibold labels; fields with a soft
-    border (the control outline at 35%) that darkens on hover, and a 2 px focus
-    ring offset from the edge.
+  - **Shape:** full-pill buttons with medium-weight labels; fields with the
+    control edge border and 12 px corners (`rounded-field`) that darken on
+    hover; cards with 20 px corners (`rounded-card`) and the soft
+    forest-tinted shadow; 20 px checkboxes with 6 px corners; a 2 px focus
+    ring offset from the edge. The apps keep their own compact type sizes;
+    the marketing website's larger sizes are for marketing pages.
   - Use semantic shadcn tokens and the compact radius scale. Keep the product
     app's theme values in its CSS variables and Tailwind token map; do not
     scatter raw brand colors across components. Keep `packages/ui`

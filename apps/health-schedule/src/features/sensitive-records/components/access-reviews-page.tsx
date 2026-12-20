@@ -207,7 +207,7 @@ export function AccessReviewsPage() {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex max-w-2xl flex-col gap-2">
-        <h1 className="font-serif text-title font-normal tracking-tight">
+        <h1 className="text-title font-bold tracking-tight">
           Emergency access reviews
         </h1>
         <p className="text-body text-muted-foreground">

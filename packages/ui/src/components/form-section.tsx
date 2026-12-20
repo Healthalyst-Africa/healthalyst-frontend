@@ -22,7 +22,9 @@ export function FormSection({
         {title}
       </legend>
       {description && (
-        <p className="text-caption text-muted-foreground">{description}</p>
+        <p className="text-base leading-normal text-muted-foreground">
+          {description}
+        </p>
       )}
       <div className="mt-4 grid gap-x-5 gap-y-4 sm:grid-cols-2">{children}</div>
     </fieldset>

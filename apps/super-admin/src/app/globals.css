@@ -3,7 +3,5 @@
 @tailwind utilities;
 
 .super-admin-dashboard :is(h1, h2, h3) {
-  font-family: var(--font-serif);
-  font-synthesis-weight: none;
-  font-weight: 400;
+  font-weight: 700;
 }

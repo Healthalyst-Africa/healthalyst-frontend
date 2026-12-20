@@ -17,10 +17,7 @@ export function SectionHeading({
 }: SectionHeadingProperties) {
   return (
     <div className={cn("flex flex-col gap-1", className)}>
-      <h2
-        id={headingIdentifier}
-        className="font-serif text-xl font-normal leading-tight"
-      >
+      <h2 id={headingIdentifier} className="text-xl font-bold leading-tight">
         {heading}
       </h2>
       {description && (

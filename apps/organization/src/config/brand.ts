@@ -17,3 +17,9 @@ export const BRAND_MARK_SOURCE = "/brand/okrena-health-mark.svg";
  * a white version.
  */
 export const BRAND_MARK_INVERSE_SOURCE = "/brand/okrena-health-mark-white.svg";
+
+/**
+ * The designer's full logo, the mark followed by "krenahealth", for places
+ * with room for the name, such as a page header.
+ */
+export const BRAND_LOGO_SOURCE = "/brand/okrena-health-logo.svg";
