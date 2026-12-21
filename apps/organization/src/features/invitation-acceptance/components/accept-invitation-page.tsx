@@ -12,6 +12,7 @@ import { FormMessage } from "@okrenahealth/ui/components/form-message";
 import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
 import { SummaryDetailList } from "@okrenahealth/ui/components/review-summary";
 import { TextField } from "@okrenahealth/ui/components/text-field";
+import { useNewPasswordFeedback } from "@okrenahealth/ui/hooks/use-new-password-feedback";
 import OrganizationCenteredLayout from "~/components/ui/organization-centered-layout";
 import { BRAND_MARK_SOURCE } from "~/config/brand";
 import { ORGANIZATION_ROUTES } from "~/config/routes";
@@ -99,6 +100,10 @@ export function AcceptInvitationPage() {
   >(undefined);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [policiesAccepted, setPoliciesAccepted] = useState(false);
+  const passwordFeedback = useNewPasswordFeedback({
+    fieldNames: { password: "password", confirmation: "confirmPassword" },
+    limits: PASSWORD_LIMITS,
+  });
   const hasReadTokenReference = useRef(false);
   const headingReference = useRef<HTMLHeadingElement>(null);
   const previewQuery = useInvitationPreviewQuery(invitationToken ?? null);
@@ -134,6 +139,17 @@ export function AcceptInvitationPage() {
         },
       }
     );
+  }
+
+  /** Typing replaces an error from the last attempt with live feedback. */
+  function clearPasswordError(fieldName: "password" | "confirmPassword") {
+    setFieldErrors((errors) => {
+      if (!errors[fieldName]) return errors;
+      const remainingErrors = { ...errors };
+      delete remainingErrors[fieldName];
+      return remainingErrors;
+    });
+    if (acceptanceMutation.isError) acceptanceMutation.reset();
   }
 
   function changePoliciesAccepted(checked: boolean) {
@@ -308,12 +324,23 @@ export function AcceptInvitationPage() {
             maxLength={PASSWORD_LIMITS.maximum}
             disabled={acceptanceMutation.isPending}
             description={`Use at least ${PASSWORD_LIMITS.minimum} characters.`}
+            // Live feedback shows over an older error for the same field.
             error={
+              passwordFeedback.errors.password ??
               fieldErrors.password ??
               (acceptanceMutation.error instanceof PlatformApiError
                 ? acceptanceMutation.error.fieldErrors.password
                 : undefined)
             }
+            status={passwordFeedback.statuses.password}
+            onChange={(changeEvent) => {
+              clearPasswordError("password");
+              passwordFeedback.handleValueChange(
+                "password",
+                changeEvent.currentTarget.value
+              );
+            }}
+            onFieldLeave={() => passwordFeedback.handleFieldBlur("password")}
           />
           <TextField
             autoComplete="new-password"
@@ -324,7 +351,21 @@ export function AcceptInvitationPage() {
             required
             maxLength={PASSWORD_LIMITS.maximum}
             disabled={acceptanceMutation.isPending}
-            error={fieldErrors.confirmPassword}
+            error={
+              passwordFeedback.errors.confirmPassword ??
+              fieldErrors.confirmPassword
+            }
+            status={passwordFeedback.statuses.confirmPassword}
+            onChange={(changeEvent) => {
+              clearPasswordError("confirmPassword");
+              passwordFeedback.handleValueChange(
+                "confirmPassword",
+                changeEvent.currentTarget.value
+              );
+            }}
+            onFieldLeave={() =>
+              passwordFeedback.handleFieldBlur("confirmPassword")
+            }
           />
           {preview.ownerSetup && (
             <PolicyAgreement
