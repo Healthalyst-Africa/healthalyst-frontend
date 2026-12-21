@@ -90,7 +90,7 @@ export function StepUpDialog({
         />
       )}
       <ActionButton
-        className="self-start px-0 font-normal"
+        className="self-center px-0 font-normal"
         size="small"
         type="button"
         variant="link"

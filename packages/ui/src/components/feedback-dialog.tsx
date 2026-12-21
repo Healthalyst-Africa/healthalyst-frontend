@@ -65,22 +65,23 @@ export function FeedbackDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
+      {/* The extra top padding keeps the title clear of the close button at top-4. */}
       <DialogContent
-        className="max-w-md gap-6 rounded-2xl px-6 pb-6 pt-8 sm:rounded-2xl"
+        className="max-w-md gap-6 rounded-2xl px-6 pb-6 pt-12 sm:rounded-2xl"
         role={tone === "error" ? "alertdialog" : "dialog"}
       >
         <DialogHeader className="items-center gap-2 text-center sm:text-center">
+          <DialogTitle className="text-2xl font-bold leading-tight tracking-normal">
+            {title}
+          </DialogTitle>
           {shownIllustration && (
             <div
               aria-hidden="true"
-              className="mb-2 w-20 [&_svg]:h-auto [&_svg]:w-full"
+              className="my-1 w-20 [&_svg]:h-auto [&_svg]:w-full"
             >
               {shownIllustration}
             </div>
           )}
-          <DialogTitle className="text-2xl font-bold leading-tight tracking-normal">
-            {title}
-          </DialogTitle>
           <DialogDescription className="max-w-sm leading-6">
             {description}
           </DialogDescription>

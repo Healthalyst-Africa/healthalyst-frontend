@@ -7,11 +7,8 @@ import { CheckboxField } from "@okrenahealth/ui/components/checkbox-field";
 import { DetailSheet } from "@okrenahealth/ui/components/detail-sheet";
 import { FormMessage } from "@okrenahealth/ui/components/form-message";
 import { FormSection } from "@okrenahealth/ui/components/form-section";
-import { HintText } from "@okrenahealth/ui/components/hint-text";
-import {
-  NoticeBanner,
-  StateNotice,
-} from "@okrenahealth/ui/components/notice-banner";
+import { StateNotice } from "@okrenahealth/ui/components/notice-banner";
+import { BeforeYouRegisterNotice } from "~/features/organization-registration/components/before-you-register-notice";
 import { SelectField } from "@okrenahealth/ui/components/select-field";
 import { StepUpDialog } from "@okrenahealth/ui/components/step-up-dialog";
 import { TextAreaField } from "@okrenahealth/ui/components/text-area-field";
@@ -582,13 +579,7 @@ export function RegisterOrganizationSheet({
               />
             </FormSection>
 
-            <NoticeBanner tone="information" title="Before you register">
-              <HintText>
-                The organisation is active as soon as you register it, with one
-                &ldquo;Head office&rdquo; branch at this address. A step asks
-                for an authenticator code.
-              </HintText>
-            </NoticeBanner>
+            <BeforeYouRegisterNotice />
           </form>
         )}
       </DetailSheet>
