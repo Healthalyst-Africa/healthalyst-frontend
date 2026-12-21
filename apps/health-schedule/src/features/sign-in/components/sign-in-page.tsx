@@ -60,7 +60,7 @@ function HealthScheduleShowcase() {
       <div className="flex size-full flex-col items-start justify-between gap-10 text-left">
         <OkrenaHealthBrand tone="inverse" />
         <div className="flex flex-col gap-5">
-          <p className="max-w-[18ch] text-balance font-serif text-[clamp(2rem,1rem+2.4vw,3.5rem)] font-normal leading-[1.08] tracking-[-0.01em]">
+          <p className="max-w-[18ch] text-balance text-[clamp(2rem,1rem+2.4vw,3.5rem)] font-bold leading-[1.08] tracking-[-0.01em]">
             HealthSchedule
           </p>
           <p className="max-w-[44ch] text-base leading-[1.6] opacity-90 xl:text-lg">
@@ -150,7 +150,7 @@ export function SignInPage() {
             <div className="flex flex-wrap gap-3">
               {organizationAppLinks && (
                 <HubLink
-                  className="inline-flex h-11 items-center justify-center rounded-full bg-primary px-8 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  className="inline-flex h-11 items-center justify-center rounded-full bg-primary px-8 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                   href={organizationAppLinks.signIn}
                 >
                   Set it up in Okrena Health

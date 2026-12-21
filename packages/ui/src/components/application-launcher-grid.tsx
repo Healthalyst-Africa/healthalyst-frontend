@@ -66,7 +66,7 @@ export function ApplicationLauncherGrid({
                       {application.unavailableIcon}
                     </span>
                   )}
-                  <span className="px-3 text-center font-serif text-heading text-background">
+                  <span className="px-3 text-center text-heading text-background font-bold">
                     {application.unavailableLabel}
                   </span>
                 </span>

@@ -28,7 +28,7 @@ export function WorkflowHeading({
     <div className="flex flex-col items-center gap-2 text-center">
       <h2
         ref={headingReference}
-        className="font-serif text-title font-normal outline-none"
+        className="text-title font-bold outline-none"
         tabIndex={-1}
       >
         {stepNumber !== undefined && (

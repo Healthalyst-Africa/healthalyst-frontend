@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { OnboardingLayout } from "@okrenahealth/ui/components/onboarding-layout";
 import { BrandMark } from "@okrenahealth/ui/components/brand-mark";
-import { BRAND_MARK_SOURCE, BRAND_NAME } from "~/config/brand";
+import { BRAND_LOGO_SOURCE, BRAND_NAME } from "~/config/brand";
 import { ORGANIZATION_ROUTES } from "~/config/routes";
 
 export default function OrganizationOnboardingLayout({
@@ -25,7 +25,7 @@ export default function OrganizationOnboardingLayout({
           aria-label={`${BRAND_NAME} organisation onboarding`}
         >
           <BrandMark
-            source={BRAND_MARK_SOURCE}
+            source={BRAND_LOGO_SOURCE}
             name={BRAND_NAME}
             size="small"
           />

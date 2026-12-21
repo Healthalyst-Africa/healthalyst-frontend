@@ -33,9 +33,14 @@ module.exports = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        "surface-form": "hsl(var(--surface-form))",
         popover: {
           DEFAULT: "hsl(var(--popover))",
           foreground: "hsl(var(--popover-foreground))",
+        },
+        "checkbox-checked": {
+          DEFAULT: "hsl(var(--checkbox-checked))",
+          foreground: "hsl(var(--primary-foreground))",
         },
         gold: {
           DEFAULT: "oklch(var(--brand-gold) / <alpha-value>)",
@@ -73,6 +78,12 @@ module.exports = {
       borderColor: {
         DEFAULT: "oklch(var(--border))",
       },
+      // Soft, forest-tinted shadows from the marketing design system.
+      boxShadow: {
+        DEFAULT: "0 1px 2px rgb(19 48 30 / 6%), 0 8px 24px rgb(19 48 30 / 8%)",
+        raised: "0 1px 2px rgb(19 48 30 / 6%), 0 8px 24px rgb(19 48 30 / 8%)",
+        floating: "0 12px 32px rgb(19 48 30 / 14%)",
+      },
       // Purpose-based text sizes; their values live in styles.css.
       fontSize: {
         display: [
@@ -100,10 +111,15 @@ module.exports = {
       },
       fontFamily: {
         sans: ["var(--font-sans)"],
-        serif: ["var(--font-serif)"],
         mono: ["var(--font-sans)"],
       },
       borderRadius: {
+        // Named corners from the marketing design system.
+        checkbox: "0.375rem",
+        field: "0.5rem",
+        card: "1.25rem",
+        "card-large": "1.5rem",
+        panel: "2rem",
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",

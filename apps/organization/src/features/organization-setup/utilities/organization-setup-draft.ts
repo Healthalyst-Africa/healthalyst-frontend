@@ -1,0 +1,387 @@
+import type { z } from "zod";
+import {
+  STANDARD_DEPARTMENTS,
+  STANDARD_ROLES,
+  createNoAccess,
+} from "~/features/organization-setup/config/organization-setup-options";
+import type { OrganizationSetupStepIdentifier } from "~/features/organization-setup/config/organization-setup-steps";
+import type {
+  BranchValues,
+  DepartmentValues,
+  InsurerValues,
+  OrganisationStepValues,
+  PartnerValues,
+  RegistrationNumberValues,
+  RoleValues,
+  ServiceValues,
+  StaffMemberValues,
+  WardValues,
+} from "~/features/organization-setup/schemas/organization-setup-schemas";
+
+/** Everything entered across the nine steps; kept in memory only. */
+export type OrganizationSetupDraft = {
+  organisation: OrganisationStepValues;
+  branches: BranchValues[];
+  departments: DepartmentValues[];
+  wards: WardValues[];
+  services: ServiceValues[];
+  roles: RoleValues[];
+  staff: StaffMemberValues[];
+  registrationNumber: RegistrationNumberValues;
+  insurers: InsurerValues[];
+  partners: PartnerValues[];
+  completedSteps: OrganizationSetupStepIdentifier[];
+};
+
+export function createIdentifier() {
+  return globalThis.crypto.randomUUID();
+}
+
+export function createEmptyBranch(isMain: boolean): BranchValues {
+  return {
+    identifier: createIdentifier(),
+    name: "",
+    facilityType: "",
+    licenceNumber: "",
+    isMain,
+    address: "",
+    stateCode: "",
+    city: "",
+    email: "",
+    phone: "",
+    operatingDays: [],
+    openingTime: "",
+    closingTime: "",
+  };
+}
+
+export function createEmptyWard(): WardValues {
+  return {
+    identifier: createIdentifier(),
+    name: "",
+    wardType: "",
+    bedCount: "",
+    layout: "OPEN",
+  };
+}
+
+export function createEmptyService(): ServiceValues {
+  return {
+    identifier: createIdentifier(),
+    name: "",
+    departmentIdentifier: "",
+    price: "",
+  };
+}
+
+export function createEmptyStaffMember(): StaffMemberValues {
+  return {
+    identifier: createIdentifier(),
+    title: "",
+    firstName: "",
+    lastName: "",
+    email: "",
+    departmentIdentifier: "",
+    roleIdentifier: "",
+    branchIdentifier: "",
+  };
+}
+
+export function createEmptyInsurer(): InsurerValues {
+  return {
+    identifier: createIdentifier(),
+    name: "",
+    paymentArrangement: "",
+    branchIdentifiers: [],
+    contactName: "",
+    email: "",
+    phone: "",
+  };
+}
+
+export function createEmptyPartner(): PartnerValues {
+  return {
+    identifier: createIdentifier(),
+    name: "",
+    partnerType: "",
+    arrangement: "",
+    servicesProvided: "",
+    address: "",
+    branchIdentifiers: [],
+    contactName: "",
+    email: "",
+    phone: "",
+  };
+}
+
+export function createCustomRole(
+  name: string,
+  description: string
+): RoleValues {
+  return {
+    identifier: createIdentifier(),
+    name,
+    description,
+    isStandard: false,
+    access: createNoAccess(),
+  };
+}
+
+function createStandardDepartments(): DepartmentValues[] {
+  return STANDARD_DEPARTMENTS.map((department) => ({
+    identifier: department.identifier,
+    name: department.name,
+    description: department.description,
+    isStandard: true,
+    selected: false,
+    delivery: "",
+    branchIdentifiers: [],
+  }));
+}
+
+function createStandardRoles(): RoleValues[] {
+  return STANDARD_ROLES.map((role) => ({
+    identifier: role.identifier,
+    name: role.name,
+    description: "",
+    isStandard: true,
+    access: { ...role.access },
+  }));
+}
+
+/** A new setup: what registration already knows would be filled in here. */
+export function createEmptyDraft(): OrganizationSetupDraft {
+  return {
+    organisation: {
+      legalName: "",
+      tradingName: "",
+      facilityType: "",
+      cacNumber: "",
+      facilityLicenceNumber: "",
+      email: "",
+      phone: "",
+      address: "",
+      stateCode: "",
+      localGovernmentArea: "",
+      ownerFirstName: "",
+      ownerLastName: "",
+      ownerEmail: "",
+      ownerPhone: "",
+      operatingDays: [],
+      openingTime: "",
+      closingTime: "",
+    },
+    branches: [createEmptyBranch(true)],
+    departments: createStandardDepartments(),
+    wards: [createEmptyWard()],
+    services: [createEmptyService()],
+    roles: createStandardRoles(),
+    staff: [createEmptyStaffMember()],
+    registrationNumber: {
+      organizationPrefix: "",
+      branchPrefix: "",
+      numberLength: "",
+      separator: "",
+      nextNumber: "",
+    },
+    insurers: [createEmptyInsurer()],
+    partners: [createEmptyPartner()],
+    completedSteps: [],
+  };
+}
+
+const WEEKDAYS = ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY"];
+
+/**
+ * The made-up "St. Samples" organisation from the Figma design, so the
+ * filled-in screens can be seen without typing. No real people or records.
+ */
+export function createSampleDraft(): OrganizationSetupDraft {
+  const draft = createEmptyDraft();
+  const mainBranch = "sample-branch-main";
+  const secondBranch = "sample-branch-ikeja";
+  const selected = new Map([
+    ["general-consultation", "IN_HOUSE"],
+    ["laboratory", "EXTERNAL"],
+    ["nursing-and-triage", "IN_HOUSE"],
+    ["pharmacy", "HYBRID"],
+    ["dental", "IN_HOUSE"],
+  ]);
+  const contact = {
+    email: "info@stsamples.example",
+    phone: "08012345678",
+  };
+
+  return {
+    ...draft,
+    organisation: {
+      legalName: "St. Samples Private Hospital Limited",
+      tradingName: "St. Samples Hospital",
+      facilityType: "HOSPITAL",
+      cacNumber: "RC1234567",
+      facilityLicenceNumber: "PH-123456",
+      ...contact,
+      address: "No. 1 Sample Street",
+      stateCode: "LA",
+      localGovernmentArea: "",
+      ownerFirstName: "Jane",
+      ownerLastName: "Doe",
+      ownerEmail: "jane.doe@stsamples.example",
+      ownerPhone: "08012345679",
+      operatingDays: [...WEEKDAYS, "SATURDAY"],
+      openingTime: "08:00",
+      closingTime: "20:00",
+    },
+    branches: [
+      {
+        identifier: mainBranch,
+        name: "St. Samples Hospital, Mushin",
+        facilityType: "HOSPITAL",
+        licenceNumber: "PH-123456",
+        isMain: true,
+        address: "No. 1 Sample Street",
+        stateCode: "LA",
+        city: "Mushin",
+        ...contact,
+        operatingDays: [...WEEKDAYS, "SATURDAY"],
+        openingTime: "08:00",
+        closingTime: "20:00",
+      },
+      {
+        identifier: secondBranch,
+        name: "St. Samples Specialist Clinic, Ikeja",
+        facilityType: "SPECIALIST_CLINIC",
+        licenceNumber: "PH-123457",
+        isMain: false,
+        address: "No. 2 Sample Avenue",
+        stateCode: "LA",
+        city: "Ikeja",
+        email: "ikeja@stsamples.example",
+        phone: "08012345680",
+        operatingDays: WEEKDAYS,
+        openingTime: "09:00",
+        closingTime: "17:00",
+      },
+    ],
+    departments: draft.departments.map((department) => ({
+      ...department,
+      selected: selected.has(department.identifier),
+      delivery: selected.get(department.identifier) ?? "",
+      branchIdentifiers: selected.has(department.identifier)
+        ? [mainBranch, secondBranch]
+        : [],
+    })),
+    wards: [
+      {
+        identifier: "sample-ward-a",
+        name: "Ward A",
+        wardType: "GENERAL",
+        bedCount: "8",
+        layout: "OPEN",
+      },
+    ],
+    services: [
+      ["Follow-up consultation", "general-consultation", "8000"],
+      ["General consultation", "general-consultation", "15000"],
+      ["Full blood count", "laboratory", "8000"],
+      ["Vital signs assessment", "nursing-and-triage", "2000"],
+      ["Malaria parasite test", "laboratory", "6000"],
+    ].map(([name, departmentIdentifier, price]) => ({
+      identifier: createIdentifier(),
+      name,
+      departmentIdentifier,
+      price,
+    })),
+    staff: [
+      ["MRS", "Jane", "Doe", "nursing-and-triage", "front-desk"],
+      ["MRS", "Hinata", "Funmilayo", "nursing-and-triage", "nurse"],
+      ["DOCTOR", "Abolanle", "Uzumaki", "general-consultation", "doctor"],
+      ["DOCTOR", "Samson", "Luffy", "dental", "doctor"],
+    ].map(
+      ([title, firstName, lastName, departmentIdentifier, roleIdentifier]) => ({
+        identifier: createIdentifier(),
+        title,
+        firstName,
+        lastName,
+        email: `${firstName.toLowerCase()}@stsamples.example`,
+        departmentIdentifier,
+        roleIdentifier,
+        branchIdentifier: mainBranch,
+      })
+    ),
+    registrationNumber: {
+      organizationPrefix: "SH",
+      branchPrefix: "LG",
+      numberLength: "8",
+      separator: "/",
+      nextNumber: "123",
+    },
+    insurers: [
+      {
+        identifier: createIdentifier(),
+        name: "Hygeia HMO",
+        paymentArrangement: "FEE_FOR_SERVICE",
+        branchIdentifiers: [mainBranch, secondBranch],
+        contactName: "Jane Doe",
+        email: "jane@hygeia.example",
+        phone: "08123456789",
+      },
+      {
+        identifier: createIdentifier(),
+        name: "Reliance HMO",
+        paymentArrangement: "CAPITATION",
+        branchIdentifiers: [mainBranch],
+        contactName: "Jacklyn Ken",
+        email: "jacklyn@reliance.example",
+        phone: "08023000678",
+      },
+    ],
+    partners: [
+      {
+        identifier: createIdentifier(),
+        name: "McCyn Diagnostics",
+        partnerType: "LABORATORY",
+        arrangement: "WE_REFER",
+        servicesProvided: "CT scans, MRI and physiotherapy",
+        address: "No. 2 Sample Close",
+        branchIdentifiers: [mainBranch, secondBranch],
+        contactName: "Jane Doe",
+        email: "jane@mccyn.example",
+        phone: "08123456789",
+      },
+    ],
+  };
+}
+
+/** Schema errors as messages keyed by their path, such as `branches.0.name`. */
+export function collectFieldErrors(error: z.ZodError): Record<string, string> {
+  const fieldErrors: Record<string, string> = {};
+  for (const issue of error.issues) {
+    const path = issue.path.map(String).join(".");
+    fieldErrors[path] ??= issue.message;
+  }
+  return fieldErrors;
+}
+
+/** The identifier of the control for a field path, such as `setup-branches-0-name`. */
+export function fieldIdentifier(path: string) {
+  return `setup-${path.replaceAll(".", "-")}`;
+}
+
+/** An example of the numbers the chosen format produces, such as SH/LG/00000123. */
+export function describeRegistrationNumber(
+  values: RegistrationNumberValues
+): string {
+  const length = Number(values.numberLength) || 6;
+  const number = String(Number(values.nextNumber) || 1).padStart(
+    Math.min(length, 12),
+    "0"
+  );
+  return [
+    values.organizationPrefix.toUpperCase(),
+    values.branchPrefix.toUpperCase(),
+    number,
+  ]
+    .filter(Boolean)
+    .join(values.separator);
+}

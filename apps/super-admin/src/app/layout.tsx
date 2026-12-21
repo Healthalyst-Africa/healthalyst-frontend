@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Inter, Young_Serif } from "next/font/google";
+import { Roboto } from "next/font/google";
 import "@okrenahealth/ui/styles.css";
 import "./globals.css";
 import { ApplicationQueryProvider } from "~/infrastructure/query/query-provider";
@@ -8,19 +8,11 @@ import { StaffSessionProvider } from "~/infrastructure/auth/staff-session-provid
 import { WEB_APP_CONFIGURATION } from "~/config/web-app";
 import { AppStatus } from "~/infrastructure/pwa/app-status";
 
-// Young Serif for headings. It has one weight, already heavy, so headings use
-// `font-normal`.
-const serifFont = Young_Serif({
+// Roboto sets every text, as on the marketing website: regular for body
+// text, medium for labels and buttons, bold for headings.
+const robotoFont = Roboto({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-serif",
-  display: "swap",
-});
-
-// Inter for all other text; its optical-size axis tightens larger sizes.
-const sansSerifFont = Inter({
-  subsets: ["latin"],
-  axes: ["opsz"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -39,11 +31,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${serifFont.variable} ${sansSerifFont.variable}`}
-    >
-      <body className={sansSerifFont.className}>
+    <html lang="en" className={robotoFont.variable}>
+      <body className={robotoFont.className}>
         <ApplicationQueryProvider>
           <StaffSessionProvider>{children}</StaffSessionProvider>
           <AppStatus />

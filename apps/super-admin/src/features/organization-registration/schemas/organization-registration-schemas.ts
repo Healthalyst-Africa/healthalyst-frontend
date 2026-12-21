@@ -1,10 +1,10 @@
 import { z as schemaLibrary } from "zod";
-import { REVIEW_PRODUCT_CODES } from "~/features/organization-oversight/config/review-configuration";
 import {
   CAC_NUMBER_PATTERN,
   INTERNATIONAL_PHONE_PATTERN,
   ORGANIZATION_REGISTRATION_LIMITS,
   REGISTRATION_ORGANIZATION_TYPES,
+  REGISTRATION_PRODUCT_CODES,
 } from "~/features/organization-registration/config/organization-registration";
 import { toInternationalPhoneNumber } from "~/features/organization-registration/utilities/international-phone-number";
 
@@ -84,12 +84,12 @@ export const organizationRegistrationFormSchema = schemaLibrary.object({
   facilityLicenceNo: optionalText(limits.facilityLicenceNumber),
   email: emailAddress("organisation's email address"),
   phone: requiredPhoneNumber,
-  addressLine: requiredText("street address", limits.addressLine),
-  city: requiredText("town or city", limits.city),
+  addressLine: requiredText("facility address", limits.addressLine),
+  city: optionalText(limits.city),
   stateCode: schemaLibrary.string().min(1, "Choose the state."),
   lga: optionalText(limits.localGovernmentArea),
   products: schemaLibrary
-    .array(schemaLibrary.enum(REVIEW_PRODUCT_CODES))
+    .array(schemaLibrary.enum(REGISTRATION_PRODUCT_CODES))
     .min(limits.productsMinimum, "Choose at least one product.")
     .max(limits.productsMaximum, "Choose up to three products."),
   ownerFirstName: requiredText("owner's first name", limits.ownerNamePart),

@@ -78,7 +78,7 @@ export function FeedbackDialog({
               {shownIllustration}
             </div>
           )}
-          <DialogTitle className="font-serif text-2xl font-normal leading-tight tracking-normal">
+          <DialogTitle className="text-2xl font-bold leading-tight tracking-normal">
             {title}
           </DialogTitle>
           <DialogDescription className="max-w-sm leading-6">

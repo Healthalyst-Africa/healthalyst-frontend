@@ -35,7 +35,7 @@ export function ApplicationLauncherDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-3xl gap-6 rounded-2xl px-6 pb-6 pt-8 sm:rounded-2xl sm:px-8 sm:pb-8">
         <DialogHeader className="gap-1 text-left sm:text-left">
-          <DialogTitle className="font-serif text-2xl font-normal leading-tight tracking-normal">
+          <DialogTitle className="text-2xl font-bold leading-tight tracking-normal">
             {title}
           </DialogTitle>
           {description && (
