@@ -40,8 +40,8 @@
     "driver.js": "~1.14.0",
     "input-otp": "^1.5.0",
     "qrcode.react": "^4.2.0",
-    "react-day-picker": "^10.0.2",
-    "react-dropzone": "20.2.1",
+    "react-day-picker": "^10.0.3",
+    "react-dropzone": "20.2.2",
     "sonner": "^2.0.8",
     "tailwind-merge": "^3.7.3"
   },
