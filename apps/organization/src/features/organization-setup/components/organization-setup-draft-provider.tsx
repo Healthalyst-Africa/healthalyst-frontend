@@ -5,14 +5,18 @@ import {
   OrganizationSetupDraftContext,
   type OrganizationSetupDraftValue,
 } from "~/features/organization-setup/hooks/use-organization-setup-draft";
+import type { OrganizationSetupStepIdentifier } from "~/features/organization-setup/config/organization-setup-steps";
 import type { OrganizationSetupDraft } from "~/features/organization-setup/utilities/organization-setup-draft";
 
-/** Holds the setup entries in memory; nothing is sent or stored. */
+/** Holds the setup entries in memory and reports each step completion. */
 export function OrganizationSetupDraftProvider({
   createInitialDraft,
+  onStepComplete,
   children,
 }: {
   createInitialDraft: () => OrganizationSetupDraft;
+  /** Called after a step is marked done in the draft, e.g. to persist via API. */
+  onStepComplete?: (step: OrganizationSetupStepIdentifier) => void;
   children: ReactNode;
 }) {
   const [draft, setDraft] = useState(createInitialDraft);
@@ -33,8 +37,9 @@ export function OrganizationSetupDraftProvider({
           ? current
           : { ...current, completedSteps: [...current.completedSteps, step] }
       );
+      onStepComplete?.(step);
     },
-    []
+    [onStepComplete]
   );
 
   const value = useMemo(

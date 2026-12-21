@@ -21,6 +21,8 @@
   /* Forest #13301E. */
   --primary: 142.76 43.28% 13.14%;
   --primary-foreground: var(--card);
+  /* Light green for checked checkboxes — brighter than primary. */
+  --checkbox-checked: 142 52% 38%;
   /* Panel #F4F6F5: quiet fills and the hover tint. */
   --secondary: 150 10% 96.08%;
   --secondary-foreground: var(--primary);

@@ -10,6 +10,8 @@ export const ORGANIZATION_ROUTES = {
   home: "/",
   signIn: "/sign-in",
   onboarding: "/onboarding",
+  /** Nine-step setup wizard shown to newly approved organisations. */
+  organizationSetup: "/onboarding/setup",
   products: "/products",
   accountSecurity: "/account/security",
   organizationSettings: "/settings",

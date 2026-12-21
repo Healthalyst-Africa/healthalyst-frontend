@@ -1,7 +1,7 @@
 "use client";
 
-import { Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
 import { BrandLoader } from "@okrenahealth/ui/components/brand-loader";
 import { OnboardingProgress } from "@okrenahealth/ui/components/onboarding-progress";
 import { OnboardingProgressSummary } from "@okrenahealth/ui/components/onboarding-progress-summary";
@@ -21,6 +21,13 @@ import {
   createEmptyDraft,
   createSampleDraft,
 } from "~/features/organization-setup/utilities/organization-setup-draft";
+import {
+  useSetupProgressQuery,
+  useMarkSetupStepMutation,
+} from "~/features/organization-setup/hooks/use-setup-progress";
+import { completedFrontendSteps } from "~/features/organization-setup/services/setup-progress-service";
+import { usePlatformSession } from "~/infrastructure/auth/platform-session-provider";
+import { ORGANIZATION_ROUTES } from "~/config/routes";
 import { OrganisationStep } from "~/features/organization-setup/components/organisation-step";
 import { BranchesStep } from "~/features/organization-setup/components/branches-step";
 import { DepartmentsStep } from "~/features/organization-setup/components/departments-step";
@@ -47,9 +54,9 @@ const STEP_COMPONENTS: Record<
 };
 
 /**
- * The nine-step organisation setup from the Figma design, as screens only:
- * entries stay in this page's memory and nothing is sent to the server.
- * `?sample=filled` opens it with the design's sample organisation.
+ * The nine-step organisation setup wizard. Loads setup progress from the API
+ * so the wizard resumes at the right step and marks each step done on Continue.
+ * `?sample=filled` opens it with the design's sample organisation (dev only).
  */
 export default function OrganizationSetupPage() {
   return (
@@ -64,13 +71,60 @@ export default function OrganizationSetupPage() {
 }
 
 function OrganizationSetupWithDraft() {
+  const router = useRouter();
   const searchParameters = useSearchParams();
   const isSample =
     searchParameters.get(SETUP_SAMPLE_QUERY_PARAMETER) === "filled";
 
+  const { platformSession, isRestoring } = usePlatformSession();
+  const organizationId = platformSession?.activeContext.organizationId ?? null;
+  const userId = platformSession?.user.id ?? "";
+
+  const setupProgressQuery = useSetupProgressQuery({ organizationId, userId });
+  const { mutate: markStep } = useMarkSetupStepMutation({
+    organizationId: organizationId ?? "",
+    userId,
+  });
+
+  // Redirect to sign-in when not authenticated.
+  useEffect(() => {
+    if (!isRestoring && !platformSession) {
+      router.replace(ORGANIZATION_ROUTES.home);
+    }
+  }, [isRestoring, platformSession, router]);
+
+  // Redirect to products once setup is complete.
+  useEffect(() => {
+    if (setupProgressQuery.data?.completedAt) {
+      router.replace(ORGANIZATION_ROUTES.products);
+    }
+  }, [setupProgressQuery.data?.completedAt, router]);
+
+  if (isRestoring || (!platformSession && !isRestoring)) {
+    return <BrandLoader markSource={BRAND_MARK_SOURCE} label="Opening setup" />;
+  }
+
+  if (organizationId !== null && setupProgressQuery.isPending) {
+    return <BrandLoader markSource={BRAND_MARK_SOURCE} label="Opening setup" />;
+  }
+
+  const completedSteps = setupProgressQuery.data
+    ? completedFrontendSteps(setupProgressQuery.data)
+    : [];
+
+  function createInitialDraft() {
+    if (isSample) return createSampleDraft();
+    return { ...createEmptyDraft(), completedSteps };
+  }
+
+  function handleStepComplete(step: OrganizationSetupStepIdentifier) {
+    if (organizationId) markStep({ step, status: "DONE" });
+  }
+
   return (
     <OrganizationSetupDraftProvider
-      createInitialDraft={isSample ? createSampleDraft : createEmptyDraft}
+      createInitialDraft={createInitialDraft}
+      onStepComplete={handleStepComplete}
     >
       <OrganizationSetupWorkspace />
     </OrganizationSetupDraftProvider>
@@ -126,8 +180,8 @@ function OrganizationSetupWorkspace() {
         {isFinished ? (
           <StateNotice tone="success" title="Your organisation is set up">
             <p>
-              Every step is complete. These screens are not connected to Okrena
-              Health yet, so nothing has been saved.
+              Every step is complete. You can update any section from the
+              settings page.
             </p>
           </StateNotice>
         ) : (

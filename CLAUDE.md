@@ -71,9 +71,10 @@ never in git.
 
 ## Before editing any file (non-negotiable)
 
-Read every file you plan to change before writing a single edit, no matter how
-many files that is. This rule has no exceptions — not for small fixes, not for
-files read earlier in the session, not under time pressure.
+Open every file you plan to change in the editor (using `mcp__ccd_host__open_in_editor`)
+before writing a single edit, no matter how many files that is. This rule has no
+exceptions — not for small fixes, not for files opened earlier in the session, not
+under time pressure.
 
 ## Things Claude gets wrong
 

@@ -10,7 +10,7 @@ function InputGroup({ className, ...properties }: ComponentProps<"div">) {
       role="group"
       data-slot="input-group"
       className={cn(
-        "group/input-group relative flex h-11 w-full min-w-0 items-center rounded-field border border-input bg-card transition-colors hover:border-foreground/60",
+        "group/input-group relative flex h-14 w-full min-w-0 items-center rounded-field border border-input bg-card transition-colors hover:border-foreground/60",
         "has-[[data-slot=input-group-control]:focus-visible]:border-ring has-[[data-slot=input-group-control]:focus-visible]:ring-1 has-[[data-slot=input-group-control]:focus-visible]:ring-ring",
         "has-[[data-slot=input-group-control][aria-invalid=true]]:border-destructive",
         className

@@ -1,5 +1,6 @@
 "use client";
 
+import { Checkbox } from "@okrenahealth/ui/primitives/checkbox";
 import { CheckboxField } from "@okrenahealth/ui/components/checkbox-field";
 import { FieldLabelText } from "@okrenahealth/ui/components/forms/field-label-text";
 import { cn } from "@okrenahealth/ui/lib/utilities";
@@ -20,6 +21,7 @@ export function CheckboxGroupField({
   required = false,
   error,
   emptyMessage,
+  variant = "default",
   className,
 }: {
   id: string;
@@ -32,6 +34,8 @@ export function CheckboxGroupField({
   error?: string;
   /** Shown when there is nothing to choose yet. */
   emptyMessage?: string;
+  /** `card` renders each option as a bordered card; `default` is a plain checkbox list. */
+  variant?: "default" | "card";
   className?: string;
 }) {
   const descriptionIdentifier = description ? `${id}-description` : undefined;
@@ -68,6 +72,34 @@ export function CheckboxGroupField({
       )}
       {options.length === 0 && emptyMessage ? (
         <p className="text-sm text-muted-foreground">{emptyMessage}</p>
+      ) : variant === "card" ? (
+        <div className="grid grid-cols-2 gap-2 pt-1">
+          {options.map((option) => {
+            const isChecked = value.includes(option.value);
+            const optionId = `${id}-${option.value}`;
+            return (
+              <label
+                key={option.value}
+                htmlFor={optionId}
+                className={cn(
+                  "flex cursor-pointer items-center gap-3 rounded-field border px-4 py-3 transition-colors hover:bg-secondary",
+                  isChecked
+                    ? "border-checkbox-checked bg-checkbox-checked/5"
+                    : "border-input bg-card"
+                )}
+              >
+                <Checkbox
+                  id={optionId}
+                  checked={isChecked}
+                  onCheckedChange={(checked) =>
+                    toggle(option.value, Boolean(checked))
+                  }
+                />
+                <span className="text-sm">{option.label}</span>
+              </label>
+            );
+          })}
+        </div>
       ) : (
         <div className="flex flex-wrap gap-x-6 gap-y-3 pt-1">
           {options.map((option) => (

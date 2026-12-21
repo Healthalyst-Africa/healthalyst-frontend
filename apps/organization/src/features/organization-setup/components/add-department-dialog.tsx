@@ -71,17 +71,20 @@ export function AddDepartmentDialog({
 
   return (
     <FormDialog
+      size="minimal"
       open={open}
       onOpenChange={close}
-      title="Add department"
-      description="Give the department's details and say how its services are provided."
-      submitLabel="Add department"
+      title="Add Department"
+      description="Provide the unit details and specify how its services are delivered."
+      submitLabel="Add Department"
+      hideDismiss
       onSubmit={handleSubmit}
     >
       <div className="flex flex-col gap-4">
         <TextField
           id={fieldIdentifier("name")}
           label="Department name"
+          placeholder="Enter department name"
           required
           value={values.name}
           error={fieldErrors.name}
@@ -90,6 +93,7 @@ export function AddDepartmentDialog({
         <TextAreaField
           id={fieldIdentifier("description")}
           label="Description"
+          placeholder="Enter description"
           required
           rows={3}
           value={values.description}
@@ -100,8 +104,8 @@ export function AddDepartmentDialog({
         />
         <SelectField
           id={fieldIdentifier("delivery")}
-          label="How it is provided"
-          placeholder="Select how it is provided"
+          label="Service Type"
+          placeholder="Select one"
           required
           options={SERVICE_DELIVERY_OPTIONS}
           value={values.delivery}
@@ -110,9 +114,9 @@ export function AddDepartmentDialog({
         />
         <CheckboxGroupField
           id={fieldIdentifier("branchIdentifiers")}
-          legend="Branches"
-          description="Choose every branch that offers this department."
-          required
+          legend="Applicable Branches"
+          description="Select applicable."
+          variant="card"
           options={branchOptions}
           value={values.branchIdentifiers}
           error={fieldErrors.branchIdentifiers}

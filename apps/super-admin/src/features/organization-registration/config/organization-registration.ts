@@ -62,6 +62,17 @@ export const REGISTRATION_ORGANIZATION_TYPE_OPTIONS =
     label: ORGANIZATION_TYPE_LABELS[organizationType],
   }));
 
+/** All product codes available for super-admin registration. */
+export const REGISTRATION_PRODUCT_CODES = [
+  "HEALTHSCHEDULE",
+  "DENTALFLOW",
+  "LABCONNECT",
+  "PHARMADESK",
+  "IMAGINGHUB",
+  "MEDSUPPLY",
+  "OKRONAWALLET",
+] as const;
+
 /**
  * What staff confirm they checked before registering, as for an approval.
  * The API refuses the registration unless all four are confirmed.

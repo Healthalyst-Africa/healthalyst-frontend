@@ -38,6 +38,10 @@ module.exports = {
           DEFAULT: "hsl(var(--popover))",
           foreground: "hsl(var(--popover-foreground))",
         },
+        "checkbox-checked": {
+          DEFAULT: "hsl(var(--checkbox-checked))",
+          foreground: "hsl(var(--primary-foreground))",
+        },
         gold: {
           DEFAULT: "oklch(var(--brand-gold) / <alpha-value>)",
           subtle: "oklch(var(--brand-gold-subtle) / <alpha-value>)",

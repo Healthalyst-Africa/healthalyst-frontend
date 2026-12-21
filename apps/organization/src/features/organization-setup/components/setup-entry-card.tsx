@@ -60,7 +60,7 @@ export function SetupEntryCard({
       headingLevel={2}
       elevation="flat"
       spacing="compact"
-      className="bg-surface-form"
+      className="border-0 bg-surface-form"
       headingAccessory={
         onRemove && (
           <ActionButton
