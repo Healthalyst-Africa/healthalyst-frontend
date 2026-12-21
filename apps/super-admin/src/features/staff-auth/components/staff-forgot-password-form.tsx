@@ -58,6 +58,7 @@ export function StaffForgotPasswordForm() {
       description="Enter your Okrena Health staff email address and we will send reset instructions if it matches an account."
       headingReference={headingReference}
       footer={<StaffSignInLink />}
+      showcaseVisible={false}
     >
       <form
         className="flex flex-col gap-5"
