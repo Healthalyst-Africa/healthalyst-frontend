@@ -13,6 +13,16 @@ const ALL_CHECKED = {
   duplicateChecked: true,
 };
 
+/** A branch row as the Branches step sends it before anything is typed in. */
+const BLANK_BRANCH = {
+  name: "",
+  addressLine: "",
+  stateCode: "",
+  lga: "",
+  email: "",
+  phone: "",
+};
+
 const COMPLETE_FORM = {
   legalName: "  Example Clinic Limited ",
   tradingName: "",
@@ -58,6 +68,63 @@ describe("registering an organisation", () => {
       },
       checklist: ALL_CHECKED,
     });
+  });
+
+  it("sends the branches the Branches step captured", () => {
+    const result = organizationRegistrationFormSchema.safeParse({
+      ...COMPLETE_FORM,
+      branches: [
+        {
+          name: " Head office ",
+          type: "CLINIC",
+          addressLine: "1 Example Street",
+          stateCode: "LA",
+          lga: "Ikeja",
+          email: "head@example.com",
+          phone: "0803 123 4567",
+        },
+      ],
+    });
+    expect(result.success).toBe(true);
+    if (!result.success) return;
+    expect(toCreateOrganizationRequest(result.data).branches).toEqual([
+      {
+        name: "Head office",
+        type: "CLINIC",
+        addressLine: "1 Example Street",
+        stateCode: "LA",
+        lga: "Ikeja",
+        email: "head@example.com",
+        phone: "+2348031234567",
+      },
+    ]);
+  });
+
+  it("leaves branches out when the step was skipped", () => {
+    const result = organizationRegistrationFormSchema.safeParse({
+      ...COMPLETE_FORM,
+      branches: [],
+    });
+    expect(result.success).toBe(true);
+    if (!result.success) return;
+    expect(toCreateOrganizationRequest(result.data)).not.toHaveProperty(
+      "branches"
+    );
+  });
+
+  it("refuses two branches with the same name", () => {
+    const result = organizationRegistrationFormSchema.safeParse({
+      ...COMPLETE_FORM,
+      branches: [
+        { ...BLANK_BRANCH, name: "Head office" },
+        { ...BLANK_BRANCH, name: " head OFFICE " },
+      ],
+    });
+    expect(result.success).toBe(false);
+    if (result.success) return;
+    expect(result.error.issues[0]?.message).toBe(
+      "Give each branch a different name."
+    );
   });
 
   it("refuses until every check is confirmed", () => {

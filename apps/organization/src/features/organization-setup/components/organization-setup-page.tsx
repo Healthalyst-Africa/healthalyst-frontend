@@ -19,8 +19,13 @@ import { useOrganizationSetupDraft } from "~/features/organization-setup/hooks/u
 import { useSetupStep } from "~/features/organization-setup/hooks/use-setup-step";
 import {
   createEmptyDraft,
+  createRegisteredDraft,
   createSampleDraft,
 } from "~/features/organization-setup/utilities/organization-setup-draft";
+import {
+  usePlatformBranchesQuery,
+  usePlatformOrganizationQuery,
+} from "~/features/organization-management/hooks/use-platform-organization";
 import {
   useSetupProgressQuery,
   useMarkSetupStepMutation,
@@ -81,6 +86,15 @@ function OrganizationSetupWithDraft() {
   const userId = platformSession?.user.id ?? "";
 
   const setupProgressQuery = useSetupProgressQuery({ organizationId, userId });
+  // Registration already captured these; the first two steps open with them
+  // rather than asking the owner to type them again. The organisation profile
+  // is used, not the onboarding application, because an organisation Okrena
+  // Health registered directly has a profile but no application.
+  const organizationQuery = usePlatformOrganizationQuery({
+    organizationId,
+    userId,
+  });
+  const branchesQuery = usePlatformBranchesQuery({ organizationId, userId });
   const { mutate: markStep } = useMarkSetupStepMutation({
     organizationId: organizationId ?? "",
     userId,
@@ -104,7 +118,12 @@ function OrganizationSetupWithDraft() {
     return <BrandLoader markSource={BRAND_MARK_SOURCE} label="Opening setup" />;
   }
 
-  if (organizationId !== null && setupProgressQuery.isPending) {
+  if (
+    organizationId !== null &&
+    (setupProgressQuery.isPending ||
+      organizationQuery.isPending ||
+      branchesQuery.isPending)
+  ) {
     return <BrandLoader markSource={BRAND_MARK_SOURCE} label="Opening setup" />;
   }
 
@@ -114,7 +133,16 @@ function OrganizationSetupWithDraft() {
 
   function createInitialDraft() {
     if (isSample) return createSampleDraft();
-    return { ...createEmptyDraft(), completedSteps };
+    const registeredOrganisation = organizationQuery.data;
+    const draft =
+      registeredOrganisation && platformSession
+        ? createRegisteredDraft(
+            registeredOrganisation,
+            platformSession.user,
+            branchesQuery.data ?? []
+          )
+        : createEmptyDraft();
+    return { ...draft, completedSteps };
   }
 
   function handleStepComplete(step: OrganizationSetupStepIdentifier) {

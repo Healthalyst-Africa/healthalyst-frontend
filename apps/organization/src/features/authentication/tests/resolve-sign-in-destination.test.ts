@@ -42,13 +42,6 @@ function createSession({
   };
 }
 
-const HEALTH_SCHEDULE_DESTINATION = {
-  kind: "product",
-  productCode: "HEALTHSCHEDULE",
-  productName: "HealthSchedule",
-  address: HEALTH_SCHEDULE_ADDRESS,
-};
-
 describe("resolveSignInDestination", () => {
   it("sends platform staff to Super Admin", () => {
     expect(
@@ -78,71 +71,33 @@ describe("resolveSignInDestination", () => {
     }
   );
 
-  it("opens the only enabled product that has an app", () => {
-    expect(
-      resolveSignInDestination({
-        platformSession: createSession({
-          products: ["HEALTHSCHEDULE", "PHARMADESK"],
-        }),
-        requestedProductCodes: [],
-        productAddresses: { HEALTHSCHEDULE: HEALTH_SCHEDULE_ADDRESS },
-        recentlyOpenedProductCode: null,
-      })
-    ).toEqual(HEALTH_SCHEDULE_DESTINATION);
-  });
-
-  it("returns to the product that sent the person to sign in", () => {
-    expect(
-      resolveSignInDestination({
-        platformSession: createSession({
-          products: ["HEALTHSCHEDULE", "LABCONNECT"],
-        }),
-        requestedProductCodes: ["HEALTHSCHEDULE"],
-        productAddresses: {
-          HEALTHSCHEDULE: HEALTH_SCHEDULE_ADDRESS,
-          LABCONNECT: LABORATORY_ADDRESS,
-        },
-        recentlyOpenedProductCode: null,
-      })
-    ).toEqual(HEALTH_SCHEDULE_DESTINATION);
-  });
-
-  it("offers the products page when several products can open", () => {
-    expect(
-      resolveSignInDestination({
-        platformSession: createSession({
-          products: ["HEALTHSCHEDULE", "LABCONNECT"],
-        }),
-        requestedProductCodes: [],
-        productAddresses: {
-          HEALTHSCHEDULE: HEALTH_SCHEDULE_ADDRESS,
-          LABCONNECT: LABORATORY_ADDRESS,
-        },
-        recentlyOpenedProductCode: null,
-      })
-    ).toEqual({ kind: "products" });
-  });
-
-  it("ignores a requested product the organisation does not have", () => {
+  it("sends an approved organisation to the setup wizard", () => {
     expect(
       resolveSignInDestination({
         platformSession: createSession({ products: [] }),
-        requestedProductCodes: ["HEALTHSCHEDULE"],
+        requestedProductCodes: [],
         productAddresses: { HEALTHSCHEDULE: HEALTH_SCHEDULE_ADDRESS },
         recentlyOpenedProductCode: null,
       })
-    ).toEqual({ kind: "products" });
+    ).toEqual({ kind: "setup" });
   });
 
-  it("does not reopen a product that just sent the person back", () => {
+  // The wizard sends people on to products once setup is complete, so signing
+  // in no longer picks a product itself.
+  it("sends an approved organisation to the setup wizard whatever it asked for", () => {
     expect(
       resolveSignInDestination({
-        platformSession: createSession({ products: ["HEALTHSCHEDULE"] }),
-        requestedProductCodes: ["HEALTHSCHEDULE"],
-        productAddresses: { HEALTHSCHEDULE: HEALTH_SCHEDULE_ADDRESS },
+        platformSession: createSession({
+          products: ["HEALTHSCHEDULE", "LABCONNECT"],
+        }),
+        requestedProductCodes: ["LABCONNECT"],
+        productAddresses: {
+          HEALTHSCHEDULE: HEALTH_SCHEDULE_ADDRESS,
+          LABCONNECT: LABORATORY_ADDRESS,
+        },
         recentlyOpenedProductCode: "HEALTHSCHEDULE",
       })
-    ).toEqual({ kind: "products" });
+    ).toEqual({ kind: "setup" });
   });
 });
 

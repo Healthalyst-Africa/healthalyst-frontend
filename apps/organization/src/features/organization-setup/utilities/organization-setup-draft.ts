@@ -149,7 +149,7 @@ function createStandardRoles(): RoleValues[] {
   }));
 }
 
-/** A new setup: what registration already knows would be filled in here. */
+/** A setup with every field blank. */
 export function createEmptyDraft(): OrganizationSetupDraft {
   return {
     organisation: {
@@ -187,6 +187,129 @@ export function createEmptyDraft(): OrganizationSetupDraft {
     insurers: [createEmptyInsurer()],
     partners: [createEmptyPartner()],
     completedSteps: [],
+  };
+}
+
+/** The organisation details Okrena Health captured when it registered it. */
+export type RegisteredOrganisation = {
+  legalName: string;
+  tradingName: string;
+  type: string | null;
+  cacNumber: string | null;
+  facilityLicenceNo: string | null;
+  email: string | null;
+  phone: string | null;
+  addressLine: string | null;
+  stateCode: string | null;
+  lga: string | null;
+};
+
+/** A branch as registration created it, from `GET /v1/organization/branches`. */
+export type RegisteredBranch = {
+  id: string;
+  name: string;
+  type: string | null;
+  addressLine: string | null;
+  city: string | null;
+  stateCode: string | null;
+  email: string | null;
+  phone: string | null;
+  openingHours: {
+    alwaysOpen: boolean;
+    days: { weekday: number; opens: string; closes: string }[];
+  } | null;
+};
+
+/** The signed-in owner, who accepted the invitation Okrena Health sent. */
+export type RegisteredOwner = {
+  firstName: string;
+  lastName: string;
+  email: string | null;
+  phone?: string | null;
+};
+
+/** 1 Monday .. 7 Sunday, as the opening-hours contract numbers them. */
+const WEEKDAY_NAMES = [
+  "MONDAY",
+  "TUESDAY",
+  "WEDNESDAY",
+  "THURSDAY",
+  "FRIDAY",
+  "SATURDAY",
+  "SUNDAY",
+];
+
+/**
+ * Opening hours as the Branches step shows them: a set of days with one
+ * opening and closing time. The step cannot show a different time per day,
+ * so it takes the first day's times; the owner adjusts them if they differ.
+ */
+function toOperatingHours(openingHours: RegisteredBranch["openingHours"]) {
+  if (!openingHours || openingHours.alwaysOpen) {
+    return { operatingDays: [], openingTime: "", closingTime: "" };
+  }
+  const [firstDay] = openingHours.days;
+  return {
+    operatingDays: openingHours.days
+      .map((day) => WEEKDAY_NAMES[day.weekday - 1])
+      .filter((day): day is string => day !== undefined),
+    openingTime: firstDay?.opens ?? "",
+    closingTime: firstDay?.closes ?? "",
+  };
+}
+
+/**
+ * The Branches step opening with the branches registration created. The main
+ * branch is the one registration made first. A branch carries no licence
+ * number, so that field stays blank for the owner to fill in.
+ */
+function toRegisteredBranches(branches: readonly RegisteredBranch[]) {
+  return branches.map((branch, branchIndex) => ({
+    identifier: branch.id,
+    name: branch.name,
+    facilityType: branch.type ?? "",
+    licenceNumber: "",
+    isMain: branchIndex === 0,
+    address: branch.addressLine ?? "",
+    stateCode: branch.stateCode ?? "",
+    city: branch.city ?? "",
+    email: branch.email ?? "",
+    phone: branch.phone ?? "",
+    ...toOperatingHours(branch.openingHours),
+  }));
+}
+
+/**
+ * A setup that opens with what registration already captured, so the owner
+ * reviews those details instead of typing them again.
+ */
+export function createRegisteredDraft(
+  organisation: RegisteredOrganisation,
+  owner: RegisteredOwner,
+  branches: readonly RegisteredBranch[] = []
+): OrganizationSetupDraft {
+  const draft = createEmptyDraft();
+  return {
+    ...draft,
+    organisation: {
+      ...draft.organisation,
+      legalName: organisation.legalName,
+      tradingName: organisation.tradingName,
+      facilityType: organisation.type ?? "",
+      cacNumber: organisation.cacNumber ?? "",
+      facilityLicenceNumber: organisation.facilityLicenceNo ?? "",
+      email: organisation.email ?? "",
+      phone: organisation.phone ?? "",
+      address: organisation.addressLine ?? "",
+      stateCode: organisation.stateCode ?? "",
+      localGovernmentArea: organisation.lga ?? "",
+      ownerFirstName: owner.firstName,
+      ownerLastName: owner.lastName,
+      ownerEmail: owner.email ?? "",
+      ownerPhone: owner.phone ?? "",
+    },
+    branches:
+      branches.length > 0 ? toRegisteredBranches(branches) : draft.branches,
   };
 }
 

@@ -48,7 +48,7 @@ export function OnboardingStepList({
             <span
               aria-hidden="true"
               className={cn(
-                "flex size-9 shrink-0 items-center justify-center rounded-full text-sm",
+                "flex size-9 shrink-0 items-center justify-center rounded-full text-sm transition-colors duration-300",
                 step.complete
                   ? // White on the green current-step card, so the circle stays visible.
                     step.current
@@ -85,7 +85,7 @@ export function OnboardingStepList({
           </>
         );
         const itemClassName = cn(
-          "flex items-start gap-3 rounded-xl border border-transparent px-3 py-4",
+          "flex items-start gap-3 rounded-xl border border-transparent px-3 py-4 transition-colors duration-300",
           step.current &&
             (step.complete
               ? "border-alert-success-border bg-alert-success-surface"
@@ -140,7 +140,11 @@ export function OnboardingProgress({
         <p className="text-sm font-medium">{label}</p>
         <progress
           className={cn(
-            "h-1.5 w-full overflow-hidden rounded-full bg-muted-foreground/10 [&::-webkit-progress-bar]:bg-muted-foreground/10 [&::-webkit-progress-value]:rounded-full",
+            "h-1.5 w-full overflow-hidden rounded-full bg-muted-foreground/10",
+            "[&::-webkit-progress-bar]:bg-muted-foreground/10",
+            "[&::-webkit-progress-value]:rounded-full",
+            "[&::-webkit-progress-value]:transition-all [&::-webkit-progress-value]:duration-500 [&::-webkit-progress-value]:ease-in-out",
+            "[&::-moz-progress-bar]:transition-all [&::-moz-progress-bar]:duration-500 [&::-moz-progress-bar]:ease-in-out",
             // Gold while steps remain; green once every step is complete.
             completedCount === steps.length
               ? "[&::-moz-progress-bar]:bg-primary [&::-webkit-progress-value]:bg-primary"
