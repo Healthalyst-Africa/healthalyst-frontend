@@ -115,6 +115,7 @@ export function StaffResetPasswordForm() {
       description={description}
       headingReference={headingReference}
       footer={passwordResetMutation.isSuccess ? undefined : <StaffSignInLink />}
+      showcaseVisible={false}
     >
       {resetToken === undefined ? (
         <BrandLoader
