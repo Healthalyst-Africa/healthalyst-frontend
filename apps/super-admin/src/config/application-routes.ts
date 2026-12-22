@@ -4,6 +4,7 @@ export const APPLICATION_ROUTES = {
   resetPassword: "/reset-password",
   dashboard: "/dashboard",
   organizations: "/organizations",
+  registerOrganization: "/organizations/register",
   review: "/review",
   staff: "/staff",
   auditLog: "/audit-log",

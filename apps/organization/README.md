@@ -1,30 +1,30 @@
 # Okrena Health organisation hub
 
-Shared registration, email confirmation, password/MFA sign-in, application status,
+Sign-in with password and MFA, invitations, email confirmation, application status,
 organisation settings, team, partners and the product launcher. Deployed at
 `https://account.okrenahealth.com`; its `/v1` proxy also carries the sign-in
 session for HealthSchedule and Super Admin. Product apps navigate here for account
 onboarding. This app runs on port 3005 for both `dev` and `start`.
 
-| Route                           | Purpose                                                                                    |
-| ------------------------------- | ------------------------------------------------------------------------------------------ |
-| `/`                             | Registration; `?product=healthschedule`, `labconnect`, or `pharmadesk` preselects products |
-| `/sign-in`                      | Password, authenticator/recovery code, and initial MFA enrolment                           |
-| `/onboarding`                   | Signed-in organisation details, saved progress and onboarding requirements                 |
-| `/application`                  | Redirects older links to `/onboarding`                                                     |
-| `/verify-email`                 | One-time email confirmation and optional MFA enrolment                                     |
-| `/forgot-password`              | Request a password reset link                                                              |
-| `/reset-password`               | Set a password from a one-time email link                                                  |
-| `/confirm-email-change`         | Confirm a new sign-in email, sent by an administrator, and set a new password              |
-| `/products`                     | Product launcher for approved organisations                                                |
-| `/settings`                     | Organisation profile, branches and ownership                                               |
-| `/settings/branches/[branchId]` | A branch's services and departments                                                        |
-| `/team`                         | Members and invitations                                                                    |
-| `/team/roles`                   | Roles and permissions                                                                      |
-| `/partners`                     | Partnerships, the partner directory and partner invitations                                |
-| `/account/security`             | Password, recovery codes and signed-in sessions                                            |
-| `/invitations/accept`           | Join an organisation from a team invitation link                                           |
-| `/register`                     | Partner invitation links (`?partnerInvitation=`); without one, redirects to `/`            |
+| Route                           | Purpose                                                                             |
+| ------------------------------- | ----------------------------------------------------------------------------------- |
+| `/`                             | Sign-in, as at `/sign-in`; `?product=` names the product to open afterwards         |
+| `/sign-in`                      | Password, authenticator/recovery code, and initial MFA enrolment                    |
+| `/onboarding`                   | Signed-in organisation details, saved progress and onboarding requirements          |
+| `/application`                  | Redirects older links to `/onboarding`                                              |
+| `/verify-email`                 | One-time email confirmation and optional MFA enrolment                              |
+| `/forgot-password`              | Request a password reset link                                                       |
+| `/reset-password`               | Set a password from a one-time email link                                           |
+| `/confirm-email-change`         | Confirm a new sign-in email, sent by an administrator, and set a new password       |
+| `/products`                     | Product launcher for approved organisations                                         |
+| `/settings`                     | Organisation profile, branches and ownership                                        |
+| `/settings/branches/[branchId]` | A branch's services and departments                                                 |
+| `/team`                         | Members and invitations                                                             |
+| `/team/roles`                   | Roles and permissions                                                               |
+| `/partners`                     | Partnerships, the partner directory and partner invitations                         |
+| `/account/security`             | Password, recovery codes and signed-in sessions                                     |
+| `/invitations/accept`           | Join an organisation from a team or owner invitation link                           |
+| `/register`                     | Partner invitation links (`?partnerInvitation=`); without one, redirects to sign-in |
 
 The shared Platform transport keeps the short-lived access token in private
 browser memory. The API owns the HttpOnly refresh cookie. On reload it refreshes
@@ -46,7 +46,6 @@ src/
   features/
     authentication/            Sign-in, email/password recovery and MFA
     account-security/          Password, recovery codes, sessions and step-up
-    organization-registration/ Registration and public reference data
     organization-application/  Application status, documents and submission services
     organization-management/   Profile, branch, capability and department services
     organization-settings/     Settings pages, branches and ownership transfer

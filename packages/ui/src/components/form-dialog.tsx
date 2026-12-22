@@ -29,14 +29,17 @@ type FormDialogProperties = {
   tone?: "default" | "destructive";
   /** A form-level error, such as a failed request. */
   error?: string;
+  /** Hides the dismiss/cancel button when the design has only a submit action. */
+  hideDismiss?: boolean;
   /** `wide` fits a longer form laid out in two columns, such as a registration. */
-  size?: "default" | "wide";
+  size?: "default" | "wide" | "minimal";
   onSubmit: (formEvent: FormEvent<HTMLFormElement>) => void;
 };
 
 const DIALOG_WIDTH_CLASS_NAMES = {
   default: "max-w-lg",
   wide: "max-w-3xl",
+  minimal: "max-w-xl",
 } as const;
 
 /**
@@ -56,6 +59,7 @@ export function FormDialog({
   tone = "default",
   error,
   size = "default",
+  hideDismiss = false,
   onSubmit,
 }: FormDialogProperties) {
   return (
@@ -73,7 +77,7 @@ export function FormDialog({
           className="flex min-h-0 flex-1 flex-col"
         >
           <DialogHeader className="shrink-0 gap-1 border-b px-6 pb-4 pt-7 text-left sm:px-8 sm:text-left">
-            <DialogTitle className="font-serif text-2xl font-normal leading-tight tracking-normal">
+            <DialogTitle className="text-2xl font-bold leading-tight tracking-normal">
               {title}
             </DialogTitle>
             {description && (
@@ -87,14 +91,16 @@ export function FormDialog({
             {error && <FormMessage tone="error">{error}</FormMessage>}
           </div>
           <DialogFooter className="shrink-0 gap-3 border-t px-6 py-4 sm:space-x-0 sm:px-8">
-            <ActionButton
-              type="button"
-              variant="outline"
-              disabled={isSubmitting}
-              onClick={() => onOpenChange(false)}
-            >
-              {dismissLabel}
-            </ActionButton>
+            {!hideDismiss && (
+              <ActionButton
+                type="button"
+                variant="outline"
+                disabled={isSubmitting}
+                onClick={() => onOpenChange(false)}
+              >
+                {dismissLabel}
+              </ActionButton>
+            )}
             <ActionButton
               type="submit"
               variant={tone === "destructive" ? "destructive" : "default"}

@@ -22,6 +22,17 @@ like code. The organisation's lifecycle is in the
 Architecture decisions go in `docs/adrs/`. Read `docs/incidents/` before
 diagnosing a failure.
 
+## Following the design (non-negotiable)
+
+When a Figma design exists for a screen or component, the implementation
+follows it strictly. Match the design's own values — text and copy, type
+sizes and weights, colours, spacing, borders, radii and layout — rather than
+reaching for an app or component default. Read the real values from the Figma
+inspector; never approximate them from a screenshot. Depart from the design
+only when the user states otherwise. Where the design conflicts with an
+accessibility requirement, implement the design and flag the specific conflict
+to the user rather than silently deviating.
+
 ## Commands
 
 | Purpose                 | Command                                          | Healthy result                    |
@@ -58,8 +69,16 @@ never in git.
   leave them in that folder and tell the person where they are.
 - Screenshots never show real patient records or personal details.
 
+## Before editing any file (non-negotiable)
+
+Open every file you plan to change in the editor (using `mcp__ccd_host__open_in_editor`)
+before writing a single edit, no matter how many files that is. This rule has no
+exceptions — not for small fixes, not for files opened earlier in the session, not
+under time pressure.
+
 ## Things Claude gets wrong
 
+- A Figma design is the spec: match it exactly unless the user says otherwise.
 - Pull requests target `dev`, never `main`.
 - Screenshots go to Slack, never into the repository.
 - Times read 9:30 am, never 24-hour.

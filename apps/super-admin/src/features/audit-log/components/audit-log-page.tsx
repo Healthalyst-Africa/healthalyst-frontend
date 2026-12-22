@@ -109,9 +109,7 @@ export function AuditLogPage() {
   return (
     <>
       <div>
-        <h1 className="font-serif text-title font-normal tracking-tight">
-          Audit log
-        </h1>
+        <h1 className="text-title font-bold tracking-tight">Audit log</h1>
         <p className="mt-2 text-lede text-muted-foreground">
           Who did what, when and from where, newest first. Each search you run
           is recorded too.

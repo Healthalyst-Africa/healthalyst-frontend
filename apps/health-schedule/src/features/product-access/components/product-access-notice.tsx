@@ -18,7 +18,7 @@ type NoticeContent = {
 };
 
 const LINK_CLASS_NAME =
-  "inline-flex h-10 items-center justify-center whitespace-nowrap rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+  "inline-flex h-10 items-center justify-center whitespace-nowrap rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
 function describeAccess(productAccess: RestrictedProductAccess): NoticeContent {
   switch (productAccess.status) {
@@ -55,7 +55,7 @@ function describeAccess(productAccess: RestrictedProductAccess): NoticeContent {
         tone: "information",
         title: "No organisation is linked to this account",
         description:
-          "HealthSchedule is used through an organisation. Sign in with an account that belongs to one, or register your organisation.",
+          "HealthSchedule is used through an organisation. Sign in with an account that belongs to one, or contact Okrena Health to set your organisation up.",
         actionLabel: "Open Okrena Health",
       };
   }
@@ -77,7 +77,7 @@ export function StatusPageLayout({
       </header>
       <main className="flex flex-1 items-center justify-center px-4 pb-16 sm:px-8">
         <div className="flex w-full max-w-2xl flex-col gap-6">
-          <h1 className="font-serif text-title font-normal">HealthSchedule</h1>
+          <h1 className="text-title font-bold">HealthSchedule</h1>
           {children}
         </div>
       </main>

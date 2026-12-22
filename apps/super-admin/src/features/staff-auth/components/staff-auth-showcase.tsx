@@ -1,7 +1,11 @@
 import Image from "next/image";
 import { RotatingPhotographPanel } from "@okrenahealth/ui/components/rotating-photograph-panel";
-import { Wordmark } from "@okrenahealth/ui/components/wordmark";
-import { BRAND_NAME } from "~/config/brand";
+import { BrandMark } from "@okrenahealth/ui/components/brand-mark";
+import {
+  BRAND_MARK_INVERSE_SOURCE,
+  BRAND_MARK_SOURCE,
+  BRAND_NAME,
+} from "~/config/brand";
 
 const COMPANY_WORKSPACE_SLIDES = [
   {
@@ -31,7 +35,14 @@ export function StaffAuthBrand({
 }: {
   tone?: "default" | "inverse";
 }) {
-  return <Wordmark name={BRAND_NAME} tone={tone} />;
+  return (
+    <BrandMark
+      source={
+        tone === "inverse" ? BRAND_MARK_INVERSE_SOURCE : BRAND_MARK_SOURCE
+      }
+      name={BRAND_NAME}
+    />
+  );
 }
 
 export function StaffAuthShowcase() {

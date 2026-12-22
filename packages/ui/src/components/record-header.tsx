@@ -35,7 +35,7 @@ export function RecordHeader({
       )}
     >
       <div className="flex min-w-0 flex-col gap-2">
-        <h1 className="font-serif text-title font-normal tracking-tight [overflow-wrap:anywhere]">
+        <h1 className="text-title font-bold tracking-tight [overflow-wrap:anywhere]">
           {title}
         </h1>
         {details.length > 0 && (

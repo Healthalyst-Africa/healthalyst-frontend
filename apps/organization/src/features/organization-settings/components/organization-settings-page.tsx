@@ -26,7 +26,7 @@ export function OrganizationSettingsPage() {
                 currentPage="Organisation settings"
               />
             </div>
-            <h1 className="font-serif text-display font-normal">
+            <h1 className="text-display font-bold">
               {settings.organizationName}
             </h1>
           </div>
