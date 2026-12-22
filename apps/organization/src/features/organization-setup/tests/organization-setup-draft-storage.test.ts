@@ -74,15 +74,29 @@ describe("saveDraft", () => {
     expect(localStorageStub.entries.size).toBe(0);
   });
 
-  it("leaves out the steps the organisation profile already supplies", () => {
+  it("keeps the two steps registration filled in, which the owner may edit", () => {
     const draft = createEmptyDraft();
     draft.organisation.legalName = "Midas Touch Hospital";
+    draft.organisation.ownerEmail = "owner@example.com";
     draft.branches[0]!.name = "Head office";
+    draft.branches[0]!.city = "Lagos";
 
     saveDraft(STORAGE_KEY, draft);
+    const restored = readSavedDraft(STORAGE_KEY);
+
+    expect(restored?.organisation.legalName).toBe("Midas Touch Hospital");
+    expect(restored?.organisation.ownerEmail).toBe("owner@example.com");
+    expect(restored?.branches[0]?.name).toBe("Head office");
+    expect(restored?.branches[0]?.city).toBe("Lagos");
+  });
+
+  it("saves every step and nothing else", () => {
+    saveDraft(STORAGE_KEY, createEmptyDraft());
     const saved = JSON.parse(sessionStorageStub.getItem(STORAGE_KEY) ?? "{}");
 
     expect(Object.keys(saved)).toEqual([
+      "organisation",
+      "branches",
       "departments",
       "wards",
       "services",
@@ -92,9 +106,8 @@ describe("saveDraft", () => {
       "insurers",
       "partners",
     ]);
-    expect(sessionStorageStub.getItem(STORAGE_KEY)).not.toContain(
-      "Midas Touch Hospital"
-    );
+    // The server owns which steps are done; a saved copy could contradict it.
+    expect(saved).not.toHaveProperty("completedSteps");
   });
 
   it("writes nothing when the page has no storage", () => {

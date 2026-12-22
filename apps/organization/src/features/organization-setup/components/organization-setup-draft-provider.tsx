@@ -42,11 +42,10 @@ export function OrganizationSetupDraftProvider({
     if (!storageKey) return initialDraft;
     const saved = readSavedDraft(storageKey);
     if (!saved) return initialDraft;
-    // Steps 1 and 2 keep what the organisation profile just gave us; the rest
-    // come back as the owner left them, minus branches that are no longer there.
-    const branchIdentifiers = initialDraft.branches.map(
-      (branch) => branch.identifier
-    );
+    // Every step comes back as the owner left it. That includes the two steps
+    // registration filled in, since the owner may have corrected them, so the
+    // saved copy stands in for the organisation profile until setup is done.
+    const branchIdentifiers = saved.branches.map((branch) => branch.identifier);
     return { ...initialDraft, ...withKnownBranches(saved, branchIdentifiers) };
   });
 

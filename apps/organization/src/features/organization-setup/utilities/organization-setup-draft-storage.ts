@@ -11,13 +11,16 @@ import type { OrganizationSetupDraft } from "~/features/organization-setup/utili
  * tab closes, so the draft survives the refresh the owner did not mean to make
  * without outliving their visit on a shared computer.
  *
- * Steps 1 and 2 are left out on purpose. Registration captured them, the
- * wizard reads them back from the organisation profile on every load, and
- * saving a copy here would let a stale one shadow the real thing.
+ * All nine steps are kept, steps 1 and 2 included. Registration captured
+ * those two and the wizard reads them back from the organisation profile, but
+ * the owner can edit them, and losing those edits on a refresh is the same
+ * annoyance as losing any other step. The saved copy therefore wins over the
+ * profile until setup finishes or the tab closes.
  *
- * The staff and partners steps name real people and carry their email
- * addresses, which is why this is scoped to one organisation, dropped when
- * setup finishes, and never written to `localStorage`.
+ * Every step but one names real people or carries their contact details: the
+ * owner in step 1, each branch in step 2, colleagues in step 7 and partner
+ * contacts in step 9. That is why this is scoped to one organisation, dropped
+ * when setup finishes, and never written to `localStorage`.
  */
 const STORAGE_KEY_PREFIX = "organization-setup-draft";
 
@@ -32,7 +35,45 @@ const accessLevelValues = ACCESS_LEVELS.map((level) => level.value);
  * themselves refuse a half-finished answer, which is exactly what a draft is,
  * so this checks the types and leaves the judging to the step.
  */
+const operatingHours = {
+  operatingDays: z.array(z.string()),
+  openingTime: z.string(),
+  closingTime: z.string(),
+};
+
 const savedDraftSchema = z.object({
+  organisation: z.object({
+    legalName: z.string(),
+    tradingName: z.string(),
+    facilityType: z.string(),
+    cacNumber: z.string(),
+    facilityLicenceNumber: z.string(),
+    email: z.string(),
+    phone: z.string(),
+    address: z.string(),
+    stateCode: z.string(),
+    localGovernmentArea: z.string(),
+    ownerFirstName: z.string(),
+    ownerLastName: z.string(),
+    ownerEmail: z.string(),
+    ownerPhone: z.string(),
+    ...operatingHours,
+  }),
+  branches: z.array(
+    z.object({
+      identifier: z.string(),
+      name: z.string(),
+      facilityType: z.string(),
+      isMain: z.boolean(),
+      address: z.string(),
+      licenceNumber: z.string(),
+      stateCode: z.string(),
+      city: z.string(),
+      email: z.string(),
+      phone: z.string(),
+      ...operatingHours,
+    })
+  ),
   departments: z.array(
     z.object({
       identifier: z.string(),
@@ -148,6 +189,8 @@ export function saveDraft(storageKey: string, draft: OrganizationSetupDraft) {
   const storage = readStorage();
   if (!storage) return;
   const sections: SavedDraftSections = {
+    organisation: draft.organisation,
+    branches: draft.branches,
     departments: draft.departments,
     wards: draft.wards,
     services: draft.services,
@@ -167,10 +210,9 @@ export function saveDraft(storageKey: string, draft: OrganizationSetupDraft) {
 /**
  * Drops branch references the restored steps no longer have a branch for.
  *
- * Steps 3 to 9 point at branches by identifier, but step 2 is not saved: a
- * branch the owner added themselves is handed a fresh identifier each load, so
- * a saved department could otherwise come back pointing at a branch that is no
- * longer there.
+ * Steps 3 to 9 point at branches by identifier. Step 2 is saved alongside
+ * them, so the two normally agree; this is the safety net for when they do
+ * not, such as a branch the owner removed after assigning work to it.
  */
 export function withKnownBranches(
   saved: SavedDraftSections,
