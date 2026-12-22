@@ -806,7 +806,7 @@ function RegisterOrganizationForm({
                   <SelectField
                     id={fieldIdentifier("type")}
                     label="Facility type"
-                    placeholder="Private hospital"
+                    placeholder="Choose the type of facility"
                     options={REGISTRATION_ORGANIZATION_TYPE_OPTIONS}
                     value={organizationType}
                     required
@@ -918,7 +918,9 @@ function RegisterOrganizationForm({
                     id={fieldIdentifier("stateCode")}
                     label="State"
                     placeholder={
-                      statesQuery.isPending ? "Loading states…" : "Lagos"
+                      statesQuery.isPending
+                        ? "Loading states…"
+                        : "Choose the state"
                     }
                     options={(statesQuery.data ?? []).map((state) => ({
                       value: state.code,
@@ -948,7 +950,7 @@ function RegisterOrganizationForm({
                         ? "Choose a state first"
                         : localGovernmentAreasQuery.isPending
                           ? "Loading…"
-                          : "Ibekon"
+                          : "Choose the LGA"
                     }
                     options={(localGovernmentAreasQuery.data ?? []).map(
                       (areaName) => ({ value: areaName, label: areaName })
@@ -1075,7 +1077,7 @@ function RegisterOrganizationForm({
                     value={billingCycle}
                     onValueChange={setBillingCycle}
                     options={BILLING_CYCLE_OPTIONS}
-                    placeholder="Monthly"
+                    placeholder="Choose the billing cycle"
                   />
                   <TextField
                     id={`${REGISTRATION_FIELD_IDENTIFIER_PREFIX}-discount`}
@@ -1382,7 +1384,7 @@ function BranchLgaSelect({
           ? "Choose a state first"
           : lgaQuery.isPending
             ? "Loading…"
-            : "Mushin"
+            : "Choose the LGA"
       }
       options={(lgaQuery.data ?? []).map((areaName) => ({
         value: areaName,
@@ -1495,7 +1497,7 @@ function BranchesPanel({
                 <SelectField
                   id={`reg-branch-type-${branch.identifier}`}
                   label="Facility type"
-                  placeholder="Private hospital"
+                  placeholder="Choose the type of facility"
                   required
                   options={organizationTypeOptions}
                   value={branch.facilityType}
@@ -1550,7 +1552,7 @@ function BranchesPanel({
                 id={`reg-branch-state-${branch.identifier}`}
                 label="State"
                 placeholder={
-                  statesQuery.isPending ? "Loading states…" : "Lagos"
+                  statesQuery.isPending ? "Loading states…" : "Choose the state"
                 }
                 options={(statesQuery.data ?? []).map((state) => ({
                   value: state.code,
