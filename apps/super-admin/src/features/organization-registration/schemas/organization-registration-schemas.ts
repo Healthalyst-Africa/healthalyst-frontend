@@ -35,6 +35,17 @@ function emailAddress(label: string) {
     .pipe(schemaLibrary.email("Enter an email address like name@example.com."));
 }
 
+/** An email address the staff member may leave out, as a branch's may be. */
+const optionalEmailAddress = schemaLibrary
+  .string()
+  .trim()
+  .max(limits.emailAddress, "Use 254 characters or fewer.")
+  .refine(
+    (value) => value === "" || schemaLibrary.email().safeParse(value).success,
+    "Enter an email address like name@example.com."
+  )
+  .transform((value) => value || undefined);
+
 const requiredPhoneNumber = schemaLibrary
   .string()
   .trim()
@@ -66,6 +77,21 @@ const optionalPhoneNumber = schemaLibrary
   )
   .transform((value) => value || undefined);
 
+/**
+ * A branch as the Branches step captures it. Only the name is required: the
+ * rest is what the staff member happened to know. The facility licence number
+ * is not here because a branch does not carry one.
+ */
+const registrationBranchSchema = schemaLibrary.object({
+  name: requiredText("branch name", limits.organizationName),
+  type: schemaLibrary.enum(REGISTRATION_ORGANIZATION_TYPES).optional(),
+  addressLine: optionalText(limits.addressLine),
+  stateCode: optionalText(limits.city),
+  lga: optionalText(limits.localGovernmentArea),
+  email: optionalEmailAddress,
+  phone: optionalPhoneNumber,
+});
+
 /** What a staff member enters to register an organisation. */
 export const organizationRegistrationFormSchema = schemaLibrary.object({
   legalName: requiredText("registered name", limits.organizationName),
@@ -88,6 +114,20 @@ export const organizationRegistrationFormSchema = schemaLibrary.object({
   city: optionalText(limits.city),
   stateCode: schemaLibrary.string().min(1, "Choose the state."),
   lga: optionalText(limits.localGovernmentArea),
+  /**
+   * The Branches step. Left out, the API creates one "Head office" branch at
+   * the organisation's address; sent, these replace it.
+   */
+  branches: schemaLibrary
+    .array(registrationBranchSchema)
+    .max(limits.branchesMaximum, "Add up to 50 branches.")
+    .refine(
+      (branches) =>
+        new Set(branches.map((branch) => branch.name.toLowerCase())).size ===
+        branches.length,
+      "Give each branch a different name."
+    )
+    .optional(),
   products: schemaLibrary
     .array(schemaLibrary.enum(REGISTRATION_PRODUCT_CODES))
     .min(limits.productsMinimum, "Choose at least one product.")
@@ -143,6 +183,9 @@ export function toCreateOrganizationRequest(
         ? { facilityLicenceNo: details.facilityLicenceNo }
         : {}),
     },
+    ...(details.branches && details.branches.length > 0
+      ? { branches: details.branches }
+      : {}),
     products: details.products,
     owner: {
       firstName: details.ownerFirstName,

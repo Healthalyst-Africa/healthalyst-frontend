@@ -35,6 +35,7 @@ export const ORGANIZATION_REGISTRATION_LIMITS = {
   ownerNamePart: 100,
   productsMinimum: 1,
   productsMaximum: 3,
+  branchesMaximum: 50,
   noteMaximumLength: 2000,
   reasonMinimumLength: 5,
   reasonMaximumLength: 2000,

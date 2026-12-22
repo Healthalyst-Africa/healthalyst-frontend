@@ -103,6 +103,25 @@ function createEmptyBranch(isMain: boolean): RegistrationBranch {
   };
 }
 
+/**
+ * The Branches step as the API takes it, dropping the blank rows the step
+ * starts with. A branch carries no licence number, so that field stays in the
+ * form for the staff member's own reference.
+ */
+function toRegistrationBranches(branches: RegistrationBranch[]) {
+  return branches
+    .filter((branch) => branch.facilityName.trim() !== "")
+    .map((branch) => ({
+      name: branch.facilityName,
+      ...(branch.facilityType ? { type: branch.facilityType } : {}),
+      addressLine: branch.address,
+      stateCode: branch.stateCode,
+      lga: branch.lga,
+      email: branch.email,
+      phone: branch.phone,
+    }));
+}
+
 const BILLING_CYCLE_OPTIONS = [
   { value: "MONTHLY", label: "Monthly" },
   { value: "QUARTERLY", label: "Quarterly" },
@@ -628,6 +647,7 @@ function RegisterOrganizationForm({
       city,
       stateCode,
       lga: localGovernmentArea,
+      branches: toRegistrationBranches(branches),
       products,
       ownerFirstName: formValues.ownerFirstName,
       ownerLastName: formValues.ownerLastName,
