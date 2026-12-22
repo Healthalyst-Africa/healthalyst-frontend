@@ -56,7 +56,6 @@ import {
   useReferenceStatesQuery,
 } from "~/features/organization-registration/hooks/use-organization-registration";
 import {
-  createdOrganizationSchema,
   organizationRegistrationFormSchema,
   type CreatedOrganization,
 } from "~/features/organization-registration/schemas/organization-registration-schemas";
@@ -227,42 +226,8 @@ const EMPTY_CHECKLIST: Record<ChecklistName, boolean> = {
 };
 
 const FORM_IDENTIFIER = `${REGISTRATION_FIELD_IDENTIFIER_PREFIX}-form`;
-const DRAFT_STORAGE_KEY = "organization-registration-draft";
+/** Holds the registered organisation's identifier, and nothing else. */
 const CREATED_ORGANIZATION_KEY = "organization-registration-result";
-
-type RegistrationFormDraft = {
-  legalName: string;
-  tradingName: string;
-  cacNumber: string;
-  facilityLicenceNo: string;
-  email: string;
-  phone: string;
-  addressLine: string;
-  city: string;
-  ownerFirstName: string;
-  ownerLastName: string;
-  ownerEmail: string;
-  ownerPhone: string;
-  note: string;
-  organizationType: string;
-  stateCode: string;
-  localGovernmentArea: string;
-  branches: RegistrationBranch[];
-  products: ProductCode[];
-  billingCycle: string;
-  discountPercent: string;
-  subscriptionStartDate: string;
-  subscriptionEndDate: string;
-  checklist: Record<ChecklistName, boolean>;
-};
-
-function clearRegistrationDraft() {
-  try {
-    localStorage.removeItem(DRAFT_STORAGE_KEY);
-  } catch {
-    // localStorage unavailable — ignore
-  }
-}
 
 function fieldIdentifier(fieldName: RegistrationFieldName): string {
   if (fieldName === "products") {
@@ -318,7 +283,6 @@ function RegisterOrganizationForm({
 }) {
   const formRouter = useRouter();
   const formReference = useRef<HTMLFormElement>(null);
-  const isInitialSaveRun = useRef(true);
   const createMutation = useCreateOrganizationMutation(staffIdentity);
   const stepUpProtection = useStepUpProtection();
 
@@ -360,11 +324,22 @@ function RegisterOrganizationForm({
   const [createdOrganization, setCreatedOrganizationState] =
     useState<CreatedOrganization | null>(null);
 
+  const [restoredOrganizationId, setRestoredOrganizationId] = useState<
+    string | null
+  >(null);
+
+  /**
+   * Remembers that the registration succeeded, by identifier alone. The
+   * organisation's details and its owner's name, email and phone stay in
+   * memory: `AGENTS.md` allows device storage only through the planned
+   * offline package, encrypted and wiped on sign-out.
+   */
   const setCreatedOrganization = (value: CreatedOrganization | null) => {
     setCreatedOrganizationState(value);
+    setRestoredOrganizationId(value ? value.id : null);
     try {
       if (value) {
-        localStorage.setItem(CREATED_ORGANIZATION_KEY, JSON.stringify(value));
+        localStorage.setItem(CREATED_ORGANIZATION_KEY, value.id);
       } else {
         localStorage.removeItem(CREATED_ORGANIZATION_KEY);
       }
@@ -373,121 +348,17 @@ function RegisterOrganizationForm({
     }
   };
 
-  // Restore draft and success result on first mount so a refresh does not lose state.
+  // Restore the success result on first mount so a refresh does not lose it.
+  // Only the organisation's identifier is kept, so nothing about the
+  // organisation or its owner is written to the device.
   useEffect(() => {
     try {
-      const storedResult = localStorage.getItem(CREATED_ORGANIZATION_KEY);
-      if (storedResult) {
-        const parsed = createdOrganizationSchema.safeParse(
-          JSON.parse(storedResult)
-        );
-        if (parsed.success) {
-          setCreatedOrganization(parsed.data);
-          return;
-        }
-      }
-    } catch {
-      // corrupted result — ignore
-    }
-    try {
-      const stored = localStorage.getItem(DRAFT_STORAGE_KEY);
-      if (!stored) return;
-      const draft = JSON.parse(stored) as Partial<RegistrationFormDraft>;
-      if (draft.legalName) setLegalName(draft.legalName);
-      if (draft.tradingName) setTradingName(draft.tradingName);
-      if (draft.cacNumber) setCacNumber(draft.cacNumber);
-      if (draft.facilityLicenceNo)
-        setFacilityLicenceNo(draft.facilityLicenceNo);
-      if (draft.email) setEmail(draft.email);
-      if (draft.phone) setPhone(draft.phone);
-      if (draft.addressLine) setAddressLine(draft.addressLine);
-      if (draft.city) setCity(draft.city);
-      if (draft.ownerFirstName) setOwnerFirstName(draft.ownerFirstName);
-      if (draft.ownerLastName) setOwnerLastName(draft.ownerLastName);
-      if (draft.ownerEmail) setOwnerEmail(draft.ownerEmail);
-      if (draft.ownerPhone) setOwnerPhone(draft.ownerPhone);
-      if (draft.note) setNote(draft.note);
-      if (draft.organizationType) setOrganizationType(draft.organizationType);
-      if (draft.stateCode) setStateCode(draft.stateCode);
-      if (draft.localGovernmentArea)
-        setLocalGovernmentArea(draft.localGovernmentArea);
-      if (draft.branches?.length) setBranches(draft.branches);
-      if (draft.products?.length) setProducts(draft.products);
-      if (draft.billingCycle) setBillingCycle(draft.billingCycle);
-      if (draft.discountPercent) setDiscountPercent(draft.discountPercent);
-      if (draft.subscriptionStartDate)
-        setSubscriptionStartDate(draft.subscriptionStartDate);
-      if (draft.subscriptionEndDate)
-        setSubscriptionEndDate(draft.subscriptionEndDate);
-      if (draft.checklist) setChecklist(draft.checklist);
-    } catch {
-      // corrupted draft — ignore and start fresh
-    }
-  }, []);
-
-  // Persist draft to localStorage whenever any field changes.
-  // Skip the first run so the restore effect above can populate state before we save;
-  // otherwise the initial empty state overwrites the saved draft on every mount.
-  useEffect(() => {
-    if (isInitialSaveRun.current) {
-      isInitialSaveRun.current = false;
-      return;
-    }
-    try {
-      const draft: RegistrationFormDraft = {
-        legalName,
-        tradingName,
-        cacNumber,
-        facilityLicenceNo,
-        email,
-        phone,
-        addressLine,
-        city,
-        ownerFirstName,
-        ownerLastName,
-        ownerEmail,
-        ownerPhone,
-        note,
-        organizationType,
-        stateCode,
-        localGovernmentArea,
-        branches,
-        products,
-        billingCycle,
-        discountPercent,
-        subscriptionStartDate,
-        subscriptionEndDate,
-        checklist,
-      };
-      localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
+      const storedIdentifier = localStorage.getItem(CREATED_ORGANIZATION_KEY);
+      if (storedIdentifier) setRestoredOrganizationId(storedIdentifier);
     } catch {
       // localStorage unavailable — ignore
     }
-  }, [
-    legalName,
-    tradingName,
-    cacNumber,
-    facilityLicenceNo,
-    email,
-    phone,
-    addressLine,
-    ownerFirstName,
-    ownerLastName,
-    ownerEmail,
-    ownerPhone,
-    note,
-    organizationType,
-    stateCode,
-    localGovernmentArea,
-    city,
-    branches,
-    products,
-    billingCycle,
-    discountPercent,
-    subscriptionStartDate,
-    subscriptionEndDate,
-    checklist,
-  ]);
+  }, []);
 
   const statesQuery = useReferenceStatesQuery(true);
   const localGovernmentAreasQuery = useLocalGovernmentAreasQuery(stateCode);
@@ -583,7 +454,6 @@ function RegisterOrganizationForm({
   }
 
   function startAnotherRegistration() {
-    clearRegistrationDraft();
     setCreatedOrganization(null);
     setCompletedSteps(new Set());
     setCurrentStep("organisation");
@@ -673,7 +543,6 @@ function RegisterOrganizationForm({
       run: async () => {
         try {
           setCreatedOrganization(await createMutation.mutateAsync(details));
-          clearRegistrationDraft();
         } catch (error) {
           if (error instanceof PlatformApiError) {
             const errors: Partial<Record<RegistrationFieldName, string>> = {};
@@ -1320,7 +1189,7 @@ function RegisterOrganizationForm({
       </OnboardingLayout>
 
       <FeedbackDialog
-        open={createdOrganization !== null}
+        open={createdOrganization !== null || restoredOrganizationId !== null}
         onOpenChange={(isOpen) => {
           if (!isOpen) startAnotherRegistration();
         }}
@@ -1338,16 +1207,26 @@ function RegisterOrganizationForm({
               policies, then sign in to finish setting up the organisation. You
               can resend the invitation from the organisation&rsquo;s page.
             </>
-          ) : null
+          ) : (
+            // After a refresh only the identifier is left, so the owner is not
+            // named here: their details were never written to the device.
+            <>
+              We emailed the owner. The link works for 7 days. They set a
+              password, accept the policies, then sign in to finish setting up
+              the organisation. Open the organisation&rsquo;s page to see who
+              was invited, or to send the invitation again.
+            </>
+          )
         }
         primaryAction={{
           label: "View organisation",
           onSelect: () => {
-            if (!createdOrganization) return;
-            clearRegistrationDraft();
+            const organizationId =
+              createdOrganization?.id ?? restoredOrganizationId;
+            if (!organizationId) return;
             setCreatedOrganization(null);
             formRouter.push(
-              `${APPLICATION_ROUTES.organizations}?organization=${createdOrganization.id}`
+              `${APPLICATION_ROUTES.organizations}?organization=${organizationId}`
             );
           },
         }}
