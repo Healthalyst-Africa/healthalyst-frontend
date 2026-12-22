@@ -19,8 +19,10 @@ import { useOrganizationSetupDraft } from "~/features/organization-setup/hooks/u
 import { useSetupStep } from "~/features/organization-setup/hooks/use-setup-step";
 import {
   createEmptyDraft,
+  createRegisteredDraft,
   createSampleDraft,
 } from "~/features/organization-setup/utilities/organization-setup-draft";
+import { useOrganizationApplicationQuery } from "~/features/organization-application/hooks/use-organization-application";
 import {
   useSetupProgressQuery,
   useMarkSetupStepMutation,
@@ -81,6 +83,12 @@ function OrganizationSetupWithDraft() {
   const userId = platformSession?.user.id ?? "";
 
   const setupProgressQuery = useSetupProgressQuery({ organizationId, userId });
+  // Registration already captured the organisation's details; step one opens
+  // with them rather than asking the owner to type them again.
+  const applicationQuery = useOrganizationApplicationQuery({
+    organizationId,
+    userId,
+  });
   const { mutate: markStep } = useMarkSetupStepMutation({
     organizationId: organizationId ?? "",
     userId,
@@ -104,7 +112,10 @@ function OrganizationSetupWithDraft() {
     return <BrandLoader markSource={BRAND_MARK_SOURCE} label="Opening setup" />;
   }
 
-  if (organizationId !== null && setupProgressQuery.isPending) {
+  if (
+    organizationId !== null &&
+    (setupProgressQuery.isPending || applicationQuery.isPending)
+  ) {
     return <BrandLoader markSource={BRAND_MARK_SOURCE} label="Opening setup" />;
   }
 
@@ -114,7 +125,12 @@ function OrganizationSetupWithDraft() {
 
   function createInitialDraft() {
     if (isSample) return createSampleDraft();
-    return { ...createEmptyDraft(), completedSteps };
+    const registeredProfile = applicationQuery.data?.profile;
+    const draft =
+      registeredProfile && platformSession
+        ? createRegisteredDraft(registeredProfile, platformSession.user)
+        : createEmptyDraft();
+    return { ...draft, completedSteps };
   }
 
   function handleStepComplete(step: OrganizationSetupStepIdentifier) {

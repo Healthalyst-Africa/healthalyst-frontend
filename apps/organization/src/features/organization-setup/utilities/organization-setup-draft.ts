@@ -149,7 +149,7 @@ function createStandardRoles(): RoleValues[] {
   }));
 }
 
-/** A new setup: what registration already knows would be filled in here. */
+/** A setup with every field blank. */
 export function createEmptyDraft(): OrganizationSetupDraft {
   return {
     organisation: {
@@ -187,6 +187,60 @@ export function createEmptyDraft(): OrganizationSetupDraft {
     insurers: [createEmptyInsurer()],
     partners: [createEmptyPartner()],
     completedSteps: [],
+  };
+}
+
+/** The organisation details Okrena Health captured when it registered it. */
+export type RegisteredOrganisation = {
+  legalName: string;
+  tradingName: string;
+  type: string | null;
+  cacNumber: string | null;
+  facilityLicenceNo: string | null;
+  email: string | null;
+  phone: string | null;
+  addressLine: string | null;
+  stateCode: string | null;
+  lga: string | null;
+};
+
+/** The signed-in owner, who accepted the invitation Okrena Health sent. */
+export type RegisteredOwner = {
+  firstName: string;
+  lastName: string;
+  email: string | null;
+  phone?: string | null;
+};
+
+/**
+ * A setup that opens with what registration already captured, so the owner
+ * reviews those details instead of typing them again. Operating days and
+ * hours stay blank: registration does not collect them.
+ */
+export function createRegisteredDraft(
+  organisation: RegisteredOrganisation,
+  owner: RegisteredOwner
+): OrganizationSetupDraft {
+  const draft = createEmptyDraft();
+  return {
+    ...draft,
+    organisation: {
+      ...draft.organisation,
+      legalName: organisation.legalName,
+      tradingName: organisation.tradingName,
+      facilityType: organisation.type ?? "",
+      cacNumber: organisation.cacNumber ?? "",
+      facilityLicenceNumber: organisation.facilityLicenceNo ?? "",
+      email: organisation.email ?? "",
+      phone: organisation.phone ?? "",
+      address: organisation.addressLine ?? "",
+      stateCode: organisation.stateCode ?? "",
+      localGovernmentArea: organisation.lga ?? "",
+      ownerFirstName: owner.firstName,
+      ownerLastName: owner.lastName,
+      ownerEmail: owner.email ?? "",
+      ownerPhone: owner.phone ?? "",
+    },
   };
 }
 
