@@ -22,6 +22,7 @@ import {
   createRegisteredDraft,
   createSampleDraft,
 } from "~/features/organization-setup/utilities/organization-setup-draft";
+import { setupDraftStorageKey } from "~/features/organization-setup/utilities/organization-setup-draft-storage";
 import {
   usePlatformBranchesQuery,
   usePlatformOrganizationQuery,
@@ -152,6 +153,12 @@ function OrganizationSetupWithDraft() {
   return (
     <OrganizationSetupDraftProvider
       createInitialDraft={createInitialDraft}
+      // The sample walkthrough is nobody's real work, so it is not kept.
+      storageKey={
+        isSample || !organizationId
+          ? undefined
+          : setupDraftStorageKey(organizationId)
+      }
       onStepComplete={handleStepComplete}
     >
       <OrganizationSetupWorkspace />
