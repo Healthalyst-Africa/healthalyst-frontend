@@ -7,6 +7,7 @@ export const ORGANIZATION_APP_ROUTES = {
   signIn: "/sign-in",
   forgotPassword: "/forgot-password",
   application: "/onboarding",
+  organizationSetup: "/onboarding/setup",
   accountSecurity: "/account/security",
   organizationSettings: "/settings",
   team: "/team",

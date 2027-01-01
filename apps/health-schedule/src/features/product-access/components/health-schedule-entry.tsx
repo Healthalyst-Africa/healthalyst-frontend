@@ -10,6 +10,8 @@ import {
   StatusPageLayout,
 } from "~/features/product-access/components/product-access-notice";
 import { HealthScheduleWorkspace } from "~/features/product-access/components/health-schedule-workspace";
+import { OrganizationSetupWelcome } from "~/features/product-access/components/organization-setup-welcome";
+import { useOrganizationSetupProgressQuery } from "~/features/product-access/hooks/use-organization-setup-progress";
 import { resolveProductAccess } from "~/features/product-access/utilities/resolve-product-access";
 import { usePlatformSession } from "~/infrastructure/auth/platform-session-provider";
 
@@ -29,6 +31,13 @@ export function HealthScheduleEntry({
 }) {
   const { platformSession, isRestoring, restoreError, restoreSession } =
     usePlatformSession();
+  const productAccess = platformSession
+    ? resolveProductAccess(platformSession)
+    : null;
+  const isApproved = productAccess?.status === "ready";
+  const setupProgressQuery = useOrganizationSetupProgressQuery({
+    organizationId: isApproved ? productAccess.organization.id : "",
+  });
 
   if (isRestoring) {
     return (
@@ -57,11 +66,32 @@ export function HealthScheduleEntry({
     );
   }
 
-  if (!platformSession) return signedOutView;
+  if (!platformSession || !productAccess) return signedOutView;
 
-  const productAccess = resolveProductAccess(platformSession);
   if (productAccess.status !== "ready") {
     return <ProductAccessNotice productAccess={productAccess} />;
+  }
+
+  if (setupProgressQuery.isPending) {
+    return (
+      <BrandLoader
+        markSource={BRAND_MARK_SOURCE}
+        label="Checking your organisation's setup"
+      />
+    );
+  }
+
+  // An approved organisation whose setup is unfinished has no branch,
+  // department, service or member for the workspace to show, so it is met by
+  // the welcome instead. A failed check opens the workspace rather than
+  // locking the organisation out of its own product; the API refuses
+  // anything it may not do.
+  if (!setupProgressQuery.isError && !setupProgressQuery.data?.completedAt) {
+    return (
+      <OrganizationSetupWelcome
+        organizationName={productAccess.organization.name}
+      />
+    );
   }
 
   return (
