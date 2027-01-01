@@ -14,7 +14,15 @@ import { cn } from "@okrenahealth/ui/lib/utilities";
 import type { AccessLevel } from "@okrenahealth/ui/types/access-level";
 import type { StatusTone } from "@okrenahealth/ui/types/status-tone";
 
-type AccessLevelMatrixColumn = { key: string; label: string };
+type AccessLevelMatrixColumn = {
+  key: string;
+  label: string;
+  /**
+   * A column nobody may change, such as a role the server keeps as a
+   * template. Its marks are shown plainly rather than as controls.
+   */
+  readOnly?: boolean;
+};
 
 type AccessLevelMatrixGroup = {
   key: string;
@@ -90,7 +98,7 @@ export function AccessLevelMatrix({
               <TableRow className="hover:bg-transparent">
                 <TableHead
                   scope="col"
-                  className="h-12 min-w-48 px-5 text-xs font-normal text-muted-foreground"
+                  className="sticky left-0 z-20 h-12 w-72 min-w-72 bg-muted/50 px-5 text-xs font-normal text-muted-foreground"
                 >
                   {rowHeading}
                 </TableHead>
@@ -112,7 +120,7 @@ export function AccessLevelMatrix({
                     <TableHead
                       scope="colgroup"
                       colSpan={columns.length + 1}
-                      className="h-11 bg-background px-5 text-sm font-semibold text-foreground"
+                      className="sticky left-0 z-20 h-11 bg-background px-5 text-sm font-semibold text-foreground"
                     >
                       {group.label}
                     </TableHead>
@@ -121,7 +129,7 @@ export function AccessLevelMatrix({
                     <TableRow key={row.key} className="hover:bg-muted/25">
                       <TableHead
                         scope="row"
-                        className="h-11 px-5 text-sm font-normal text-foreground"
+                        className="sticky left-0 z-10 w-72 min-w-72 whitespace-normal bg-card px-5 py-2 text-sm font-normal leading-snug text-foreground"
                       >
                         {row.label}
                       </TableHead>
@@ -131,22 +139,33 @@ export function AccessLevelMatrix({
                         return (
                           <TableCell key={column.key} className="px-2 py-1">
                             <div className="flex justify-center">
-                              <button
-                                type="button"
-                                disabled={disabled}
-                                aria-label={`${column.label}, ${row.label}: ${level.label}. Change to ${followingLevel.label}`}
-                                title={level.label}
-                                onClick={() =>
-                                  onLevelChange(
-                                    column.key,
-                                    row.key,
-                                    followingLevel.value
-                                  )
-                                }
-                                className="rounded-md p-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                              >
-                                <LevelMark level={level} />
-                              </button>
+                              {column.readOnly ? (
+                                <span
+                                  className="p-1.5"
+                                  title={level.label}
+                                  aria-label={`${column.label}, ${row.label}: ${level.label}`}
+                                  role="img"
+                                >
+                                  <LevelMark level={level} />
+                                </span>
+                              ) : (
+                                <button
+                                  type="button"
+                                  disabled={disabled}
+                                  aria-label={`${column.label}, ${row.label}: ${level.label}. Change to ${followingLevel.label}`}
+                                  title={level.label}
+                                  onClick={() =>
+                                    onLevelChange(
+                                      column.key,
+                                      row.key,
+                                      followingLevel.value
+                                    )
+                                  }
+                                  className="rounded-md p-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                                >
+                                  <LevelMark level={level} />
+                                </button>
+                              )}
                             </div>
                           </TableCell>
                         );

@@ -1,9 +1,5 @@
 import type { z } from "zod";
-import {
-  STANDARD_DEPARTMENTS,
-  STANDARD_ROLES,
-  createNoAccess,
-} from "~/features/organization-setup/config/organization-setup-options";
+import { STANDARD_DEPARTMENTS } from "~/features/organization-setup/config/organization-setup-options";
 import type { OrganizationSetupStepIdentifier } from "~/features/organization-setup/config/organization-setup-steps";
 import type {
   BranchValues,
@@ -12,7 +8,6 @@ import type {
   OrganisationStepValues,
   PartnerValues,
   RegistrationNumberValues,
-  RoleValues,
   ServiceValues,
   StaffMemberValues,
   WardValues,
@@ -25,7 +20,6 @@ export type OrganizationSetupDraft = {
   departments: DepartmentValues[];
   wards: WardValues[];
   services: ServiceValues[];
-  roles: RoleValues[];
   staff: StaffMemberValues[];
   registrationNumber: RegistrationNumberValues;
   insurers: InsurerValues[];
@@ -114,19 +108,6 @@ export function createEmptyPartner(): PartnerValues {
   };
 }
 
-export function createCustomRole(
-  name: string,
-  description: string
-): RoleValues {
-  return {
-    identifier: createIdentifier(),
-    name,
-    description,
-    isStandard: false,
-    access: createNoAccess(),
-  };
-}
-
 function createStandardDepartments(): DepartmentValues[] {
   return STANDARD_DEPARTMENTS.map((department) => ({
     identifier: department.identifier,
@@ -136,16 +117,6 @@ function createStandardDepartments(): DepartmentValues[] {
     selected: false,
     delivery: "",
     branchIdentifiers: [],
-  }));
-}
-
-function createStandardRoles(): RoleValues[] {
-  return STANDARD_ROLES.map((role) => ({
-    identifier: role.identifier,
-    name: role.name,
-    description: "",
-    isStandard: true,
-    access: { ...role.access },
   }));
 }
 
@@ -175,7 +146,6 @@ export function createEmptyDraft(): OrganizationSetupDraft {
     departments: createStandardDepartments(),
     wards: [createEmptyWard()],
     services: [createEmptyService()],
-    roles: createStandardRoles(),
     staff: [createEmptyStaffMember()],
     registrationNumber: {
       organizationPrefix: "",

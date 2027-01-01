@@ -100,7 +100,6 @@ describe("saveDraft", () => {
       "departments",
       "wards",
       "services",
-      "roles",
       "staff",
       "registrationNumber",
       "insurers",
