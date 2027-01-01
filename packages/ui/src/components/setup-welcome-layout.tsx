@@ -8,7 +8,8 @@ import { cn } from "@okrenahealth/ui/lib/utilities";
  *
  * Measured from the Figma welcome frame, 1440px wide: a 101px header above a
  * 500px panel padded by 56px, with the content filling the remaining 940px
- * and padded by 60px on each side. Below the large breakpoint the panel sits
+ * and padded by 60px on each side. The panel sits inset and rounded rather
+ * than bleeding to the edges, which the frame draws flush. Below the large breakpoint the panel sits
  * above the content and loses its fixed height, so a narrow screen scrolls
  * through both in turn.
  */
@@ -69,7 +70,7 @@ export function SetupWelcomeLayout({
         <aside
           aria-label={panelLabel}
           className={cn(
-            "relative isolate flex flex-col justify-between gap-12 overflow-hidden p-8 sm:p-14 lg:sticky lg:top-0 lg:order-first lg:h-[51.75rem] lg:w-[31.25rem] lg:shrink-0",
+            "relative isolate m-4 flex flex-col justify-between gap-12 overflow-hidden rounded-card-large p-8 sm:m-6 sm:p-14 lg:sticky lg:top-6 lg:order-first lg:h-[51.75rem] lg:w-[31.25rem] lg:shrink-0",
             panelClassName
           )}
         >
