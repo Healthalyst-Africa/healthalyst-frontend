@@ -16,6 +16,8 @@ import {
   createEmptyStaffMember,
   fieldIdentifier,
 } from "~/features/organization-setup/utilities/organization-setup-draft";
+import { usePlatformSession } from "~/infrastructure/auth/platform-session-provider";
+import { useTeamRolesQuery } from "~/features/team-management/hooks/use-team-roles";
 import { SetupEntryCard } from "~/features/organization-setup/components/setup-entry-card";
 import { SetupStepForm } from "~/features/organization-setup/components/setup-step-form";
 
@@ -24,6 +26,12 @@ export function StaffStep() {
   const staff = draft.staff;
   const { fieldErrors, validate, clearError } =
     useStepValidation(staffStepSchema);
+  const { platformSession } = usePlatformSession();
+  const scope = {
+    organizationId: platformSession?.activeContext.organizationId ?? "",
+    userId: platformSession?.user.id ?? "",
+  };
+  const rolesQuery = useTeamRolesQuery(scope, scope.organizationId !== "");
 
   const departmentOptions = draft.departments
     .filter((department) => department.selected)
@@ -31,8 +39,10 @@ export function StaffStep() {
       value: department.identifier,
       label: department.name,
     }));
-  const roleOptions = draft.roles.map((role) => ({
-    value: role.identifier,
+  // Roles belong to the platform, not to this draft: the same list the
+  // roles step shows, so a member is given a role that actually exists.
+  const roleOptions = (rolesQuery.data ?? []).map((role) => ({
+    value: role.id,
     label: role.name,
   }));
   const branchOptions = draft.branches.map((branch, index) => ({

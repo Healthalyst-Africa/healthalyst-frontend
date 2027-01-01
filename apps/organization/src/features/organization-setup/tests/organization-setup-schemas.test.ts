@@ -5,7 +5,6 @@ import {
   organisationStepSchema,
   partnersStepSchema,
   registrationNumberStepSchema,
-  rolesStepSchema,
   servicesStepSchema,
   staffStepSchema,
   wardsStepSchema,
@@ -47,9 +46,6 @@ describe("organisation setup schemas", () => {
     expect(
       servicesStepSchema.safeParse({ services: sample.services }).success
     ).toBe(true);
-    expect(rolesStepSchema.safeParse({ roles: sample.roles }).success).toBe(
-      true
-    );
     expect(staffStepSchema.safeParse({ staff: sample.staff }).success).toBe(
       true
     );
