@@ -1,62 +1,46 @@
 "use client";
 
-import { useEffect } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
-  AccountSecurityIcon,
   CompletedStepIcon,
   ContinueIcon,
   HealthScheduleIcon,
-  SignOutIcon,
   TimeNeededIcon,
 } from "@okrenahealth/icons";
-import { AccountMenu } from "@okrenahealth/ui/components/account-menu";
 import { ActionLink } from "@okrenahealth/ui/components/action-link";
-import { BrandMark } from "@okrenahealth/ui/components/brand-mark";
 import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
 import { PreparationCardGrid } from "@okrenahealth/ui/components/preparation-card-grid";
 import { SetupWelcomeLayout } from "@okrenahealth/ui/components/setup-welcome-layout";
 import { RadiantArcsGradient } from "@okrenahealth/ui/illustrations/radiant-arcs-gradient";
+import OkrenaHealthBrand from "~/components/ui/okrena-health-brand";
 import {
   HERO_ARCS_STOPS,
   SETUP_PANEL_ARCS_CENTRE_BELOW_BOTTOM,
 } from "~/config/hero-arcs";
 import {
-  BRAND_HOME_LABEL,
-  BRAND_LOGO_SOURCE,
-  BRAND_NAME,
-} from "~/config/brand";
-import { ORGANIZATION_ROUTES } from "~/config/routes";
-import {
   SETUP_WELCOME_ASSURANCES,
   SETUP_WELCOME_DURATION,
   SETUP_WELCOME_PREPARATION,
   SETUP_WELCOME_PRODUCT,
-} from "~/features/organization-setup/config/setup-welcome";
-import { useSignOutMutation } from "~/features/authentication/hooks/use-sign-in";
-import { usePlatformSession } from "~/infrastructure/auth/platform-session-provider";
+} from "~/features/product-access/config/organization-setup-welcome";
+import { SignOutControl } from "~/features/product-access/components/product-access-notice";
+import { getOrganizationAppLinks } from "~/features/organization-access/services/organization-app-links";
 
 /**
- * What an approved organisation's owner meets before the nine-step wizard:
- * how long setup takes, what the wizard will ask for, and the way into it.
+ * HealthSchedule's front door for an approved organisation that has not been
+ * set up yet: how long the hub's wizard takes, what it will ask for, and the
+ * way into it.
+ *
+ * HealthSchedule greets and explains; the organisation hub does the
+ * configuring, so the only action here leaves for the hub. Until setup
+ * finishes there is no branch, department, service or member for the
+ * workspace to show.
  */
-export function SetupWelcomePage() {
-  const router = useRouter();
-  const { platformSession, isRestoring } = usePlatformSession();
-  const signOutMutation = useSignOutMutation();
-  const user = platformSession?.user;
-
-  // Nobody reaches setup without signing in, and this page sits at a plain
-  // enough address to be typed in, so it sends a signed-out visitor home the
-  // way the wizard itself does.
-  useEffect(() => {
-    if (!isRestoring && !platformSession) {
-      router.replace(ORGANIZATION_ROUTES.home);
-    }
-  }, [isRestoring, platformSession, router]);
-
-  if (isRestoring || !platformSession) return null;
+export function OrganizationSetupWelcome({
+  organizationName,
+}: {
+  organizationName: string;
+}) {
+  const organizationAppLinks = getOrganizationAppLinks();
 
   return (
     <SetupWelcomeLayout
@@ -70,47 +54,8 @@ export function SetupWelcomePage() {
           scale="longerSide"
         />
       }
-      brand={
-        <Link
-          href={ORGANIZATION_ROUTES.onboarding}
-          className="flex items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          aria-label={BRAND_HOME_LABEL}
-        >
-          <BrandMark
-            source={BRAND_LOGO_SOURCE}
-            name={BRAND_NAME}
-            size="small"
-          />
-        </Link>
-      }
-      actions={
-        user ? (
-          <AccountMenu
-            fullName={`${user.firstName} ${user.lastName}`}
-            emailAddress={user.email ?? ""}
-            error={signOutMutation.error?.message}
-            actions={[
-              {
-                label: "Account",
-                icon: <AccountSecurityIcon aria-hidden="true" />,
-                onSelect: () =>
-                  router.push(ORGANIZATION_ROUTES.accountSecurity),
-              },
-              {
-                label: "Sign out",
-                pendingLabel: "Signing out\u2026",
-                isPending: signOutMutation.isPending,
-                icon: <SignOutIcon aria-hidden="true" />,
-                tone: "destructive",
-                onSelect: () =>
-                  signOutMutation.mutate(undefined, {
-                    onSuccess: () => router.push(ORGANIZATION_ROUTES.signIn),
-                  }),
-              },
-            ]}
-          />
-        ) : undefined
-      }
+      brand={<OkrenaHealthBrand />}
+      actions={<SignOutControl />}
       panel={<SetupWelcomePanel />}
     >
       <div className="flex max-w-[51.25rem] flex-col gap-8">
@@ -119,9 +64,9 @@ export function SetupWelcomePage() {
             Welcome to {SETUP_WELCOME_PRODUCT.name}!
           </h1>
           <p className="text-base leading-[1.6] text-muted-foreground">
-            We&rsquo;ve already taken care of part of your organization setup.
-            Review the information provided and customize the remaining details
-            to suit your facility.
+            We&rsquo;ve already taken care of part of {organizationName}&rsquo;s
+            setup. Review the information provided and customize the remaining
+            details to suit your facility.
           </p>
         </div>
 
@@ -161,16 +106,32 @@ export function SetupWelcomePage() {
         </section>
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <ActionLink
-            href={ORGANIZATION_ROUTES.organizationSetup}
-            linkComponent={Link}
-            // The design sets this call to action taller than the standard
-            // button, at 48px with 28px of breathing room either side.
-            className="h-12 px-7"
-            trailingIcon={<ContinueIcon />}
-          >
-            Begin organization setup
-          </ActionLink>
+          {organizationAppLinks ? (
+            <ActionLink
+              href={organizationAppLinks.organizationSetup}
+              // Setup belongs to the hub, a separate application, so it
+              // opens alongside HealthSchedule rather than replacing it.
+              target="_blank"
+              rel="noopener"
+              className="h-12 px-7"
+              trailingIcon={<ContinueIcon />}
+            >
+              Begin organization setup
+              <span className="sr-only"> (opens in a new window)</span>
+            </ActionLink>
+          ) : (
+            <NoticeBanner
+              tone="warning"
+              title="Setup cannot be opened from here"
+            >
+              <p>
+                The address of your Okrena Health organisation account is not
+                configured, so this page cannot link to it. Open your
+                organisation account and finish setting {organizationName} up
+                there.
+              </p>
+            </NoticeBanner>
+          )}
           <p className="text-sm text-muted-foreground">
             You can save your progress and continue later.
           </p>
