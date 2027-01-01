@@ -193,4 +193,5 @@ export {
   IconDiscount as WaiverIcon,
   IconCoins as CashPaymentIcon,
   IconCreditCard as CardPaymentIcon,
+  IconTableImport as ImportSheetIcon,
 } from "@tabler/icons-react";
