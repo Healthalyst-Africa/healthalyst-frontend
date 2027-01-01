@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { ACCESS_LEVELS } from "~/features/organization-setup/config/organization-setup-options";
 import type { OrganizationSetupDraft } from "~/features/organization-setup/utilities/organization-setup-draft";
 
 /**
@@ -27,8 +26,6 @@ const STORAGE_KEY_PREFIX = "organization-setup-draft";
 export function setupDraftStorageKey(organizationId: string) {
   return `${STORAGE_KEY_PREFIX}:${organizationId}`;
 }
-
-const accessLevelValues = ACCESS_LEVELS.map((level) => level.value);
 
 /**
  * The saved shape, checked loosely on the way back in. The step schemas
@@ -100,15 +97,6 @@ const savedDraftSchema = z.object({
       name: z.string(),
       departmentIdentifier: z.string(),
       price: z.string(),
-    })
-  ),
-  roles: z.array(
-    z.object({
-      identifier: z.string(),
-      name: z.string(),
-      description: z.string(),
-      isStandard: z.boolean(),
-      access: z.record(z.string(), z.enum(accessLevelValues)),
     })
   ),
   staff: z.array(
@@ -194,7 +182,6 @@ export function saveDraft(storageKey: string, draft: OrganizationSetupDraft) {
     departments: draft.departments,
     wards: draft.wards,
     services: draft.services,
-    roles: draft.roles,
     staff: draft.staff,
     registrationNumber: draft.registrationNumber,
     insurers: draft.insurers,
