@@ -13,7 +13,7 @@ export const ORGANIZATION_ROUTES = {
   /** Nine-step setup wizard shown to newly approved organisations. */
   organizationSetup: "/onboarding/setup",
   /** What the wizard asks for and how long it takes, shown before it starts. */
-  organizationSetupWelcome: "/onboarding/setup/welcome",
+  organizationSetupWelcome: "/welcome",
   products: "/products",
   accountSecurity: "/account/security",
   organizationSettings: "/settings",

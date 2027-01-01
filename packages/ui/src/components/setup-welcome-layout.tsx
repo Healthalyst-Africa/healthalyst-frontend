@@ -18,6 +18,7 @@ export function SetupWelcomeLayout({
   panel,
   panelLabel,
   panelClassName,
+  panelBackground,
   children,
 }: {
   /** The organisation's logo, usually linking home. */
@@ -30,6 +31,11 @@ export function SetupWelcomeLayout({
   panelLabel: string;
   /** The panel's own background, which the product supplies. */
   panelClassName?: string;
+  /**
+   * What sits behind the panel's content: the product's own artwork or
+   * photograph, positioned and layered by the product itself.
+   */
+  panelBackground?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -63,10 +69,11 @@ export function SetupWelcomeLayout({
         <aside
           aria-label={panelLabel}
           className={cn(
-            "relative isolate flex flex-col justify-between gap-12 overflow-hidden p-8 text-white sm:p-14 lg:sticky lg:top-0 lg:order-first lg:h-[51.75rem] lg:w-[31.25rem] lg:shrink-0",
+            "relative isolate flex flex-col justify-between gap-12 overflow-hidden p-8 sm:p-14 lg:sticky lg:top-0 lg:order-first lg:h-[51.75rem] lg:w-[31.25rem] lg:shrink-0",
             panelClassName
           )}
         >
+          {panelBackground}
           {panel}
         </aside>
       </div>

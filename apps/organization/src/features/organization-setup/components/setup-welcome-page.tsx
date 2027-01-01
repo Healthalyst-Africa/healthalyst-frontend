@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -16,6 +17,11 @@ import { BrandMark } from "@okrenahealth/ui/components/brand-mark";
 import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
 import { PreparationCardGrid } from "@okrenahealth/ui/components/preparation-card-grid";
 import { SetupWelcomeLayout } from "@okrenahealth/ui/components/setup-welcome-layout";
+import { RadiantArcsGradient } from "@okrenahealth/ui/illustrations/radiant-arcs-gradient";
+import {
+  HERO_ARCS_STOPS,
+  SETUP_PANEL_ARCS_CENTRE_BELOW_BOTTOM,
+} from "~/config/hero-arcs";
 import {
   BRAND_HOME_LABEL,
   BRAND_LOGO_SOURCE,
@@ -37,14 +43,33 @@ import { usePlatformSession } from "~/infrastructure/auth/platform-session-provi
  */
 export function SetupWelcomePage() {
   const router = useRouter();
-  const { platformSession } = usePlatformSession();
+  const { platformSession, isRestoring } = usePlatformSession();
   const signOutMutation = useSignOutMutation();
   const user = platformSession?.user;
+
+  // Nobody reaches setup without signing in, and this page sits at a plain
+  // enough address to be typed in, so it sends a signed-out visitor home the
+  // way the wizard itself does.
+  useEffect(() => {
+    if (!isRestoring && !platformSession) {
+      router.replace(ORGANIZATION_ROUTES.home);
+    }
+  }, [isRestoring, platformSession, router]);
+
+  if (isRestoring || !platformSession) return null;
 
   return (
     <SetupWelcomeLayout
       panelLabel={`About setting up ${SETUP_WELCOME_PRODUCT.name}`}
-      panelClassName="welcome-panel-artwork"
+      panelClassName="bg-primary text-primary-foreground"
+      panelBackground={
+        <RadiantArcsGradient
+          className="-z-10"
+          stops={HERO_ARCS_STOPS}
+          centreBelowBottom={SETUP_PANEL_ARCS_CENTRE_BELOW_BOTTOM}
+          scale="longerSide"
+        />
+      }
       brand={
         <Link
           href={ORGANIZATION_ROUTES.onboarding}
@@ -161,14 +186,14 @@ function SetupWelcomePanel() {
     <>
       <div className="flex flex-col gap-10">
         <div className="flex items-center gap-3">
-          <span className="flex size-11 items-center justify-center rounded-full bg-white/15 [&>svg]:size-6">
+          <span className="flex size-11 items-center justify-center rounded-full bg-primary-foreground/15 [&>svg]:size-6">
             <HealthScheduleIcon aria-hidden="true" />
           </span>
           <span className="flex flex-col">
             <span className="text-lg font-bold leading-tight">
               {SETUP_WELCOME_PRODUCT.name}
             </span>
-            <span className="text-xs text-white/75">
+            <span className="text-xs text-primary-foreground/75">
               {SETUP_WELCOME_PRODUCT.attribution}
             </span>
           </span>
@@ -177,12 +202,12 @@ function SetupWelcomePanel() {
           <h2 className="text-[2.5rem] font-bold leading-[1.2]">
             {SETUP_WELCOME_PRODUCT.heading}
           </h2>
-          <p className="text-base leading-[1.6] text-white/85">
+          <p className="text-base leading-[1.6] text-primary-foreground/85">
             {SETUP_WELCOME_PRODUCT.description}
           </p>
         </div>
       </div>
-      <ul className="flex max-w-[22rem] flex-col gap-4 border-t border-white/20 pt-10">
+      <ul className="flex max-w-[22rem] flex-col gap-4 border-t border-primary-foreground/20 pt-10">
         {SETUP_WELCOME_ASSURANCES.map((assurance) => (
           <li
             key={assurance}
@@ -190,7 +215,7 @@ function SetupWelcomePanel() {
           >
             <CompletedStepIcon
               aria-hidden="true"
-              className="mt-0.5 size-5 shrink-0 text-white"
+              className="mt-0.5 size-5 shrink-0"
             />
             <span>{assurance}</span>
           </li>
