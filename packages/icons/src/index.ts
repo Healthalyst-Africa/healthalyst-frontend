@@ -193,4 +193,9 @@ export {
   IconDiscount as WaiverIcon,
   IconCoins as CashPaymentIcon,
   IconCreditCard as CardPaymentIcon,
+  IconBed as WardsIcon,
+  IconClipboardList as ServiceListIcon,
+  IconShield as InsuranceIcon,
+  IconClock as TimeNeededIcon,
+  IconArrowRight as ContinueIcon,
 } from "@tabler/icons-react";

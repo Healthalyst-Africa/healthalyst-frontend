@@ -8,6 +8,7 @@ const HUB_LINKS: OrganizationAppLinks = {
   signIn: `${HUB_ADDRESS}/sign-in?product=healthschedule`,
   forgotPassword: `${HUB_ADDRESS}/forgot-password`,
   application: `${HUB_ADDRESS}/onboarding`,
+  organizationSetup: `${HUB_ADDRESS}/onboarding/setup`,
   accountSecurity: `${HUB_ADDRESS}/account/security?product=healthschedule`,
   organizationSettings: `${HUB_ADDRESS}/settings`,
   team: `${HUB_ADDRESS}/team`,

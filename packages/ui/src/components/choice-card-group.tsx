@@ -50,6 +50,13 @@ type ChoiceCardGroupProperties = {
 const STACKED_CARD_HEIGHT_REM = 4.75;
 const CARD_GAP_REM = 0.75;
 
+/**
+ * An ordinary choice is marked in the brand's own colour, as the radio
+ * inside it already is. A tone is for an option that carries a meaning of
+ * its own, such as a warning or a negative outcome.
+ */
+const CHOSEN_CLASS_NAME = "has-[[data-state=checked]]:border-primary";
+
 const CHOSEN_TONE_CLASS_NAMES: Record<StatusTone, string> = {
   neutral: "has-[[data-state=checked]]:border-status-neutral",
   information: "has-[[data-state=checked]]:border-status-information",
@@ -87,7 +94,9 @@ export function ChoiceCardGroup({
 
   return (
     <FieldSet className={cn("gap-3", className)} data-invalid={Boolean(error)}>
-      <FieldLegend variant="label" className="mb-0">
+      {/* A group's legend is the size of the field labels beside it and
+          heavier than them, so the group it opens is easy to pick out. */}
+      <FieldLegend variant="legend" className="mb-0 font-semibold">
         <FieldLabelText label={legend} required={required} announceRequired />
       </FieldLegend>
       {description && (
@@ -129,7 +138,9 @@ export function ChoiceCardGroup({
               htmlFor={optionIdentifier}
               className={cn(
                 "flex cursor-pointer items-start gap-3 rounded-lg border border-border bg-card p-4 transition-colors hover:border-ring has-[[data-state=checked]]:border-2 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2",
-                CHOSEN_TONE_CLASS_NAMES[option.tone ?? "information"],
+                option.tone
+                  ? CHOSEN_TONE_CLASS_NAMES[option.tone]
+                  : CHOSEN_CLASS_NAME,
                 option.disabled &&
                   "cursor-not-allowed opacity-60 hover:border-border"
               )}
