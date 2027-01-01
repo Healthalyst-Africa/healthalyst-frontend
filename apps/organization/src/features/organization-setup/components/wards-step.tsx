@@ -71,7 +71,7 @@ export function WardsStep() {
               )
             }
           >
-            <FormSection title="Ward details">
+            <FormSection>
               <div className="sm:col-span-2">
                 <TextField
                   id={fieldIdentifier(path("name"))}
