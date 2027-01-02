@@ -119,7 +119,7 @@ export function OrganizationOnboardingWorkspace({
     >
       <div className="flex flex-col gap-7">
         <div className="flex flex-col gap-2">
-          <h1 className="font-serif text-display font-normal">
+          <h1 className="text-display font-bold">
             {application && !application.canEdit
               ? "Your organisation"
               : "Set up your organisation"}

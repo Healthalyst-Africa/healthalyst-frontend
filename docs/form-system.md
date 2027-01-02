@@ -9,10 +9,10 @@ first consumer is organisation registration.
   shared shadcn controls, labels, descriptions, and inline errors.
 - Each application owns its field definitions, copy, request mapping, API calls,
   submission state, and success or failure experience. See
-  `apps/organization/src/features/organization-registration/config/organization-registration-form-definition.ts`.
+  `apps/organization/src/features/organization-application/config/organization-onboarding-form.ts`.
 
-The organisation hub keeps the matching Zod schema in
-`apps/organization/src/features/organization-registration/schemas/organization-registration-schema.ts`.
+The organisation hub keeps the matching Zod schemas beside each feature's
+form, for example in `apps/organization/src/features/organization-application/schemas/`.
 The app-local helper in `src/shared/forms/form-validation.ts` turns schema
 errors into field messages and focuses the first invalid control.
 

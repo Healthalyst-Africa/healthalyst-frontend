@@ -1,3 +1,4 @@
+import { ownerInvitationSchema } from "~/features/organization-registration/schemas/organization-registration-schemas";
 import { z as schemaLibrary } from "zod";
 
 export const organizationStatusSchema = schemaLibrary.enum([
@@ -121,6 +122,8 @@ export const organizationDetailSchema = organizationApplicationSchema.extend({
       matchedOn: schemaLibrary.array(schemaLibrary.string()),
     })
   ),
+  /** Organisations Okrena Health registered: the newest owner's invitation. */
+  ownerInvitation: ownerInvitationSchema.nullable().optional(),
 });
 
 export const organizationStatusChangeSchema = schemaLibrary.object({

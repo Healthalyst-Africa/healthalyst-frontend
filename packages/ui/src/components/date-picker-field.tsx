@@ -112,7 +112,7 @@ export function DatePickerField({
             aria-describedby={describedBy}
             aria-invalid={Boolean(error) || undefined}
             className={cn(
-              "h-11 w-full justify-between rounded-md bg-card px-3 font-normal",
+              "h-14 w-full justify-between rounded-md bg-card px-3 font-normal",
               !selectedDate && "text-muted-foreground",
               error && "border-destructive"
             )}

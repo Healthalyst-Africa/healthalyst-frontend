@@ -34,7 +34,7 @@ export function NotificationPanel({
         </ActionButton>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-80">
-        <h2 className="font-serif text-base font-normal">{heading}</h2>
+        <h2 className="text-base font-bold">{heading}</h2>
         <div className="mt-2 text-sm text-muted-foreground">{children}</div>
       </PopoverContent>
     </Popover>

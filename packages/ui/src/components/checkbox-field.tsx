@@ -50,9 +50,8 @@ export function CheckboxField({
       data-invalid={Boolean(error)}
       data-disabled={disabled || undefined}
     >
-      <div className="flex items-start gap-3">
+      <div className="flex items-center gap-3">
         <Checkbox
-          className="mt-0.5"
           id={id}
           name={name}
           value={value}
@@ -70,7 +69,11 @@ export function CheckboxField({
             onCheckedChange?.(checkedState === true)
           }
         />
-        <FieldLabel htmlFor={id} className="font-normal leading-5">
+        <FieldLabel
+          htmlFor={id}
+          className="font-normal"
+          style={{ lineHeight: "1.25rem" }}
+        >
           <FieldLabelText label={label} required={required} />
         </FieldLabel>
       </div>

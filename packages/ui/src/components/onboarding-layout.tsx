@@ -11,7 +11,12 @@ type OnboardingLayoutProperties = {
   children: ReactNode;
 };
 
-/** A spacious setup workspace with persistent account context and progress. */
+/**
+ * A spacious setup workspace with persistent account context and progress.
+ * Measured from the Figma onboarding frames (1440 px wide): 30 px side
+ * margins, a 330 px progress column, a 20 px gap and the content filling the
+ * rest; wider screens keep that 1440 px frame centred.
+ */
 export function OnboardingLayout({
   brand,
   actions,
@@ -28,7 +33,7 @@ export function OnboardingLayout({
         Skip to setup content
       </a>
       <header className="sticky top-0 z-30 border-b border-border bg-card">
-        <div className="mx-auto flex min-h-20 max-w-screen-2xl items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:px-12">
+        <div className="mx-auto flex min-h-20 max-w-[90rem] items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:px-[1.875rem]">
           {brand}
           {actions}
         </div>
@@ -43,8 +48,8 @@ export function OnboardingLayout({
       )}
       <div
         className={cn(
-          "mx-auto grid w-full max-w-7xl gap-8 px-5 py-6 sm:px-8 lg:gap-12 lg:px-0 lg:py-12",
-          progress && "lg:grid-cols-[15rem_minmax(0,1fr)]"
+          "mx-auto grid w-full max-w-[90rem] gap-8 px-5 py-6 sm:px-8 lg:gap-5 lg:px-[1.875rem] lg:pb-12 lg:pt-[3.75rem]",
+          progress && "lg:grid-cols-[20.625rem_minmax(0,1fr)]"
         )}
       >
         {progress && (

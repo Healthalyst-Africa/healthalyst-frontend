@@ -22,7 +22,7 @@ export function useInvitationAcceptanceMutation(
   invitationToken: string | null
 ) {
   return useMutation({
-    mutationFn: (password?: string) =>
-      acceptInvitation(invitationToken ?? "", password),
+    mutationFn: (details: { password?: string; acceptsPolicies: boolean }) =>
+      acceptInvitation(invitationToken ?? "", details),
   });
 }

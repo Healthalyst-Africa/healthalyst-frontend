@@ -72,7 +72,7 @@ they identify. Avoid adding an extra forwarding service between those requests
 and the shared Platform package.
 
 The organisation hub's features include `authentication`, `account-security`,
-`organization-registration`, `organization-application`,
+`organization-application`,
 `organization-management`, `organization-settings`, `organization-workspace`
 (the signed-in shell and navigation), `team-management` (staff, invitations and
 roles), `partner-network`, `product-launcher` and `invitation-acceptance` (the

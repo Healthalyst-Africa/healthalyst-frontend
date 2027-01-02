@@ -43,7 +43,7 @@ export function DetailSheet({
       >
         <SheetHeader className="gap-2 border-b px-6 pb-5 pt-6 text-left sm:px-8">
           <div className="flex flex-wrap items-center gap-3 pr-10">
-            <SheetTitle className="font-serif text-2xl font-normal leading-tight">
+            <SheetTitle className="text-2xl font-bold leading-tight">
               {title}
             </SheetTitle>
             {titleAccessory}

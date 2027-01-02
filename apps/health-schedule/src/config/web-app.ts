@@ -7,8 +7,8 @@ export const WEB_APP_CONFIGURATION = {
   shortName: "HealthSchedule",
   description:
     "Patient scheduling and clinical operations for hospitals and clinics, part of Okrena Health.",
-  /** Brand green; also the browser and title bar colour when installed. */
-  themeColour: "#145A46",
+  /** Forest green; also the browser and title bar colour when installed. */
+  themeColour: "#13301E",
   backgroundColour: "#FFFFFF",
   offlinePagePath: "/offline",
   /** Plain HTML with no JavaScript, so it works whatever failed to load. */
@@ -18,10 +18,10 @@ export const WEB_APP_CONFIGURATION = {
       "This screen has not been opened on this device yet, so it needs a connection. Screens you have already opened still work offline.",
     retryLabel: "Try again",
     colours: {
-      primary: "#145A46",
+      primary: "#13301E",
       onPrimary: "#FFFFFF",
-      text: "#112C23",
-      secondaryText: "#40584E",
+      text: "#1E2420",
+      secondaryText: "#5F6B64",
       background: "#FFFFFF",
     },
   },

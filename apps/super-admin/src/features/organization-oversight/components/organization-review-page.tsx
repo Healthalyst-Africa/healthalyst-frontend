@@ -85,7 +85,7 @@ function ReviewQueue({ staffIdentity }: { staffIdentity: StaffIdentity }) {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="font-serif text-title font-normal tracking-tight">
+        <h1 className="text-title font-bold tracking-tight">
           Application reviews
         </h1>
         <p className="mt-2 text-lede text-muted-foreground">

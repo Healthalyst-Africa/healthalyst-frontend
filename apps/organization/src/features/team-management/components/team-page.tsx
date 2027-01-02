@@ -174,7 +174,7 @@ export function TeamPage() {
                   currentPage="Team"
                 />
               </div>
-              <h1 className="font-serif text-display font-normal">Team</h1>
+              <h1 className="text-display font-bold">Team</h1>
               <p className="text-body text-muted-foreground">
                 Invite people to {settings.organizationName} and decide what
                 each person can do.

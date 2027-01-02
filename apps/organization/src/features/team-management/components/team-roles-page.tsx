@@ -336,9 +336,7 @@ export function TeamRolesPage() {
                 currentPage="Roles and permissions"
               />
             </div>
-            <h1 className="font-serif text-display font-normal">
-              Roles and permissions
-            </h1>
+            <h1 className="text-display font-bold">Roles and permissions</h1>
             <p className="text-body text-muted-foreground">
               A role is a set of permissions. Give people roles when you invite
               them or from their details on the team page.

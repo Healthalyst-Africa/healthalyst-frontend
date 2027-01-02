@@ -14,7 +14,7 @@ import { useOrganizationOnboardingForm } from "~/features/organization-applicati
 import {
   usePlatformNigerianStatesQuery,
   usePlatformOrganizationTypesQuery,
-} from "~/features/organization-registration/hooks/use-platform-reference-data";
+} from "~/shared/organization/hooks/use-platform-reference-data";
 import { organizationTypeOptions } from "~/shared/organization/config/organization-reference";
 import type { OrganizationApplication } from "~/features/organization-application/types/organization-application";
 import { LocalGovernmentAreaLoadNotice } from "~/shared/organization/components/local-government-area-load-notice";

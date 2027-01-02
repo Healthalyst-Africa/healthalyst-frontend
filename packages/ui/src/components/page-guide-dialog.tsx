@@ -55,7 +55,7 @@ export function PageGuideDialog({
       </DialogTrigger>
       <DialogContent className="max-w-md gap-4 p-6">
         <DialogHeader className="pr-6 text-left sm:text-left">
-          <DialogTitle className="font-serif text-lg font-normal leading-snug tracking-normal">
+          <DialogTitle className="text-lg font-bold leading-snug tracking-normal">
             {title}
           </DialogTitle>
         </DialogHeader>

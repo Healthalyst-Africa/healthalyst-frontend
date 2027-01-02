@@ -7,9 +7,9 @@ import type { PlatformSession } from "@okrenahealth/platform-api/authentication-
 import { AccountSecurityIcon, SignOutIcon } from "@okrenahealth/icons";
 import { AccountMenu } from "@okrenahealth/ui/components/account-menu";
 import { BrandLoader } from "@okrenahealth/ui/components/brand-loader";
+import { BrandMark } from "@okrenahealth/ui/components/brand-mark";
 import { DashboardShell } from "@okrenahealth/ui/components/dashboard-shell";
 import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
-import { Wordmark } from "@okrenahealth/ui/components/wordmark";
 import { WorkspaceSwitcher } from "@okrenahealth/ui/components/workspace-switcher";
 import { getProductApplicationAddresses } from "~/config/application-addresses";
 import { BRAND_MARK_SOURCE, BRAND_NAME } from "~/config/brand";
@@ -86,7 +86,11 @@ export function OrganizationWorkspaceShell({
       brand={
         <WorkspaceSwitcher
           logo={
-            <Wordmark name={BRAND_NAME} presentation="monogram" size="small" />
+            <BrandMark
+              source={BRAND_MARK_SOURCE}
+              name={BRAND_NAME}
+              size="small"
+            />
           }
           title="Organisation"
           subtitle={organizationName}

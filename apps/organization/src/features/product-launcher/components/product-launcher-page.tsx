@@ -96,9 +96,7 @@ export function ProductLauncherPage() {
     <OrganizationWorkspaceShell platformSession={platformSession}>
       <div className="flex flex-col gap-7">
         <div className="flex flex-col gap-2">
-          <h1 className="font-serif text-display font-normal">
-            Choose a product
-          </h1>
+          <h1 className="text-display font-bold">Choose a product</h1>
           <p className="max-w-2xl text-lede text-muted-foreground">
             Open a product enabled for {membership.organization.name}. Other
             products are shown for reference.

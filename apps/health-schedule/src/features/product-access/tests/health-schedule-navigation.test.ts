@@ -5,10 +5,10 @@ import { buildHealthScheduleNavigation } from "~/features/product-access/utiliti
 const HUB_ADDRESS = "https://organisation.example.test";
 
 const HUB_LINKS: OrganizationAppLinks = {
-  registration: `${HUB_ADDRESS}/?product=healthschedule`,
   signIn: `${HUB_ADDRESS}/sign-in?product=healthschedule`,
   forgotPassword: `${HUB_ADDRESS}/forgot-password`,
   application: `${HUB_ADDRESS}/onboarding`,
+  organizationSetup: `${HUB_ADDRESS}/onboarding/setup`,
   accountSecurity: `${HUB_ADDRESS}/account/security?product=healthschedule`,
   organizationSettings: `${HUB_ADDRESS}/settings`,
   team: `${HUB_ADDRESS}/team`,
@@ -143,7 +143,7 @@ describe("HealthSchedule navigation", () => {
           (item) =>
             item.opensAnotherApp &&
             item.opensInNewWindow &&
-            item.href.startsWith(HUB_ADDRESS)
+            new URL(item.href).origin === new URL(HUB_ADDRESS).origin
         )
     ).toBe(true);
   });

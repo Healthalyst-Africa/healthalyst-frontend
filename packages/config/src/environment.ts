@@ -10,7 +10,6 @@ export const FRONTEND_ENVIRONMENT_VARIABLES = {
   superAdminApplicationAddress: "NEXT_PUBLIC_OKRENA_HEALTH_SUPER_ADMIN_APP_URL",
   healthScheduleApplicationAddress:
     "NEXT_PUBLIC_OKRENA_HEALTH_HEALTH_SCHEDULE_APP_URL",
-  turnstileSiteKey: "NEXT_PUBLIC_TURNSTILE_SITE_KEY",
 } as const;
 
 const applicationOriginSchema = schemaLibrary
@@ -41,8 +40,6 @@ const applicationOriginSchema = schemaLibrary
     }
   })
   .transform((configuredAddress) => new URL(configuredAddress).origin);
-
-const turnstileSiteKeySchema = schemaLibrary.string().trim().min(1);
 
 function parseOptionalApplicationOrigin(
   configuredAddress: string | undefined,
@@ -90,19 +87,4 @@ export function getHealthScheduleApplicationAddress(): string | undefined {
     ),
     FRONTEND_ENVIRONMENT_VARIABLES.healthScheduleApplicationAddress
   );
-}
-
-export function getOrganizationRegistrationSiteKey(): string | undefined {
-  const configuredSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim();
-  if (!configuredSiteKey) return undefined;
-
-  const parsedSiteKey = turnstileSiteKeySchema.safeParse(configuredSiteKey);
-  if (!parsedSiteKey.success) {
-    throw new EnvironmentConfigurationError(
-      FRONTEND_ENVIRONMENT_VARIABLES.turnstileSiteKey,
-      "must be a non-empty public Turnstile site key."
-    );
-  }
-
-  return parsedSiteKey.data;
 }

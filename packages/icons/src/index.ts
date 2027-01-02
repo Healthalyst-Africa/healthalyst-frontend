@@ -1,4 +1,7 @@
 export {
+  IconCheck as AllowedAccessIcon,
+  IconCircleHalf2 as LimitedAccessIcon,
+  IconMinus as NoAccessIcon,
   IconCheck as CheckIcon,
   IconChevronDown as ChevronDownIcon,
   IconChevronLeft as ChevronLeftIcon,
@@ -190,4 +193,10 @@ export {
   IconDiscount as WaiverIcon,
   IconCoins as CashPaymentIcon,
   IconCreditCard as CardPaymentIcon,
+  IconTableImport as ImportSheetIcon,
+  IconBed as WardsIcon,
+  IconClipboardList as ServiceListIcon,
+  IconShield as InsuranceIcon,
+  IconClock as TimeNeededIcon,
+  IconArrowRight as ContinueIcon,
 } from "@tabler/icons-react";

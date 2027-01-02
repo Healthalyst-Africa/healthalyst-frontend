@@ -14,8 +14,6 @@ import {
   STAFF_AUTHENTICATOR_CONFIGURATION,
   STAFF_RECOVERY_CODES_FILE,
 } from "~/features/staff-auth/config/staff-sign-in";
-import { RenameNotice } from "~/features/staff-auth/components/rename-notice";
-import { useRenameNotice } from "~/features/staff-auth/hooks/use-rename-notice";
 import { StaffAuthLayout } from "~/features/staff-auth/components/staff-auth-layout";
 import { APPLICATION_ROUTES } from "~/config/application-routes";
 
@@ -45,7 +43,6 @@ export function StaffSignInForm() {
     stageTitle,
     stageDescription,
   } = useStaffSignInFlow();
-  const isRenameNoticeVisible = useRenameNotice(status === "authenticated");
 
   const footerContent =
     stage.kind === "verification" ? (
@@ -82,11 +79,6 @@ export function StaffSignInForm() {
       headingReference={headingReference}
       footer={footerContent}
     >
-      {stage.kind === "password" && isRenameNoticeVisible && (
-        <div className="mb-6">
-          <RenameNotice />
-        </div>
-      )}
       {stage.kind === "password" && (
         <form
           className="flex flex-col gap-5"

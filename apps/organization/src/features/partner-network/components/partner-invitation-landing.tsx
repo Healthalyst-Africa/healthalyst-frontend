@@ -10,9 +10,10 @@ import {
 } from "@okrenahealth/ui/components/notice-banner";
 import { SummaryDetailList } from "@okrenahealth/ui/components/review-summary";
 import { BRAND_MARK_SOURCE } from "~/config/brand";
-import { ORGANIZATION_ROUTES } from "~/config/routes";
-import { useCenteredRegistrationView } from "~/components/ui/organization-registration-layout";
-import { OrganizationRegistrationForm } from "~/features/organization-registration";
+import {
+  OKRENA_HEALTH_CONTACT_ADDRESS,
+  ORGANIZATION_ROUTES,
+} from "~/config/routes";
 import {
   PARTNER_DATE_FORMATTER,
   PARTNER_INVITATION_GONE_STATUS,
@@ -131,10 +132,29 @@ function AcceptAsSignedInOrganization({
   );
 }
 
+/** Okrena Health sets new organisations up; this says how to reach it. */
+function JoinThroughOkrenaHealth({ partnerName }: { partnerName?: string }) {
+  return (
+    <NoticeBanner
+      tone="information"
+      title={`Is ${partnerName ?? "your organisation"} new to Okrena Health?`}
+      action={
+        <a className={LINK_CLASS_NAME} href={OKRENA_HEALTH_CONTACT_ADDRESS}>
+          Talk to our team
+        </a>
+      }
+    >
+      Okrena Health sets organisations up for them. Contact our team with this
+      email, and once your organisation is on Okrena Health the partnership
+      request will be waiting for you.
+    </NoticeBanner>
+  );
+}
+
 /**
- * Opened from a partner invitation email. New organisations register with
- * details filled in from the invitation; organisations already on
- * Okrena Health accept it instead.
+ * Opened from a partner invitation email. Organisations already on Okrena
+ * Health accept it; new ones are pointed to Okrena Health's team, which
+ * sets them up.
  */
 export function PartnerInvitationLanding({
   invitationToken,
@@ -150,10 +170,6 @@ export function PartnerInvitationLanding({
   const isGone =
     previewQuery.error instanceof PlatformApiError &&
     previewQuery.error.status === PARTNER_INVITATION_GONE_STATUS;
-  // The showcase stays only beside the registration form.
-  useCenteredRegistrationView(
-    previewQuery.isPending || (!isGone && (previewQuery.isError || !preview))
-  );
 
   if (previewQuery.isPending) {
     return (
@@ -167,16 +183,19 @@ export function PartnerInvitationLanding({
 
   if (isGone) {
     return (
-      <div className="flex flex-col gap-6">
-        <StateNotice
-          tone="warning"
-          title="This partner invitation can no longer be used"
-        >
-          It has expired or was already used. Ask the organisation that invited
-          you to send a new one, or register without it.
-        </StateNotice>
-        <OrganizationRegistrationForm />
-      </div>
+      <StateNotice
+        tone="warning"
+        title="This partner invitation can no longer be used"
+        action={
+          <a className={LINK_CLASS_NAME} href={OKRENA_HEALTH_CONTACT_ADDRESS}>
+            Talk to our team
+          </a>
+        }
+      >
+        It has expired or was already used. Ask the organisation that invited
+        you to send a new one. If your organisation is new to Okrena Health, our
+        team sets it up.
+      </StateNotice>
     );
   }
 
@@ -232,14 +251,7 @@ export function PartnerInvitationLanding({
         invitationToken={invitationToken}
         preview={preview}
       />
-      <OrganizationRegistrationForm
-        partnerInvitationToken={invitationToken}
-        initialValues={{
-          legalName: preview.partnerName,
-          organizationType: preview.partnerType,
-          organizationEmailAddress: preview.email,
-        }}
-      />
+      <JoinThroughOkrenaHealth partnerName={preview.partnerName} />
     </div>
   );
 }

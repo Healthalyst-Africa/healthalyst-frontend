@@ -104,7 +104,7 @@ export function RotatingPhotographPanel({
       <div className="flex size-full flex-col items-start justify-between gap-10 text-left">
         {brand ?? <span aria-hidden="true" />}
         <div className="flex flex-col gap-5">
-          <p className="max-w-[18ch] text-balance font-serif text-[clamp(2rem,1rem+2.4vw,3.5rem)] font-normal leading-[1.08] tracking-[-0.01em]">
+          <p className="max-w-[18ch] text-balance text-[clamp(2rem,1rem+2.4vw,3.5rem)] font-bold leading-[1.08] tracking-[-0.01em]">
             {headingLead}
             <span className="sr-only"> {spokenEnding}</span>
             <span className={cn("block", wordClassName)}>

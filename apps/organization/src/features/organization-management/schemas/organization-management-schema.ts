@@ -49,11 +49,34 @@ export const departmentSchema = z.object({
   isActive: z.boolean(),
 });
 
+/** One period a day; a weekday not listed is closed. 1 Monday .. 7 Sunday. */
+export const openingDaySchema = z.object({
+  weekday: z.number().int().min(1).max(7),
+  opens: z.string(),
+  closes: z.string(),
+});
+
+export const openingHoursSchema = z.object({
+  alwaysOpen: z.boolean(),
+  days: z.array(openingDaySchema),
+});
+
 export const branchSchema = z.object({
   id: z.string().uuid(),
   name: z.string(),
   slug: z.string(),
   isActive: z.boolean(),
+  // Contact and location as registration captured them. Zod drops unknown
+  // keys, so a field missing here is a field the organisation never sees.
+  type: organizationTypeSchema.nullable(),
+  addressLine: z.string().nullable(),
+  city: z.string().nullable(),
+  stateCode: z.string().nullable(),
+  lga: z.string().nullable(),
+  email: z.string().nullable(),
+  phone: z.string().nullable(),
+  /** null until the facility sets them. */
+  openingHours: openingHoursSchema.nullable(),
   departments: z.array(departmentSchema),
   capabilities: z.array(branchCapabilitySchema),
 });

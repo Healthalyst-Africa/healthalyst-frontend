@@ -126,7 +126,7 @@ export function OnboardingProgressSummary({
         className="flex max-h-[85dvh] flex-col gap-0 rounded-t-2xl p-0"
       >
         <SheetHeader className="gap-1 border-b px-5 pb-4 pt-5 text-left">
-          <SheetTitle className="pr-10 font-serif text-xl font-normal leading-tight">
+          <SheetTitle className="pr-10 text-xl font-bold leading-tight">
             {label}
           </SheetTitle>
           <SheetDescription>{completionText}</SheetDescription>

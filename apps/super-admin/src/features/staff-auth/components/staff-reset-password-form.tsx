@@ -115,6 +115,7 @@ export function StaffResetPasswordForm() {
       description={description}
       headingReference={headingReference}
       footer={passwordResetMutation.isSuccess ? undefined : <StaffSignInLink />}
+      showcaseVisible={false}
     >
       {resetToken === undefined ? (
         <BrandLoader
@@ -124,7 +125,7 @@ export function StaffResetPasswordForm() {
         />
       ) : passwordResetMutation.isSuccess ? (
         <Link
-          className="inline-flex h-11 w-full items-center justify-center rounded-full bg-primary px-8 text-sm font-semibold text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="inline-flex h-11 w-full items-center justify-center rounded-full bg-primary px-8 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           href={APPLICATION_ROUTES.signIn}
         >
           Go to sign in

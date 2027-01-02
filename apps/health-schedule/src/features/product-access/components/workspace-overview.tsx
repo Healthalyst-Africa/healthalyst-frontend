@@ -192,7 +192,7 @@ export function WorkspaceOverview() {
   return (
     <>
       <div>
-        <h1 className="font-serif text-title font-normal tracking-tight">
+        <h1 className="text-title font-bold tracking-tight">
           Welcome, {platformSession.user.firstName}
         </h1>
         <p className="mt-2 text-lede text-muted-foreground">
@@ -220,7 +220,7 @@ export function WorkspaceOverview() {
         >
           <h2
             id="todays-work-heading"
-            className="font-serif text-lg font-normal leading-snug"
+            className="text-lg font-bold leading-snug"
           >
             Your work today
           </h2>

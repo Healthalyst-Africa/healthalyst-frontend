@@ -43,7 +43,7 @@ export function SetupChecklist({
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2
           id="setup-checklist-heading"
-          className="font-serif text-lg font-normal leading-snug"
+          className="text-lg font-bold leading-snug"
         >
           {heading}
         </h2>

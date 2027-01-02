@@ -80,6 +80,12 @@ export function useAuthenticatedApplicationRedirect({
       return;
     }
 
+    if (destination.kind === "setup") {
+      setDestinationMessage("Opening your organisation setup");
+      router.replace(ORGANIZATION_ROUTES.organizationSetup);
+      return;
+    }
+
     setDestinationMessage(
       destination.kind === "products"
         ? "Opening your products"
@@ -108,7 +114,7 @@ export function useAuthenticatedApplicationRedirect({
 
   const redirectMessage = hasPlatformRoles
     ? "Opening the Okrena Health staff workspace"
-    : (destinationMessage ?? "Opening your organisation application");
+    : (destinationMessage ?? "Opening your organisation setup");
 
   return { isRedirecting, redirectError, redirectMessage };
 }

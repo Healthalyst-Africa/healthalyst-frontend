@@ -105,7 +105,7 @@ export default function ResetPassword() {
         <div className="flex flex-col items-center gap-2 text-center">
           <h2
             ref={headingReference}
-            className="font-serif text-title font-normal outline-none"
+            className="text-title font-bold outline-none"
             tabIndex={-1}
           >
             {heading}
@@ -124,7 +124,7 @@ export default function ResetPassword() {
             />
           ) : passwordResetMutation.isSuccess ? (
             <Link
-              className="inline-flex h-11 w-full items-center justify-center rounded-full bg-primary px-8 text-sm font-semibold text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              className="inline-flex h-11 w-full items-center justify-center rounded-full bg-primary px-8 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               href={ORGANIZATION_ROUTES.signIn}
             >
               Go to sign in

@@ -3,11 +3,16 @@ import { BrandLoader } from "@okrenahealth/ui/components/brand-loader";
 import { BRAND_MARK_SOURCE } from "~/config/brand";
 
 import { Suspense } from "react";
+import { useRouter } from "next/navigation";
+import { AddIcon } from "@okrenahealth/icons";
+import { ActionButton } from "@okrenahealth/ui/components/action-button";
 import { useStaffSession } from "~/infrastructure/auth/staff-session-provider";
 import { useOrganizationDirectory } from "~/features/organization-oversight/hooks/use-organization-directory";
 import { OrganizationApplicationsTable } from "~/features/organization-oversight/components/organization-applications-table";
 import { ReviewApplicationSheet } from "~/features/organization-oversight/components/review-application-sheet";
 import { useOpenApplication } from "~/features/organization-oversight/hooks/use-open-application";
+import { ORGANIZATION_REGISTRATION_ROLES } from "~/features/organization-registration/config/organization-registration";
+import { APPLICATION_ROUTES } from "~/config/application-routes";
 
 import type { StaffIdentity } from "~/features/staff-auth/types/staff-identity";
 
@@ -34,20 +39,33 @@ function OrganizationsList({
 }: {
   staffIdentity: StaffIdentity;
 }) {
+  const router = useRouter();
   const { searchTerm, organizationsQuery, matchingOrganizations } =
     useOrganizationDirectory(staffIdentity);
   const { openApplication, setOpenApplication } = useOpenApplication(
     matchingOrganizations
   );
+  const canRegister = ORGANIZATION_REGISTRATION_ROLES.some((role) =>
+    staffIdentity.platformRoles.includes(role)
+  );
   return (
     <>
-      <div>
-        <h1 className="font-serif text-title font-normal tracking-tight">
-          Organisations
-        </h1>
-        <p className="mt-2 text-lede text-muted-foreground">
-          Registration details and current access decisions.
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-title font-bold tracking-tight">Organisations</h1>
+          <p className="mt-2 text-lede text-muted-foreground">
+            Registration details and current access decisions.
+          </p>
+        </div>
+        {canRegister && (
+          <ActionButton
+            type="button"
+            leadingIcon={<AddIcon />}
+            onClick={() => router.push(APPLICATION_ROUTES.registerOrganization)}
+          >
+            Register organisation
+          </ActionButton>
+        )}
       </div>
       <OrganizationApplicationsTable
         applications={matchingOrganizations}

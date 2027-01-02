@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { cn } from "@okrenahealth/ui/lib/utilities";
 
 type BrandLoaderProperties = {
-  /** A transparent image of the brand mark; its shape is filled with gold. */
+  /** The brand mark in its own colours, such as an SVG with a transparent background. */
   markSource: string;
   /** Announced to assistive technology; never shown. */
   label?: string;
@@ -12,8 +12,9 @@ type BrandLoaderProperties = {
 };
 
 /**
- * An animated brand mark for loading states. Gold rises through the mark and
- * drains away in a loop, with a soft halo; reduced motion shows it still.
+ * An animated brand mark for loading states. The mark rises into view in its
+ * own colours over a faint copy of itself, then drains away in a loop, with a
+ * soft gold halo; reduced motion shows it still.
  */
 export function BrandLoader({
   markSource,
@@ -21,15 +22,11 @@ export function BrandLoader({
   presentation = "screen",
   className,
 }: BrandLoaderProperties) {
-  const markMask: CSSProperties = {
-    maskImage: `url(${markSource})`,
-    WebkitMaskImage: `url(${markSource})`,
-    maskSize: "contain",
-    WebkitMaskSize: "contain",
-    maskRepeat: "no-repeat",
-    WebkitMaskRepeat: "no-repeat",
-    maskPosition: "center",
-    WebkitMaskPosition: "center",
+  const markImage: CSSProperties = {
+    backgroundImage: `url(${markSource})`,
+    backgroundSize: "contain",
+    backgroundRepeat: "no-repeat",
+    backgroundPosition: "center",
   };
 
   return (
@@ -47,12 +44,12 @@ export function BrandLoader({
       <span aria-hidden="true" className="relative size-20">
         <span className="absolute -inset-6 rounded-full bg-[radial-gradient(circle,oklch(var(--brand-gold)/0.35),transparent_70%)] motion-safe:animate-brand-halo motion-reduce:hidden" />
         <span
-          className="absolute inset-0 bg-gold/20 motion-reduce:hidden"
-          style={markMask}
+          className="absolute inset-0 opacity-20 motion-reduce:hidden"
+          style={markImage}
         />
         <span
-          className="absolute inset-0 bg-gold motion-safe:animate-brand-fill"
-          style={markMask}
+          className="absolute inset-0 motion-safe:animate-brand-fill"
+          style={markImage}
         />
       </span>
     </div>

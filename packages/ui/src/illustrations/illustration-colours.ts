@@ -9,6 +9,10 @@ export const ILLUSTRATION_COLOURS = {
   surface: "hsl(var(--background))",
   accentSubtle: "oklch(var(--brand-gold-subtle))",
   accentStrong: "oklch(var(--brand-gold))",
+  /** Brand gold, used as a highlight accent in product illustrations. */
+  accent: "oklch(var(--brand-gold))",
+  /** Pale strokes for secondary detail marks. */
+  detail: "color-mix(in srgb, hsl(var(--primary)) 35%, hsl(var(--background)))",
   warning: "var(--alert-warning-border)",
   error: "var(--alert-error-border)",
   /* Isometric artwork shades, mixed from theme colours. */
@@ -24,6 +28,18 @@ export const ILLUSTRATION_STROKE = {
   stroke: ILLUSTRATION_COLOURS.stroke,
   strokeWidth: 2,
   strokeLinecap: "square",
+} as const;
+
+export const ILLUSTRATION_DETAIL_STROKE = {
+  stroke: ILLUSTRATION_COLOURS.detail,
+  strokeWidth: 2,
+  strokeLinecap: "square",
+} as const;
+
+export const ILLUSTRATION_SURFACE_STROKE = {
+  stroke: ILLUSTRATION_COLOURS.surface,
+  strokeWidth: 2,
+  strokeLinecap: "round",
 } as const;
 
 /*

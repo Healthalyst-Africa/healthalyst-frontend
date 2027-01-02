@@ -188,7 +188,7 @@ function BranchHeader({
       </div>
       <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
         <div className="flex min-w-0 flex-col gap-2">
-          <h1 className="font-serif text-display font-normal [overflow-wrap:anywhere]">
+          <h1 className="text-display font-bold [overflow-wrap:anywhere]">
             {branch.name}
           </h1>
           {!branch.isActive && (

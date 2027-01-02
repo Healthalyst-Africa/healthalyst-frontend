@@ -24,7 +24,19 @@ export const invitationPreviewSchema = z.object({
   roles: z.array(z.string()),
   expiresAt: z.string(),
   accountExists: z.boolean(),
+  /** The first owner of an organisation Okrena Health registered: accepting also accepts the policies. */
+  ownerSetup: z.boolean().default(false),
 });
+
+/** `GET /v1/reference/policies`: the current versions an owner accepts. */
+export const policyVersionsSchema = z.object({
+  terms: z.string().min(1),
+  privacyNotice: z.string().min(1),
+  dpa: z.string().min(1),
+});
+
+export const POLICY_AGREEMENT_ERROR =
+  "Accept the terms of service, privacy notice and data processing agreement to continue.";
 
 export const invitationAcceptanceSchema = z.object({
   status: z.literal("ACCEPTED"),
@@ -32,5 +44,6 @@ export const invitationAcceptanceSchema = z.object({
   next: z.enum(["SIGN_IN", "SWITCH_CONTEXT"]),
 });
 
+export type PolicyVersions = z.infer<typeof policyVersionsSchema>;
 export type InvitationPreview = z.infer<typeof invitationPreviewSchema>;
 export type InvitationAcceptance = z.infer<typeof invitationAcceptanceSchema>;

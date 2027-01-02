@@ -113,9 +113,7 @@ export function AccountSecurityPage({
               currentPage="Account security"
             />
           </div>
-          <h1 className="font-serif text-display font-normal">
-            Account security
-          </h1>
+          <h1 className="text-display font-bold">Account security</h1>
           <p className="max-w-2xl text-lede text-muted-foreground">
             Change your password, replace your recovery codes and sign out of
             devices you no longer use.
