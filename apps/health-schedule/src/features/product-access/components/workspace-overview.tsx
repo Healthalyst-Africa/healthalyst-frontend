@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
 import { SetupChecklist } from "@okrenahealth/ui/components/setup-checklist";
 import {
   WorkCardGrid,
@@ -14,9 +15,12 @@ import { StethoscopeIllustration } from "@okrenahealth/ui/illustrations/stethosc
 import { TestTubesIllustration } from "@okrenahealth/ui/illustrations/test-tubes-illustration";
 import { WaitingLineIllustration } from "@okrenahealth/ui/illustrations/waiting-line-illustration";
 import { RegisterPatientIcon } from "@okrenahealth/icons";
+import { ActionLink as OrganizationSetupLink } from "@okrenahealth/ui/components/action-link";
 import { ActionLink } from "@okrenahealth/ui/components/action-link";
 import { HEALTH_SCHEDULE_ROUTES } from "~/config/routes";
 import { BranchSelectionNotice } from "~/features/branch-selection/components/branch-selection-notice";
+import { getOrganizationAppLinks } from "~/features/organization-access/services/organization-app-links";
+import { useOrganizationSetupProgressQuery } from "~/features/product-access/hooks/use-organization-setup-progress";
 import { TourOffer } from "~/features/guided-tours/components/tour-offer";
 import { FrontDeskDashboard } from "~/features/patient-flow/components/front-desk-dashboard";
 import { ORDER_PERMISSIONS } from "~/features/orders/config/orders";
@@ -52,6 +56,19 @@ const TRIAGE_PERMISSION = "triage:record";
  */
 export function WorkspaceOverview() {
   const { platformSession, permissions, branchSelection } = useWorkspace();
+  const organizationIdentifier =
+    platformSession.activeContext.organizationId ?? "";
+  const organizationSetupQuery = useOrganizationSetupProgressQuery({
+    organizationId: organizationIdentifier,
+  });
+  const organizationAppLinks = getOrganizationAppLinks();
+  // The hub owns the organisation's setup, so the dashboard only says that
+  // it is unfinished and points at it. A failed check says nothing rather
+  // than nagging about something it could not read.
+  const needsOrganizationSetup =
+    !organizationSetupQuery.isPending &&
+    !organizationSetupQuery.isError &&
+    !organizationSetupQuery.data?.completedAt;
   const can = (permission: string) => permissions.includes(permission);
   const branch =
     branchSelection.status === "selected" ? branchSelection.branch : null;
@@ -224,6 +241,28 @@ export function WorkspaceOverview() {
             </ActionLink>
           )}
       </div>
+      {needsOrganizationSetup && organizationAppLinks && (
+        <NoticeBanner
+          tone="warning"
+          title="Your organisation's setup is not finished"
+          action={
+            <OrganizationSetupLink
+              href={organizationAppLinks.organizationSetup}
+              target="_blank"
+              rel="noreferrer"
+              variant="outline"
+            >
+              Continue setup
+            </OrganizationSetupLink>
+          }
+        >
+          <p>
+            Branches, departments, services and staff are set up in the
+            organisation hub. Until that is done, there is little here for your
+            team to work with.
+          </p>
+        </NoticeBanner>
+      )}
       <TourOffer />
       {branchSelection.status !== "selected" && (
         <BranchSelectionNotice branchSelection={branchSelection} />
