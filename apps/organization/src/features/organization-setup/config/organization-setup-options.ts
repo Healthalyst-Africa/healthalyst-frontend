@@ -1,8 +1,4 @@
-import {
-  AllowedAccessIcon,
-  LimitedAccessIcon,
-  NoAccessIcon,
-} from "@okrenahealth/icons";
+import { AllowedAccessIcon, NoAccessIcon } from "@okrenahealth/icons";
 import type { AccessLevel } from "@okrenahealth/ui/types/access-level";
 
 /** Nigerian numbers, written locally (0803…) or internationally (+234803…). */
@@ -143,18 +139,17 @@ export const PARTNERSHIP_ARRANGEMENT_OPTIONS = [
   { value: "BOTH_WAYS", label: "Referrals both ways" },
 ] as const;
 
+/**
+ * The platform holds a permission or it does not: `RolePermission` is a join
+ * table with no level on it, so there is no third state to show. An earlier
+ * "Limited" mark could never have been saved.
+ */
 export const ACCESS_LEVELS = [
   {
     value: "ALLOW",
     label: "Allowed",
     icon: AllowedAccessIcon,
     tone: "positive",
-  },
-  {
-    value: "LIMITED",
-    label: "Limited",
-    icon: LimitedAccessIcon,
-    tone: "information",
   },
   { value: "NONE", label: "No access", icon: NoAccessIcon, tone: "neutral" },
 ] as const satisfies readonly AccessLevel[];
@@ -165,215 +160,38 @@ export function isAccessLevelValue(value: string): value is AccessLevelValue {
   return ACCESS_LEVELS.some((level) => level.value === value);
 }
 
-export const PERMISSION_GROUPS = [
-  {
-    key: "patient-records",
-    label: "Patient records",
-    rows: [
-      { key: "view-demographics", label: "View patient details" },
-      { key: "edit-demographics", label: "Edit patient details" },
-      { key: "search-patients", label: "Search patients" },
-      { key: "view-history", label: "View patient history" },
-    ],
-  },
-  {
-    key: "visits",
-    label: "Visits and queues",
-    rows: [
-      { key: "check-in", label: "Check patients in" },
-      { key: "manage-queues", label: "Manage patient queues" },
-      { key: "record-vital-signs", label: "Record vital signs" },
-      { key: "record-diagnoses", label: "Record diagnoses" },
-      { key: "prescribe", label: "Prescribe medication" },
-      { key: "complete-visits", label: "Complete visits" },
-    ],
-  },
-  {
-    key: "referrals",
-    label: "Referrals and external partners",
-    rows: [
-      { key: "view-referrals", label: "View referrals" },
-      { key: "create-referrals", label: "Create referrals" },
-      { key: "manage-partners", label: "Manage external partners" },
-    ],
-  },
-  {
-    key: "finance",
-    label: "Finance",
-    rows: [
-      { key: "create-invoices", label: "Create invoices" },
-      { key: "collect-payments", label: "Collect payments" },
-      { key: "issue-receipts", label: "Issue receipts" },
-      { key: "manage-prices", label: "Manage price lists" },
-    ],
-  },
-  {
-    key: "pharmacy",
-    label: "Pharmacy and medication",
-    rows: [
-      { key: "view-prescriptions", label: "View prescriptions" },
-      { key: "review-prescriptions", label: "Review prescriptions" },
-      { key: "dispense", label: "Dispense medication" },
-    ],
-  },
-  {
-    key: "laboratory",
-    label: "Laboratory and diagnostics",
-    rows: [
-      { key: "view-laboratory-requests", label: "View laboratory requests" },
-      { key: "record-specimens", label: "Record specimen collection" },
-      { key: "enter-results", label: "Enter test results" },
-      { key: "release-results", label: "Approve and release results" },
-    ],
-  },
-] as const;
-
-type PermissionIdentifier =
-  (typeof PERMISSION_GROUPS)[number]["rows"][number]["key"];
-
-/** Every permission at one of three levels, given the allowed and limited. */
-function describeAccess(
-  allowed: readonly PermissionIdentifier[],
-  limited: readonly PermissionIdentifier[] = []
-): Record<string, AccessLevelValue> {
-  const access: Record<string, AccessLevelValue> = {};
-  for (const group of PERMISSION_GROUPS) {
-    for (const permission of group.rows) {
-      const identifier = permission.key;
-      access[identifier] = allowed.includes(identifier)
-        ? "ALLOW"
-        : limited.includes(identifier)
-          ? "LIMITED"
-          : "NONE";
-    }
-  }
-  return access;
-}
-
-/** The seven standard roles and what each may do, from the Figma design. */
-export const STANDARD_ROLES = [
-  {
-    identifier: "organisation-administrator",
-    name: "Organisation administrator",
-    access: describeAccess(
-      [
-        "view-demographics",
-        "edit-demographics",
-        "search-patients",
-        "view-history",
-        "check-in",
-        "manage-queues",
-        "record-vital-signs",
-        "view-referrals",
-        "create-referrals",
-        "manage-partners",
-        "manage-prices",
-      ],
-      ["complete-visits"]
-    ),
-  },
-  {
-    identifier: "doctor",
-    name: "Doctor",
-    access: describeAccess(
-      [
-        "view-demographics",
-        "search-patients",
-        "view-history",
-        "manage-queues",
-        "record-vital-signs",
-        "record-diagnoses",
-        "prescribe",
-        "complete-visits",
-        "view-referrals",
-        "create-referrals",
-        "manage-prices",
-        "view-prescriptions",
-      ],
-      [
-        "edit-demographics",
-        "review-prescriptions",
-        "view-laboratory-requests",
-        "record-specimens",
-      ]
-    ),
-  },
-  {
-    identifier: "nurse",
-    name: "Nurse",
-    access: describeAccess(
-      [
-        "view-demographics",
-        "edit-demographics",
-        "search-patients",
-        "view-history",
-        "check-in",
-        "manage-queues",
-        "record-vital-signs",
-        "view-referrals",
-        "view-prescriptions",
-        "view-laboratory-requests",
-      ],
-      ["record-diagnoses"]
-    ),
-  },
-  {
-    identifier: "front-desk",
-    name: "Front desk",
-    access: describeAccess(
-      [
-        "view-demographics",
-        "edit-demographics",
-        "search-patients",
-        "view-referrals",
-      ],
-      ["view-history"]
-    ),
-  },
-  {
-    identifier: "cashier",
-    name: "Cashier",
-    access: describeAccess(
-      [
-        "search-patients",
-        "create-invoices",
-        "collect-payments",
-        "issue-receipts",
-        "manage-prices",
-      ],
-      ["view-history"]
-    ),
-  },
-  {
-    identifier: "laboratory-staff",
-    name: "Laboratory staff",
-    access: describeAccess(
-      [
-        "search-patients",
-        "view-laboratory-requests",
-        "record-specimens",
-        "enter-results",
-        "release-results",
-      ],
-      ["view-demographics", "view-history"]
-    ),
-  },
-  {
-    identifier: "pharmacy",
-    name: "Pharmacy",
-    access: describeAccess(
-      [
-        "search-patients",
-        "view-prescriptions",
-        "review-prescriptions",
-        "dispense",
-      ],
-      ["view-demographics", "view-history"]
-    ),
-  },
-] as const;
-
-/** A new custom role starts with no access to anything. */
-export function createNoAccess() {
-  return describeAccess([]);
-}
+/**
+ * Permission codes read `namespace:action`, and the namespace is how the
+ * matrix groups its rows. A namespace with no entry here falls back to its
+ * own name, so a permission the platform adds still appears.
+ */
+export const PERMISSION_GROUP_LABELS: Readonly<Record<string, string>> = {
+  org: "Organisation",
+  branch: "Branches",
+  staff: "Staff",
+  role: "Roles and permissions",
+  partner: "Partners",
+  device: "Devices",
+  audit: "Audit log",
+  support: "Okrena Health support",
+  subscription: "Plan and billing",
+  patient: "Patients",
+  note: "Clinical notes",
+  order: "Orders and results",
+  orderset: "Order sets",
+  result: "Results",
+  billing: "Billing and payments",
+  sensitive: "Sensitive records",
+  schedule: "Calendars",
+  appointment: "Appointments",
+  queue: "Queues",
+  triage: "Triage",
+  admission: "Admissions and beds",
+  prescription: "Prescribing",
+  medication: "Medicines",
+  "record-request": "Patients' record requests",
+  "shared-record": "Records shared by patients",
+  report: "Statistical returns",
+  formulary: "Paediatric dose guide",
+  "theatre-store": "Theatre store",
+};

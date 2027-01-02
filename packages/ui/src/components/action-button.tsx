@@ -4,6 +4,7 @@ import { forwardRef, type ReactNode } from "react";
 import { LoaderIcon } from "@okrenahealth/icons";
 import {
   Button as ShadcnButton,
+  buttonVariants,
   type ButtonProperties as ShadcnButtonProperties,
 } from "@okrenahealth/ui/primitives/button";
 
@@ -59,5 +60,17 @@ const ActionButton = forwardRef<HTMLButtonElement, ActionButtonProperties>(
 
 ActionButton.displayName = "ActionButton";
 
-export { ActionButton };
-export type { ActionButtonProperties };
+/**
+ * The classes that give an action its shape, so a link can look like one
+ * without a button being wrapped in an anchor. This module owns them because
+ * it is the only place allowed to reach for the button primitive; take them
+ * from here rather than from the primitive, and render `ActionLink` rather
+ * than applying them by hand.
+ */
+const actionAppearance = buttonVariants;
+
+type ActionVariant = ShadcnButtonProperties["variant"];
+type ActionSize = ShadcnButtonProperties["size"];
+
+export { ActionButton, actionAppearance };
+export type { ActionButtonProperties, ActionSize, ActionVariant };

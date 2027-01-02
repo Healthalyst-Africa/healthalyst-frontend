@@ -7,6 +7,7 @@ export type OrganizationAppLinks = {
   signIn: string;
   forgotPassword: string;
   application: string;
+  organizationSetup: string;
   accountSecurity: string;
   organizationSettings: string;
   team: string;
@@ -14,7 +15,7 @@ export type OrganizationAppLinks = {
 };
 
 /**
- * Account set-up, settings and account security
+ * Setting the organisation up, settings and account security
  * are owned by the account hub. Desktop browsers also sign in there; phones,
  * tablets and the installed app sign in on HealthSchedule's own page. Links
  * name HealthSchedule so sign-in opens it afterwards and account security
@@ -27,6 +28,7 @@ export function getOrganizationAppLinks(): OrganizationAppLinks | null {
     signIn: `${organizationAppAddress}${ORGANIZATION_APP_ROUTES.signIn}?product=${ORGANIZATION_APP_ROUTES.product}`,
     forgotPassword: `${organizationAppAddress}${ORGANIZATION_APP_ROUTES.forgotPassword}`,
     application: `${organizationAppAddress}${ORGANIZATION_APP_ROUTES.application}`,
+    organizationSetup: `${organizationAppAddress}${ORGANIZATION_APP_ROUTES.organizationSetup}`,
     accountSecurity: `${organizationAppAddress}${ORGANIZATION_APP_ROUTES.accountSecurity}?product=${ORGANIZATION_APP_ROUTES.product}`,
     organizationSettings: `${organizationAppAddress}${ORGANIZATION_APP_ROUTES.organizationSettings}`,
     team: `${organizationAppAddress}${ORGANIZATION_APP_ROUTES.team}`,

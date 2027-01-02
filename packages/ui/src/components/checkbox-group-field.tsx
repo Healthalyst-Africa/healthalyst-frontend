@@ -62,7 +62,9 @@ export function CheckboxGroupField({
       aria-invalid={Boolean(error) || undefined}
       className={cn("flex min-w-0 flex-col gap-2 outline-none", className)}
     >
-      <legend className="text-sm font-medium">
+      {/* The size of the field labels beside it and heavier than them, so
+          the group it opens is easy to pick out. */}
+      <legend className="text-base font-semibold leading-normal">
         <FieldLabelText label={legend} required={required} />
       </legend>
       {description && (

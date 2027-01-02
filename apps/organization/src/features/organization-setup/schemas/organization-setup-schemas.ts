@@ -1,6 +1,5 @@
 import { z } from "zod";
 import {
-  ACCESS_LEVELS,
   NIGERIAN_PHONE_PATTERN,
   ORGANIZATION_SETUP_LIMITS as LIMITS,
 } from "~/features/organization-setup/config/organization-setup-options";
@@ -181,24 +180,11 @@ export const servicesStepSchema = z.object({
   services: z.array(serviceSchema),
 });
 
-const accessLevelValues = ACCESS_LEVELS.map((level) => level.value);
-
-export const roleSchema = z.object({
-  identifier: z.string(),
-  name: requiredText("the role name", LIMITS.name),
-  description: z.string().trim().max(LIMITS.description),
-  isStandard: z.boolean(),
-  access: z.record(z.string(), z.enum(accessLevelValues)),
-});
-
-export const rolesStepSchema = z.object({
-  roles: z.array(roleSchema).min(1, { error: "Keep at least one role." }),
-});
-
 /** The "Add custom role" pop-up. */
+/** The "Add custom role" pop-up asks only for a name; the platform's role
+ *  body is a name and a set of permissions. */
 export const newRoleSchema = z.object({
   name: requiredText("the role name", LIMITS.name),
-  description: requiredText("a description", LIMITS.description),
 });
 
 export const staffMemberSchema = z.object({
@@ -283,7 +269,6 @@ export type BranchValues = z.input<typeof branchSchema>;
 export type DepartmentValues = z.input<typeof departmentSchema>;
 export type WardValues = z.input<typeof wardSchema>;
 export type ServiceValues = z.input<typeof serviceSchema>;
-export type RoleValues = z.input<typeof roleSchema>;
 export type StaffMemberValues = z.input<typeof staffMemberSchema>;
 export type RegistrationNumberValues = z.input<
   typeof registrationNumberStepSchema
