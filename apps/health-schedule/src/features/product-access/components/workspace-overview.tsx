@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
-import { SetupChecklist } from "@okrenahealth/ui/components/setup-checklist";
 import {
   WorkCardGrid,
   type WorkCard,
@@ -32,15 +31,9 @@ import {
   useVisitBoard,
 } from "~/features/patient-flow/hooks/use-patient-flow";
 import {
-  buildSetupSteps,
   countPatients,
   countWaiting,
 } from "~/features/product-access/utilities/todays-work";
-import { SCHEDULE_PERMISSIONS } from "~/features/schedule-setup/config/schedule-setup";
-import {
-  useAppointmentTypes,
-  useScheduleCalendars,
-} from "~/features/schedule-setup/hooks/use-schedule-setup";
 import { SENSITIVE_RECORD_PERMISSIONS } from "~/features/sensitive-records/config/sensitive-records";
 import { useEmergencyAccessGrants } from "~/features/sensitive-records/hooks/use-sensitive-records";
 import { useWorkspace } from "~/shared/workspace/workspace-context";
@@ -76,7 +69,6 @@ export function WorkspaceOverview() {
 
   const canCheckIn = can(PATIENT_FLOW_PERMISSIONS.checkIn);
   const canReadQueues = can(PATIENT_FLOW_PERMISSIONS.readQueues);
-  const canManageSchedule = can(SCHEDULE_PERMISSIONS.manage);
   const canReviewAccess = can(SENSITIVE_RECORD_PERMISSIONS.reviewAccess);
 
   const dayBoardQuery = useDayBoard(
@@ -96,8 +88,6 @@ export function WorkspaceOverview() {
   const accessGrantsQuery = useEmergencyAccessGrants(true, canReviewAccess);
   const canOrder = can(ORDER_PERMISSIONS.create);
   const resultsInboxQuery = useResultsInbox(canOrder);
-  const calendarsQuery = useScheduleCalendars();
-  const appointmentTypesQuery = useAppointmentTypes();
 
   const queues = queueSummariesQuery.data;
   const triageWaiting = countWaiting(queues, "TRIAGE");
@@ -196,19 +186,6 @@ export function WorkspaceOverview() {
     });
   }
 
-  const setupSteps = buildSetupSteps({
-    calendars: calendarsQuery.data ?? [],
-    appointmentTypes: appointmentTypesQuery.data ?? [],
-  });
-  const setupLoading =
-    calendarsQuery.isPending || appointmentTypesQuery.isPending;
-  const isSetupComplete = setupSteps.every((step) => step.isComplete);
-  const showsSetup =
-    canManageSchedule &&
-    !calendarsQuery.isError &&
-    !appointmentTypesQuery.isError &&
-    (setupLoading || !isSetupComplete);
-
   // One dashboard for everybody; what fills it is the person's role. The
   // front desk is built to its design, and the rest of the roles keep the
   // cards for the jobs their permissions allow until theirs are drawn.
@@ -237,7 +214,7 @@ export function WorkspaceOverview() {
               linkComponent={Link}
               leadingIcon={<RegisterPatientIcon aria-hidden="true" />}
             >
-              Register a new patient
+              New patient
             </ActionLink>
           )}
       </div>
@@ -266,14 +243,6 @@ export function WorkspaceOverview() {
       <TourOffer />
       {branchSelection.status !== "selected" && (
         <BranchSelectionNotice branchSelection={branchSelection} />
-      )}
-      {showsSetup && (
-        <SetupChecklist
-          heading="Before you see patients"
-          steps={setupSteps}
-          isLoading={setupLoading}
-          linkComponent={Link}
-        />
       )}
       {isFrontDesk ? (
         <FrontDeskDashboard />

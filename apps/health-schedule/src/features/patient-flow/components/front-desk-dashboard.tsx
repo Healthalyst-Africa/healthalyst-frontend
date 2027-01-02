@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   AppointmentsIcon,
@@ -14,9 +15,13 @@ import { AppointmentCardList } from "@okrenahealth/ui/components/appointment-car
 import type { AppointmentCardItem } from "@okrenahealth/ui/components/appointment-card-list";
 import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
 import { DataTable } from "@okrenahealth/ui/components/data-table";
+import { EmptyState } from "@okrenahealth/ui/components/empty-state";
+import { FilterBar } from "@okrenahealth/ui/components/filter-bar";
 import { MetricSummary } from "@okrenahealth/ui/components/metric-summary";
 import { StateNotice } from "@okrenahealth/ui/components/notice-banner";
 import type { DataTableColumn } from "@okrenahealth/ui/types/data-table";
+import { WaitingLineIllustration } from "@okrenahealth/ui/illustrations/waiting-line-illustration";
+import { EntranceIllustration } from "@okrenahealth/ui/illustrations/entrance-illustration";
 import { HEALTH_SCHEDULE_ROUTES } from "~/config/routes";
 import { BILLING_PERMISSIONS } from "~/features/billing/config/billing";
 import { useOwingAccounts } from "~/features/billing/hooks/use-billing";
@@ -51,6 +56,9 @@ import { useWorkspace } from "~/shared/workspace/workspace-context";
 /** The column of appointments shows this many before "View all". */
 const LISTED_APPOINTMENTS = 4;
 
+/** Rows to a page of the queue, as the design's footer states it. */
+const QUEUE_PAGE_SIZE = 10;
+
 /**
  * What the front desk needs on opening the workspace: how the day stands,
  * who is in the building and who is still expected.
@@ -81,6 +89,47 @@ export function FrontDeskDashboard() {
   const owingAccountsQuery = useOwingAccounts(canReadBilling);
 
   const visits = visitBoardQuery.data?.data ?? [];
+  const [queueSearch, setQueueSearch] = useState("");
+  const [departmentFilter, setDepartmentFilter] = useState("");
+  const [queuePage, setQueuePage] = useState(1);
+
+  const departmentOptions = useMemo(() => {
+    const names = new Set<string>();
+    for (const visit of visits) {
+      if (visit.current?.departmentName)
+        names.add(visit.current.departmentName);
+    }
+    return [...names]
+      .sort((first, second) => first.localeCompare(second))
+      .map((name) => ({ value: name, label: name }));
+  }, [visits]);
+
+  const matchingVisits = useMemo(() => {
+    const wanted = queueSearch.trim().toLowerCase();
+    return visits.filter((visit) => {
+      const inDepartment =
+        !departmentFilter || visit.current?.departmentName === departmentFilter;
+      if (!inDepartment) return false;
+      if (!wanted) return true;
+      const name = describePatientName(visit.patient).toLowerCase();
+      return (
+        name.includes(wanted) ||
+        visit.patient.patientNumber.toLowerCase().includes(wanted) ||
+        visit.token.toLowerCase().includes(wanted)
+      );
+    });
+  }, [visits, queueSearch, departmentFilter]);
+
+  const queuePageCount = Math.max(
+    1,
+    Math.ceil(matchingVisits.length / QUEUE_PAGE_SIZE)
+  );
+  // A narrowed list can be shorter than the page the reader was on.
+  const shownQueuePage = Math.min(queuePage, queuePageCount);
+  const pagedVisits = matchingVisits.slice(
+    (shownQueuePage - 1) * QUEUE_PAGE_SIZE,
+    shownQueuePage * QUEUE_PAGE_SIZE
+  );
   const queues = queueSummariesQuery.data;
   const triageWaiting = (queues ?? [])
     .filter((queue) => queue.kind === "TRIAGE")
@@ -237,7 +286,7 @@ export function FrontDeskDashboard() {
           <ContentPanel
             heading="Today&rsquo;s patient queue"
             headingLevel={2}
-            description="Everyone in the building and how far their visit has got."
+            description="Current visits and their progress."
             headingAccessory={
               <ActionLink
                 href={HEALTH_SCHEDULE_ROUTES.queues}
@@ -250,6 +299,32 @@ export function FrontDeskDashboard() {
               </ActionLink>
             }
           >
+            <FilterBar
+              accessibleLabel="Narrow the patient queue"
+              identifier="patient-queue"
+              search={{
+                label: "Search the queue",
+                placeholder: "Search name, patient number or queue number",
+                value: queueSearch,
+                onValueChange: (value) => {
+                  setQueueSearch(value);
+                  setQueuePage(1);
+                },
+              }}
+              filters={[
+                {
+                  key: "department",
+                  label: "Department",
+                  options: departmentOptions,
+                  allOptionsLabel: "All departments",
+                  value: departmentFilter,
+                  onValueChange: (value) => {
+                    setDepartmentFilter(value);
+                    setQueuePage(1);
+                  },
+                },
+              ]}
+            />
             <DataTable
               accessibleLabel="Patients in the building"
               columns={queueColumns}
@@ -266,13 +341,30 @@ export function FrontDeskDashboard() {
                         retryLabel: "Try again",
                         onRetry: () => void visitBoardQuery.refetch(),
                       }
-                    : { status: "ready", rows: visits }
+                    : { status: "ready", rows: pagedVisits }
               }
-              emptyState={{
-                title: "Nobody is in the building yet",
-                description:
-                  "Patients appear here as soon as the front desk checks them in.",
+              maximumVisibleRows={QUEUE_PAGE_SIZE}
+              pagination={{
+                pageSize: QUEUE_PAGE_SIZE,
+                page: shownQueuePage,
+                pageCount: queuePageCount,
+                onPageChange: setQueuePage,
               }}
+              emptyState={
+                visits.length > 0
+                  ? {
+                      illustration: <WaitingLineIllustration />,
+                      title: "No patient matches those filters",
+                      description:
+                        "Try a different name or number, or show every department.",
+                    }
+                  : {
+                      illustration: <EntranceIllustration />,
+                      title: "Nobody is in the building yet",
+                      description:
+                        "Patients appear here as soon as the front desk checks them in.",
+                    }
+              }
             />
           </ContentPanel>
         )}
@@ -281,7 +373,15 @@ export function FrontDeskDashboard() {
           <ContentPanel
             heading="Upcoming appointments"
             headingLevel={2}
-            description="Booked for today and not here yet."
+            description="Today&rsquo;s schedule."
+            headingAccessory={
+              awaited.length > 0 ? (
+                <span className="rounded-field bg-muted px-2 py-0.5 text-support font-semibold tabular-nums">
+                  {awaited.length}
+                  <span className="sr-only"> still to arrive</span>
+                </span>
+              ) : undefined
+            }
           >
             {dayBoardQuery.isError ? (
               <StateNotice
@@ -303,9 +403,12 @@ export function FrontDeskDashboard() {
                   linkComponent={Link}
                 />
                 {!dayBoardQuery.isPending && awaited.length === 0 && (
-                  <p className="text-body text-muted-foreground">
-                    Everyone booked for today has arrived.
-                  </p>
+                  <EmptyState
+                    surface="plain"
+                    illustration={<EntranceIllustration />}
+                    title="Everyone booked for today has arrived"
+                    description="Appointments still to come appear here."
+                  />
                 )}
                 {awaited.length > LISTED_APPOINTMENTS && (
                   <ActionLink

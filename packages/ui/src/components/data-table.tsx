@@ -17,6 +17,7 @@ import type { DataTableProperties } from "@okrenahealth/ui/types/data-table";
 import { DataTableCardList } from "./data-table/data-table-card-list";
 import { DataTableCellContent } from "./data-table/data-table-cell-content";
 import { DataTableMessage } from "./data-table/data-table-message";
+import { DataTablePaginationBar } from "./data-table/data-table-pagination";
 import { DataTableRowActions } from "./data-table/data-table-row-actions";
 import { ROW_EMPHASIS_CLASS_NAMES } from "./data-table/data-table-row-emphasis";
 
@@ -58,6 +59,7 @@ export function DataTable<RowData>({
   getRowActions,
   getRowActionsLabel,
   getRowEmphasis,
+  pagination,
   maximumVisibleRows = DEFAULT_MAXIMUM_VISIBLE_ROWS,
 }: DataTableProperties<RowData>) {
   const isScrollable =
@@ -266,6 +268,12 @@ export function DataTable<RowData>({
           )}
         </CardContent>
       </Card>
+      {pagination && state.status === "ready" && pagination.pageCount > 0 && (
+        <DataTablePaginationBar
+          accessibleLabel={accessibleLabel}
+          pagination={pagination}
+        />
+      )}
     </>
   );
 }

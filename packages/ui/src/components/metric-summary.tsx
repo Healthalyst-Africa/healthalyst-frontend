@@ -41,9 +41,14 @@ export function MetricSummary({
       aria-busy={isLoading || undefined}
     >
       {items.map((item) => (
-        <Card key={item.label} className="rounded-tile border-0 shadow-raised">
-          <CardContent className="p-5">
-            <dl className="flex min-h-[8.5rem] flex-col gap-3">
+        <Card
+          key={item.label}
+          // The design's tile: a plain white card, 10 px corners, no
+          // shadow and no border, 136 px tall including its padding.
+          className="min-h-[8.5rem] rounded-tile border-0 shadow-none"
+        >
+          <CardContent className="h-full p-5">
+            <dl className="flex h-full flex-col gap-3">
               <dt className="flex items-start justify-between gap-3 text-body font-semibold">
                 {item.label}
                 {item.icon && (
