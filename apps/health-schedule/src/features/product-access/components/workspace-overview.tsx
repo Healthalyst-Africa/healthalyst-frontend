@@ -21,6 +21,7 @@ import { BranchSelectionNotice } from "~/features/branch-selection/components/br
 import { getOrganizationAppLinks } from "~/features/organization-access/services/organization-app-links";
 import { useOrganizationSetupProgressQuery } from "~/features/product-access/hooks/use-organization-setup-progress";
 import { TourOffer } from "~/features/guided-tours/components/tour-offer";
+import { EmergencyIntakeAction } from "~/features/patient-flow/components/emergency-intake-action";
 import { FrontDeskDashboard } from "~/features/patient-flow/components/front-desk-dashboard";
 import { ORDER_PERMISSIONS } from "~/features/orders/config/orders";
 import { useResultsInbox } from "~/features/orders/hooks/use-orders";
@@ -206,17 +207,20 @@ export function WorkspaceOverview() {
                 : `Here is today at ${branch.name}.`}
           </p>
         </div>
-        {branch &&
-          isFrontDesk &&
-          can(PATIENT_FLOW_PERMISSIONS.registerPatients) && (
-            <ActionLink
-              href={HEALTH_SCHEDULE_ROUTES.frontDesk}
-              linkComponent={Link}
-              leadingIcon={<RegisterPatientIcon aria-hidden="true" />}
-            >
-              New patient
-            </ActionLink>
-          )}
+        {branch && isFrontDesk && (
+          <div className="flex flex-wrap items-center gap-2">
+            <EmergencyIntakeAction />
+            {can(PATIENT_FLOW_PERMISSIONS.registerPatients) && (
+              <ActionLink
+                href={HEALTH_SCHEDULE_ROUTES.frontDesk}
+                linkComponent={Link}
+                leadingIcon={<RegisterPatientIcon aria-hidden="true" />}
+              >
+                New patient
+              </ActionLink>
+            )}
+          </div>
+        )}
       </div>
       {needsOrganizationSetup && organizationAppLinks && (
         <NoticeBanner
