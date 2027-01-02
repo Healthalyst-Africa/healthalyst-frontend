@@ -11,7 +11,7 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
-    "@tabler/icons-react": "^3.57.0"
+    "@tabler/icons-react": "^3.60.0"
   },
   "peerDependencies": {
     "react": ">=18.2.0"
@@ -19,7 +19,7 @@
   "devDependencies": {
     "@okrenahealth/eslint-config": "workspace:*",
     "@okrenahealth/typescript-config": "workspace:*",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "eslint": "^10.17.0",
     "typescript": "^5.9.3"
   }
