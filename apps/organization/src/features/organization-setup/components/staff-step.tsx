@@ -1,8 +1,15 @@
 "use client";
 
-import { AddIcon } from "@okrenahealth/icons";
+import { AddIcon, ImportSheetIcon } from "@okrenahealth/icons";
 import { ActionButton } from "@okrenahealth/ui/components/action-button";
-import { FormSection } from "@okrenahealth/ui/components/form-section";
+import {
+  FormEntryCard,
+  FormEntryList,
+} from "@okrenahealth/ui/components/form-entry-list";
+import {
+  FormFieldCell,
+  FormFieldRow,
+} from "@okrenahealth/ui/components/form-field-row";
 import { SelectField } from "@okrenahealth/ui/components/select-field";
 import { TextField } from "@okrenahealth/ui/components/text-field";
 import { STAFF_TITLE_OPTIONS } from "~/features/organization-setup/config/organization-setup-options";
@@ -18,8 +25,10 @@ import {
 } from "~/features/organization-setup/utilities/organization-setup-draft";
 import { usePlatformSession } from "~/infrastructure/auth/platform-session-provider";
 import { useTeamRolesQuery } from "~/features/team-management/hooks/use-team-roles";
-import { SetupEntryCard } from "~/features/organization-setup/components/setup-entry-card";
 import { SetupStepForm } from "~/features/organization-setup/components/setup-step-form";
+
+/** The design holds the title to its own width while the rest share the row. */
+const TITLE_FIELD_WIDTH = 114;
 
 export function StaffStep() {
   const { draft, updateSection, completeStep } = useOrganizationSetupDraft();
@@ -45,10 +54,6 @@ export function StaffStep() {
     value: role.id,
     label: role.name,
   }));
-  const branchOptions = draft.branches.map((branch, index) => ({
-    value: branch.identifier,
-    label: branch.name.trim() || `Branch ${index + 1}`,
-  }));
 
   function updateMember(index: number, changes: Partial<StaffMemberValues>) {
     updateSection("staff", (current) =>
@@ -70,112 +75,148 @@ export function StaffStep() {
         return true;
       }}
     >
-      {staff.length === 0 && (
-        <p className="text-muted-foreground">
-          No staff yet. You can add your team now or later.
-        </p>
-      )}
-      {staff.map((member, index) => {
-        const path = (name: keyof StaffMemberValues) =>
-          `staff.${index}.${name}`;
-        const fullName = [member.firstName, member.lastName]
-          .map((part) => part.trim())
-          .filter(Boolean)
-          .join(" ");
-        const heading = fullName || `Staff member ${index + 1}`;
-
-        function choice(
-          name:
-            | "title"
-            | "departmentIdentifier"
-            | "roleIdentifier"
-            | "branchIdentifier",
-          label: string,
-          options: readonly { value: string; label: string }[]
-        ) {
-          return (
-            <SelectField
-              id={fieldIdentifier(path(name))}
-              label={label}
-              placeholder={`Select ${label.toLowerCase()}`}
-              required
-              options={options}
-              value={member[name]}
-              error={fieldErrors[path(name)]}
-              onValueChange={(value) => updateMember(index, { [name]: value })}
-            />
-          );
-        }
-
-        function text(
-          name: "firstName" | "lastName" | "email",
-          label: string,
-          type = "text"
-        ) {
-          return (
-            <TextField
-              id={fieldIdentifier(path(name))}
-              label={label}
-              type={type}
-              required
-              value={member[name]}
-              error={fieldErrors[path(name)]}
-              onChange={(changeEvent) =>
-                updateMember(index, { [name]: changeEvent.target.value })
+      <FormEntryList
+        actions={
+          <>
+            <ActionButton
+              type="button"
+              variant="outline"
+              className="rounded-full"
+              leadingIcon={<AddIcon />}
+              onClick={() =>
+                updateSection("staff", (current) => [
+                  ...current,
+                  createEmptyStaffMember(),
+                ])
               }
-            />
-          );
+            >
+              Add staff
+            </ActionButton>
+            {/*
+              The design's second action, disabled until the import behind it
+              exists. Reading a sheet of people into this step, and showing
+              what it found before any account is made, is still to be built,
+              so this must not look ready to someone setting their
+              organisation up.
+            */}
+            <ActionButton
+              type="button"
+              variant="outline"
+              className="rounded-full"
+              leadingIcon={<ImportSheetIcon />}
+              disabled
+            >
+              Import from sheet
+            </ActionButton>
+          </>
         }
+      >
+        {staff.map((member, index) => {
+          const path = (name: keyof StaffMemberValues) =>
+            `staff.${index}.${name}`;
+          const fullName = [member.firstName, member.lastName]
+            .map((part) => part.trim())
+            .filter(Boolean)
+            .join(" ");
+          const memberName = fullName || `staff member ${index + 1}`;
 
-        return (
-          <SetupEntryCard
-            key={member.identifier}
-            heading={heading}
-            removeLabel={`Remove ${heading}`}
-            onRemove={() =>
-              updateSection("staff", (current) =>
-                current.filter(
-                  (candidate) => candidate.identifier !== member.identifier
-                )
-              )
-            }
-          >
-            <div className="flex flex-col gap-6">
-              <FormSection title="Personal details">
-                {choice("title", "Title", STAFF_TITLE_OPTIONS)}
-                {text("firstName", "First name")}
-                {text("lastName", "Last name")}
-                {text("email", "Work email address", "email")}
-              </FormSection>
-              <FormSection title="Role and access">
-                {choice(
-                  "departmentIdentifier",
-                  "Department",
-                  departmentOptions
-                )}
-                {choice("roleIdentifier", "Role", roleOptions)}
-                {choice("branchIdentifier", "Branch", branchOptions)}
-              </FormSection>
-            </div>
-          </SetupEntryCard>
-        );
-      })}
-      <div>
-        <ActionButton
-          type="button"
-          variant="outline"
-          className="rounded-full"
-          leadingIcon={<AddIcon />}
-          onClick={() =>
-            updateSection("staff", (current) => [
-              ...current,
-              createEmptyStaffMember(),
-            ])
+          function choice(
+            name: "title" | "departmentIdentifier" | "roleIdentifier",
+            label: string,
+            placeholder: string,
+            options: readonly { value: string; label: string }[]
+          ) {
+            return (
+              <SelectField
+                id={fieldIdentifier(path(name))}
+                label={label}
+                placeholder={placeholder}
+                required
+                options={options}
+                value={member[name]}
+                error={fieldErrors[path(name)]}
+                onValueChange={(value) =>
+                  updateMember(index, { [name]: value })
+                }
+              />
+            );
           }
-        >
-          Add staff member
-        </ActionButton>
-      </div>
+
+          function text(
+            name: "firstName" | "lastName" | "email",
+            label: string,
+            placeholder: string,
+            type = "text"
+          ) {
+            return (
+              <TextField
+                id={fieldIdentifier(path(name))}
+                label={label}
+                type={type}
+                placeholder={placeholder}
+                required
+                value={member[name]}
+                error={fieldErrors[path(name)]}
+                onChange={(changeEvent) =>
+                  updateMember(index, { [name]: changeEvent.target.value })
+                }
+              />
+            );
+          }
+
+          return (
+            <FormEntryCard
+              key={member.identifier}
+              removeLabel={`Remove ${memberName}`}
+              onRemove={() =>
+                updateSection("staff", (current) =>
+                  current.filter(
+                    (candidate) => candidate.identifier !== member.identifier
+                  )
+                )
+              }
+            >
+              <FormFieldRow>
+                <FormFieldCell width={TITLE_FIELD_WIDTH}>
+                  {choice(
+                    "title",
+                    "Title",
+                    "Select title",
+                    STAFF_TITLE_OPTIONS
+                  )}
+                </FormFieldCell>
+                <FormFieldCell>
+                  {text("firstName", "First Name", "Enter staff first name")}
+                </FormFieldCell>
+                <FormFieldCell>
+                  {text("lastName", "Last Name", "Enter staff last name")}
+                </FormFieldCell>
+              </FormFieldRow>
+              <FormFieldRow>
+                <FormFieldCell>
+                  {choice(
+                    "departmentIdentifier",
+                    "Department",
+                    "Select department",
+                    departmentOptions
+                  )}
+                </FormFieldCell>
+                <FormFieldCell>
+                  {choice("roleIdentifier", "Role", "Select role", roleOptions)}
+                </FormFieldCell>
+                <FormFieldCell>
+                  {text(
+                    "email",
+                    "Work Email",
+                    "eg. email@yourhospital.com",
+                    "email"
+                  )}
+                </FormFieldCell>
+              </FormFieldRow>
+            </FormEntryCard>
+          );
+        })}
+      </FormEntryList>
     </SetupStepForm>
   );
 }

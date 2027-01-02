@@ -34,6 +34,7 @@ module.exports = {
           foreground: "hsl(var(--card-foreground))",
         },
         "surface-form": "hsl(var(--surface-form))",
+        "surface-form-border": "hsl(var(--surface-form-border))",
         popover: {
           DEFAULT: "hsl(var(--popover))",
           foreground: "hsl(var(--popover-foreground))",

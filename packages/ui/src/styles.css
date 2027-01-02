@@ -16,6 +16,8 @@
   --card-foreground: var(--foreground);
   /* Form card surface #FAFAFF: a hair cooler than the white page. */
   --surface-form: 240 100% 99.02%;
+  /* Primary 100 #D7E0DA: the edge of a white card on the form surface. */
+  --surface-form-border: 140 12.68% 86.08%;
   --popover: var(--card);
   --popover-foreground: var(--foreground);
   /* Forest #13301E. */

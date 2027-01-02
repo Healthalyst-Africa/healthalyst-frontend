@@ -195,7 +195,6 @@ export const staffMemberSchema = z.object({
   email: emailAddress,
   departmentIdentifier: requiredChoice("a department"),
   roleIdentifier: requiredChoice("a role"),
-  branchIdentifier: requiredChoice("a branch"),
 });
 
 export const staffStepSchema = z.object({ staff: z.array(staffMemberSchema) });
