@@ -4,6 +4,14 @@ import { useState } from "react";
 import { AddIcon } from "@okrenahealth/icons";
 import { ActionButton } from "@okrenahealth/ui/components/action-button";
 import { CheckboxGroupField } from "@okrenahealth/ui/components/checkbox-group-field";
+import {
+  FormEntryCard,
+  FormEntryList,
+} from "@okrenahealth/ui/components/form-entry-list";
+import {
+  FormFieldCell,
+  FormFieldRow,
+} from "@okrenahealth/ui/components/form-field-row";
 import { FormSection } from "@okrenahealth/ui/components/form-section";
 import { RecordTabs } from "@okrenahealth/ui/components/record-tabs";
 import { SelectField } from "@okrenahealth/ui/components/select-field";
@@ -26,7 +34,6 @@ import {
   createEmptyPartner,
   fieldIdentifier,
 } from "~/features/organization-setup/utilities/organization-setup-draft";
-import { SetupEntryCard } from "~/features/organization-setup/components/setup-entry-card";
 import { SetupStepForm } from "~/features/organization-setup/components/setup-step-form";
 
 type PartnersTab = "insurers" | "partners";
@@ -64,17 +71,45 @@ export function PartnersStep() {
     }
   }
 
+  /**
+   * The branches that work with one provider or partner, drawn as a row of
+   * boxes the width of the fields above them.
+   */
+  function branchesField(
+    prefix: string,
+    description: string,
+    value: readonly string[],
+    onChange: (branchIdentifiers: string[]) => void
+  ) {
+    return (
+      <CheckboxGroupField
+        id={fieldIdentifier(`${prefix}.branchIdentifiers`)}
+        legend="Applicable Branches"
+        description={description}
+        variant="card"
+        options={branchOptions}
+        value={value}
+        error={fieldErrors[`${prefix}.branchIdentifiers`]}
+        emptyMessage="Add a branch in step 2 first."
+        onValueChange={onChange}
+      />
+    );
+  }
+
+  /** Who to speak to at the organisation, on every kind of record here. */
   function contactFields(
     prefix: string,
+    description: string,
     values: { contactName: string; email: string; phone: string },
     onChange: (changes: Partial<typeof values>) => void
   ) {
     return (
-      <FormSection title="Contact details">
+      <FormSection title="Contact Details" description={description}>
         <div className="sm:col-span-2">
           <TextField
             id={fieldIdentifier(`${prefix}.contactName`)}
-            label="Contact person"
+            label="Contact Person"
+            placeholder="Full name"
             value={values.contactName}
             error={fieldErrors[`${prefix}.contactName`]}
             onChange={(changeEvent) =>
@@ -84,8 +119,9 @@ export function PartnersStep() {
         </div>
         <TextField
           id={fieldIdentifier(`${prefix}.email`)}
-          label="Email address"
+          label="Email"
           type="email"
+          placeholder="Enter email"
           value={values.email}
           error={fieldErrors[`${prefix}.email`]}
           onChange={(changeEvent) =>
@@ -94,9 +130,9 @@ export function PartnersStep() {
         />
         <TextField
           id={fieldIdentifier(`${prefix}.phone`)}
-          label="Phone number"
+          label="Phone Number"
           type="tel"
-          placeholder="08012345678"
+          placeholder="Enter phone number"
           value={values.phone}
           error={fieldErrors[`${prefix}.phone`]}
           onChange={(changeEvent) =>
@@ -108,15 +144,15 @@ export function PartnersStep() {
   }
 
   const insurersContent = (
-    <div className="flex flex-col gap-6 pt-4">
+    <div className="flex flex-col gap-4">
       {insurers.map((insurer, index) => {
         const prefix = `insurers.${index}`;
-        const heading = insurer.name.trim() || `HMO ${index + 1}`;
+        const name = insurer.name.trim() || `HMO ${index + 1}`;
         return (
-          <SetupEntryCard
+          <FormEntryCard
             key={insurer.identifier}
-            heading={heading}
-            removeLabel={`Remove ${heading}`}
+            removeLabel={`Remove ${name}`}
+            removePlacement="top"
             onRemove={() =>
               updateSection("insurers", (current) =>
                 current.filter(
@@ -125,23 +161,25 @@ export function PartnersStep() {
               )
             }
           >
-            <div className="flex flex-col gap-6">
-              <FormSection title="HMO details">
+            <FormFieldRow>
+              <FormFieldCell>
                 <TextField
                   id={fieldIdentifier(`${prefix}.name`)}
-                  label="HMO or insurance provider name"
+                  label="HMO / Insurance Provider Name"
                   required
+                  placeholder="Enter HMO name"
                   value={insurer.name}
                   error={fieldErrors[`${prefix}.name`]}
                   onChange={(changeEvent) =>
                     updateInsurer(index, { name: changeEvent.target.value })
                   }
                 />
+              </FormFieldCell>
+              <FormFieldCell>
                 <SelectField
                   id={fieldIdentifier(`${prefix}.paymentArrangement`)}
-                  label="Payment arrangement"
-                  placeholder="Select an arrangement"
-                  required
+                  label="Payment Arrangement"
+                  placeholder="Select payment arrangement"
                   options={HMO_PAYMENT_ARRANGEMENT_OPTIONS}
                   value={insurer.paymentArrangement}
                   error={fieldErrors[`${prefix}.paymentArrangement`]}
@@ -149,26 +187,21 @@ export function PartnersStep() {
                     updateInsurer(index, { paymentArrangement: value })
                   }
                 />
-                <CheckboxGroupField
-                  id={fieldIdentifier(`${prefix}.branchIdentifiers`)}
-                  className="sm:col-span-2"
-                  legend="Branches"
-                  description="Choose every branch that accepts this HMO."
-                  required
-                  options={branchOptions}
-                  value={insurer.branchIdentifiers}
-                  error={fieldErrors[`${prefix}.branchIdentifiers`]}
-                  emptyMessage="Add a branch in step 2 first."
-                  onValueChange={(value) =>
-                    updateInsurer(index, { branchIdentifiers: value })
-                  }
-                />
-              </FormSection>
-              {contactFields(prefix, insurer, (changes) =>
-                updateInsurer(index, changes)
-              )}
-            </div>
-          </SetupEntryCard>
+              </FormFieldCell>
+            </FormFieldRow>
+            {branchesField(
+              prefix,
+              "Select the branches that work with this provider.",
+              insurer.branchIdentifiers,
+              (branchIdentifiers) => updateInsurer(index, { branchIdentifiers })
+            )}
+            {contactFields(
+              prefix,
+              "Who to contact at this provider.",
+              insurer,
+              (changes) => updateInsurer(index, changes)
+            )}
+          </FormEntryCard>
         );
       })}
       <div>
@@ -191,15 +224,15 @@ export function PartnersStep() {
   );
 
   const partnersContent = (
-    <div className="flex flex-col gap-6 pt-4">
+    <div className="flex flex-col gap-4">
       {partners.map((partner, index) => {
         const prefix = `partners.${index}`;
-        const heading = partner.name.trim() || `Partner ${index + 1}`;
+        const name = partner.name.trim() || `Partner ${index + 1}`;
         return (
-          <SetupEntryCard
+          <FormEntryCard
             key={partner.identifier}
-            heading={heading}
-            removeLabel={`Remove ${heading}`}
+            removeLabel={`Remove ${name}`}
+            removePlacement="top"
             onRemove={() =>
               updateSection("partners", (current) =>
                 current.filter(
@@ -208,93 +241,86 @@ export function PartnersStep() {
               )
             }
           >
-            <div className="flex flex-col gap-6">
-              <FormSection title="Partner details">
-                <div className="sm:col-span-2">
-                  <TextField
-                    id={fieldIdentifier(`${prefix}.name`)}
-                    label="Partner organisation name"
-                    required
-                    value={partner.name}
-                    error={fieldErrors[`${prefix}.name`]}
-                    onChange={(changeEvent) =>
-                      updatePartner(index, { name: changeEvent.target.value })
-                    }
-                  />
-                </div>
-                <SelectField
-                  id={fieldIdentifier(`${prefix}.partnerType`)}
-                  label="Partner type"
-                  placeholder="Select a type"
-                  required
-                  options={PARTNER_TYPE_OPTIONS}
-                  value={partner.partnerType}
-                  error={fieldErrors[`${prefix}.partnerType`]}
-                  onValueChange={(value) =>
-                    updatePartner(index, { partnerType: value })
+            <FormSection title="Partner Details">
+              <div className="sm:col-span-2">
+                <TextField
+                  id={fieldIdentifier(`${prefix}.name`)}
+                  label="Partner Organisation Name"
+                  placeholder="Enter partner name"
+                  value={partner.name}
+                  error={fieldErrors[`${prefix}.name`]}
+                  onChange={(changeEvent) =>
+                    updatePartner(index, { name: changeEvent.target.value })
                   }
                 />
-                <SelectField
-                  id={fieldIdentifier(`${prefix}.arrangement`)}
-                  label="Partnership arrangement"
-                  placeholder="Select an arrangement"
+              </div>
+              <SelectField
+                id={fieldIdentifier(`${prefix}.partnerType`)}
+                label="Partner Type"
+                placeholder="Select partner type"
+                options={PARTNER_TYPE_OPTIONS}
+                value={partner.partnerType}
+                error={fieldErrors[`${prefix}.partnerType`]}
+                onValueChange={(value) =>
+                  updatePartner(index, { partnerType: value })
+                }
+              />
+              <SelectField
+                id={fieldIdentifier(`${prefix}.arrangement`)}
+                label="Partnership Arrangement"
+                placeholder="Select arrangement"
+                options={PARTNERSHIP_ARRANGEMENT_OPTIONS}
+                value={partner.arrangement}
+                error={fieldErrors[`${prefix}.arrangement`]}
+                onValueChange={(value) =>
+                  updatePartner(index, { arrangement: value })
+                }
+              />
+              <div className="sm:col-span-2">
+                <TextAreaField
+                  id={fieldIdentifier(`${prefix}.servicesProvided`)}
+                  label="Services Provided"
                   required
-                  options={PARTNERSHIP_ARRANGEMENT_OPTIONS}
-                  value={partner.arrangement}
-                  error={fieldErrors[`${prefix}.arrangement`]}
-                  onValueChange={(value) =>
-                    updatePartner(index, { arrangement: value })
+                  rows={3}
+                  placeholder="CT scan, MRI, Physiotherapy etc."
+                  value={partner.servicesProvided}
+                  error={fieldErrors[`${prefix}.servicesProvided`]}
+                  onChange={(changeEvent) =>
+                    updatePartner(index, {
+                      servicesProvided: changeEvent.target.value,
+                    })
                   }
                 />
-                <div className="sm:col-span-2">
-                  <TextAreaField
-                    id={fieldIdentifier(`${prefix}.servicesProvided`)}
-                    label="Services they provide"
-                    required
-                    rows={3}
-                    value={partner.servicesProvided}
-                    error={fieldErrors[`${prefix}.servicesProvided`]}
-                    onChange={(changeEvent) =>
-                      updatePartner(index, {
-                        servicesProvided: changeEvent.target.value,
-                      })
-                    }
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <TextField
-                    id={fieldIdentifier(`${prefix}.address`)}
-                    label="Address"
-                    required
-                    value={partner.address}
-                    error={fieldErrors[`${prefix}.address`]}
-                    onChange={(changeEvent) =>
-                      updatePartner(index, {
-                        address: changeEvent.target.value,
-                      })
-                    }
-                  />
-                </div>
-                <CheckboxGroupField
-                  id={fieldIdentifier(`${prefix}.branchIdentifiers`)}
-                  className="sm:col-span-2"
-                  legend="Branches"
-                  description="Choose every branch that works with this partner."
+              </div>
+              <div className="sm:col-span-2">
+                <TextField
+                  id={fieldIdentifier(`${prefix}.address`)}
+                  label="Partner Address"
                   required
-                  options={branchOptions}
-                  value={partner.branchIdentifiers}
-                  error={fieldErrors[`${prefix}.branchIdentifiers`]}
-                  emptyMessage="Add a branch in step 2 first."
-                  onValueChange={(value) =>
-                    updatePartner(index, { branchIdentifiers: value })
+                  placeholder="Enter address"
+                  value={partner.address}
+                  error={fieldErrors[`${prefix}.address`]}
+                  onChange={(changeEvent) =>
+                    updatePartner(index, {
+                      address: changeEvent.target.value,
+                    })
                   }
                 />
-              </FormSection>
-              {contactFields(prefix, partner, (changes) =>
-                updatePartner(index, changes)
-              )}
-            </div>
-          </SetupEntryCard>
+              </div>
+            </FormSection>
+            {branchesField(
+              prefix,
+              "Select the branches that work with this partner.",
+              partner.branchIdentifiers,
+              (branchIdentifiers) => updatePartner(index, { branchIdentifiers })
+            )}
+            {contactFields(
+              prefix,
+              "Who to contact at this partner.",
+              partner,
+              (changes) => updatePartner(index, changes)
+            )}
+          </FormEntryCard>
         );
       })}
       <div>
@@ -339,27 +365,30 @@ export function PartnersStep() {
         return true;
       }}
     >
-      <RecordTabs
-        accessibleLabel="HMOs and partners"
-        value={tab}
-        onValueChange={(value) => {
-          if (value === "insurers" || value === "partners") setTab(value);
-        }}
-        tabs={[
-          {
-            value: "insurers",
-            label: "HMOs",
-            count: insurers.length,
-            content: insurersContent,
-          },
-          {
-            value: "partners",
-            label: "Partners",
-            count: partners.length,
-            content: partnersContent,
-          },
-        ]}
-      />
+      <FormEntryList>
+        <RecordTabs
+          accessibleLabel="HMOs and partners"
+          className="gap-4"
+          value={tab}
+          onValueChange={(value) => {
+            if (value === "insurers" || value === "partners") setTab(value);
+          }}
+          tabs={[
+            {
+              value: "insurers",
+              label: "HMOs",
+              count: insurers.length,
+              content: insurersContent,
+            },
+            {
+              value: "partners",
+              label: "Partners",
+              count: partners.length,
+              content: partnersContent,
+            },
+          ]}
+        />
+      </FormEntryList>
     </SetupStepForm>
   );
 }
