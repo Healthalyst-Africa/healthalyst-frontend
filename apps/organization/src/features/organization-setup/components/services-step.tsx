@@ -1,6 +1,6 @@
 "use client";
 
-import { AddIcon, DeleteIcon } from "@okrenahealth/icons";
+import { AddIcon, DeleteIcon, ImportSheetIcon } from "@okrenahealth/icons";
 import { ActionButton } from "@okrenahealth/ui/components/action-button";
 import { ContentPanel } from "@okrenahealth/ui/components/content-panel";
 import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
@@ -134,7 +134,7 @@ export function ServicesStep() {
           </ul>
         )}
       </ContentPanel>
-      <div>
+      <div className="flex flex-wrap gap-3">
         <ActionButton
           type="button"
           variant="outline"
@@ -148,6 +148,21 @@ export function ServicesStep() {
           }
         >
           Add service
+        </ActionButton>
+        {/*
+          The design's second action. It is deliberately inert for now: the
+          button was asked for ahead of the import behind it. Reading a sheet
+          into the price list, and showing what it found before anything is
+          added, is still to be built, so this must not reach people setting
+          their organisation up as it stands.
+        */}
+        <ActionButton
+          type="button"
+          variant="outline"
+          className="rounded-full"
+          leadingIcon={<ImportSheetIcon />}
+        >
+          Import from sheet
         </ActionButton>
       </div>
     </SetupStepForm>

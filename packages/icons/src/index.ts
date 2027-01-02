@@ -193,6 +193,7 @@ export {
   IconDiscount as WaiverIcon,
   IconCoins as CashPaymentIcon,
   IconCreditCard as CardPaymentIcon,
+  IconTableImport as ImportSheetIcon,
   IconBed as WardsIcon,
   IconClipboardList as ServiceListIcon,
   IconShield as InsuranceIcon,
