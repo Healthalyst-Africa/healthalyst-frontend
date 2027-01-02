@@ -19,6 +19,10 @@ const buttonVariants = createClassVariants(
           "bg-destructive text-destructive-foreground hover:opacity-90",
         outline:
           "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+        // An urgent action that is not the page's primary one, such as
+        // emergency intake: outlined and lettered in the alert red.
+        urgentOutline:
+          "border border-urgent bg-background text-urgent hover:bg-urgent/5",
         secondary: "bg-secondary text-secondary-foreground hover:opacity-90",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
@@ -27,6 +31,8 @@ const buttonVariants = createClassVariants(
         unstyled: "",
         default: "h-10 px-4 py-2",
         small: "h-9 px-4",
+        // Page-header actions, at the 48 px height the designs draw.
+        prominent: "h-12 gap-4 px-4",
         // Secondary actions inside a panel; still a 32 px touch target.
         compact: "h-8 gap-1.5 px-3 text-xs [&_svg]:size-3.5",
         // Full-width form actions wrap a long label instead of widening the page.

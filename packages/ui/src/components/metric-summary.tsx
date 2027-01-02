@@ -43,19 +43,22 @@ export function MetricSummary({
       {items.map((item) => (
         <Card
           key={item.label}
-          // The design's tile: a plain white card, 10 px corners, no
-          // shadow and no border, 136 px tall including its padding.
+          // The design's tile: a plain white card, 10 px corners, no shadow
+          // and no border, 136 px tall including its 20 px padding. Its three
+          // rows sit apart rather than on a fixed gap, so the figure keeps its
+          // place whether or not a supporting line is there.
           className="min-h-[8.5rem] rounded-tile border-0 shadow-none"
         >
           <CardContent className="h-full p-5">
-            <dl className="flex h-full flex-col gap-3">
-              <dt className="flex items-start justify-between gap-3 text-body font-semibold">
+            <dl className="flex h-full flex-col justify-between">
+              <dt className="flex items-center justify-between gap-3 text-body font-semibold">
                 {item.label}
                 {item.icon && (
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "flex size-9 shrink-0 items-center justify-center rounded-full [&_svg]:size-4",
+                      // A 46 px disc, as the design draws it.
+                      "flex size-[2.875rem] shrink-0 items-center justify-center rounded-full [&_svg]:size-5",
                       ICON_TONE_CLASS_NAMES[item.tone ?? "neutral"]
                     )}
                   >
@@ -63,7 +66,7 @@ export function MetricSummary({
                   </span>
                 )}
               </dt>
-              <dd className="mt-auto flex flex-col gap-1">
+              <dd className="flex flex-col">
                 <span className="text-figure font-bold tabular-nums">
                   {isLoading ? (
                     <>

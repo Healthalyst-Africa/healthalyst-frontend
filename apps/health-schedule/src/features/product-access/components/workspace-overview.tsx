@@ -214,6 +214,7 @@ export function WorkspaceOverview() {
               <ActionLink
                 href={HEALTH_SCHEDULE_ROUTES.frontDesk}
                 linkComponent={Link}
+                size="prominent"
                 leadingIcon={<RegisterPatientIcon aria-hidden="true" />}
               >
                 New patient

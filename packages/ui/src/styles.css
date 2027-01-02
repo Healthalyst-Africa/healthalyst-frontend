@@ -36,6 +36,11 @@
   --accent-foreground: var(--primary);
   --destructive: 4.23 76.47% 40%;
   --destructive-foreground: var(--card);
+  /* The urgent-action red the dashboard design uses, for actions such as
+     emergency intake. Brighter than --destructive, which stays the colour
+     of errors and of confirming a destructive change. The --alert-*
+     variables below are a separate group: the notice surfaces. */
+  --urgent: 359 100% 61%;
   /* Gold palette: base #C8A062 and subtle #F5DDBA, expressed as OKLCH. */
   --brand-gold: 0.729 0.093 77.45;
   --brand-gold-subtle: 0.908 0.053 77.253;

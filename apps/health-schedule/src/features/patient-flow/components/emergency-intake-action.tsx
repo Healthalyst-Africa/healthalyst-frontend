@@ -53,7 +53,8 @@ export function EmergencyIntakeAction() {
     <>
       <ActionButton
         type="button"
-        variant="outline"
+        variant="urgentOutline"
+        size="prominent"
         leadingIcon={<EmergencyIcon aria-hidden="true" />}
         onClick={() => setIsRegistering(true)}
       >
