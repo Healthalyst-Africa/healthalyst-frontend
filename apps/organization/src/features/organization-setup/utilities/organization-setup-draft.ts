@@ -77,7 +77,6 @@ export function createEmptyStaffMember(): StaffMemberValues {
     email: "",
     departmentIdentifier: "",
     roleIdentifier: "",
-    branchIdentifier: "",
   };
 }
 
@@ -399,7 +398,6 @@ export function createSampleDraft(): OrganizationSetupDraft {
         email: `${firstName.toLowerCase()}@stsamples.example`,
         departmentIdentifier,
         roleIdentifier,
-        branchIdentifier: mainBranch,
       })
     ),
     registrationNumber: {

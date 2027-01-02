@@ -108,7 +108,6 @@ const savedDraftSchema = z.object({
       email: z.string(),
       departmentIdentifier: z.string(),
       roleIdentifier: z.string(),
-      branchIdentifier: z.string(),
     })
   ),
   registrationNumber: z.object({
@@ -208,18 +207,12 @@ export function withKnownBranches(
   const known = new Set(branchIdentifiers);
   const keepKnown = (identifiers: string[]) =>
     identifiers.filter((identifier) => known.has(identifier));
-  const isKnown = (identifier: string) =>
-    known.has(identifier) ? identifier : "";
 
   return {
     ...saved,
     departments: saved.departments.map((department) => ({
       ...department,
       branchIdentifiers: keepKnown(department.branchIdentifiers),
-    })),
-    staff: saved.staff.map((member) => ({
-      ...member,
-      branchIdentifier: isKnown(member.branchIdentifier),
     })),
     insurers: saved.insurers.map((insurer) => ({
       ...insurer,

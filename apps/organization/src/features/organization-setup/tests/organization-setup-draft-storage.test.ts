@@ -156,7 +156,6 @@ describe("withKnownBranches", () => {
   it("drops a branch the owner's draft no longer has", () => {
     const draft = createEmptyDraft();
     draft.departments[0]!.branchIdentifiers = ["branch-gone", "branch-here"];
-    draft.staff[0]!.branchIdentifier = "branch-gone";
     draft.partners[0]!.branchIdentifiers = ["branch-here"];
     saveDraft(STORAGE_KEY, draft);
 
@@ -165,7 +164,6 @@ describe("withKnownBranches", () => {
     ]);
 
     expect(restored.departments[0]?.branchIdentifiers).toEqual(["branch-here"]);
-    expect(restored.staff[0]?.branchIdentifier).toBe("");
     expect(restored.partners[0]?.branchIdentifiers).toEqual(["branch-here"]);
   });
 
