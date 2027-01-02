@@ -36,6 +36,11 @@
   --accent-foreground: var(--primary);
   --destructive: 4.23 76.47% 40%;
   --destructive-foreground: var(--card);
+  /* The urgent-action red the dashboard design uses, for actions such as
+     emergency intake. Brighter than --destructive, which stays the colour
+     of errors and of confirming a destructive change. The --alert-*
+     variables below are a separate group: the notice surfaces. */
+  --urgent: 359 100% 61%;
   /* Gold palette: base #C8A062 and subtle #F5DDBA, expressed as OKLCH. */
   --brand-gold: 0.729 0.093 77.45;
   --brand-gold-subtle: 0.908 0.053 77.253;
@@ -50,6 +55,13 @@
   --status-highlight: #6b4e1f;
   --status-positive: hsl(var(--primary));
   --status-negative: hsl(var(--destructive));
+  /* Soft discs behind a tone's icon, as the dashboard design tints them. */
+  --status-soft-neutral: #edf0ef;
+  --status-soft-information: #e6edf7;
+  --status-soft-warning: #fbf0e4;
+  --status-soft-highlight: #f5eedf;
+  --status-soft-positive: #e7f0ea;
+  --status-soft-negative: #fbeae8;
   /*
    * Alert surfaces and borders. Text on every surface stays at least 5.5:1;
    * warning is amber, deliberately distinct from the brand gold.
@@ -87,6 +99,9 @@
 :root {
   --text-display: 1.5rem;
   --text-display-leading: 1.2;
+  /* The focal number on a metric tile, from the dashboard design. */
+  --text-figure: 1.75rem;
+  --text-figure-leading: 1;
   --text-title: 1.5rem;
   --text-title-leading: 1.25;
   --text-heading: 0.9375rem;
@@ -104,6 +119,7 @@
 @media (min-width: 640px) {
   :root {
     --text-display: 1.875rem;
+    --text-figure: 2.0625rem;
     --text-title: 1.875rem;
     --text-heading: 1rem;
     --text-heading-leading: 1.5rem;

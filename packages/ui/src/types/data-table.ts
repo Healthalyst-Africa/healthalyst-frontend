@@ -45,6 +45,16 @@ export type DataTableEmptyState = {
   action?: ReactNode;
 };
 
+/** Pages of a table the application has already divided up. */
+export type DataTablePagination = {
+  /** How many rows a full page holds; shown as "N entries per page". */
+  pageSize: number;
+  /** The page on show, counted from 1. */
+  page: number;
+  pageCount: number;
+  onPageChange: (page: number) => void;
+};
+
 export type DataTableProperties<RowData> = {
   /** Names the table for assistive technology; it is not displayed. */
   accessibleLabel: string;
@@ -52,6 +62,8 @@ export type DataTableProperties<RowData> = {
   state: DataTableState<RowData>;
   getRowIdentifier: (row: RowData) => string;
   emptyState: DataTableEmptyState;
+  /** Shown under the rows. Leave it out for a table that shows everything. */
+  pagination?: DataTablePagination;
   /**
    * Makes each row open something, such as a details panel. The whole row is
    * clickable, and a labelled button at the end of the row serves keyboards

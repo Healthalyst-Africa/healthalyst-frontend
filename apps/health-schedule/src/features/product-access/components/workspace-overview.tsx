@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { SetupChecklist } from "@okrenahealth/ui/components/setup-checklist";
+import { NoticeBanner } from "@okrenahealth/ui/components/notice-banner";
 import {
   WorkCardGrid,
   type WorkCard,
@@ -13,9 +13,16 @@ import { RestrictedRecordIllustration } from "@okrenahealth/ui/illustrations/res
 import { StethoscopeIllustration } from "@okrenahealth/ui/illustrations/stethoscope-illustration";
 import { TestTubesIllustration } from "@okrenahealth/ui/illustrations/test-tubes-illustration";
 import { WaitingLineIllustration } from "@okrenahealth/ui/illustrations/waiting-line-illustration";
+import { RegisterPatientIcon } from "@okrenahealth/icons";
+import { ActionLink as OrganizationSetupLink } from "@okrenahealth/ui/components/action-link";
+import { ActionLink } from "@okrenahealth/ui/components/action-link";
 import { HEALTH_SCHEDULE_ROUTES } from "~/config/routes";
 import { BranchSelectionNotice } from "~/features/branch-selection/components/branch-selection-notice";
+import { getOrganizationAppLinks } from "~/features/organization-access/services/organization-app-links";
+import { useOrganizationSetupProgressQuery } from "~/features/product-access/hooks/use-organization-setup-progress";
 import { TourOffer } from "~/features/guided-tours/components/tour-offer";
+import { EmergencyIntakeAction } from "~/features/patient-flow/components/emergency-intake-action";
+import { FrontDeskDashboard } from "~/features/patient-flow/components/front-desk-dashboard";
 import { ORDER_PERMISSIONS } from "~/features/orders/config/orders";
 import { useResultsInbox } from "~/features/orders/hooks/use-orders";
 import { PATIENT_FLOW_PERMISSIONS } from "~/features/patient-flow/config/patient-flow";
@@ -25,15 +32,9 @@ import {
   useVisitBoard,
 } from "~/features/patient-flow/hooks/use-patient-flow";
 import {
-  buildSetupSteps,
   countPatients,
   countWaiting,
 } from "~/features/product-access/utilities/todays-work";
-import { SCHEDULE_PERMISSIONS } from "~/features/schedule-setup/config/schedule-setup";
-import {
-  useAppointmentTypes,
-  useScheduleCalendars,
-} from "~/features/schedule-setup/hooks/use-schedule-setup";
 import { SENSITIVE_RECORD_PERMISSIONS } from "~/features/sensitive-records/config/sensitive-records";
 import { useEmergencyAccessGrants } from "~/features/sensitive-records/hooks/use-sensitive-records";
 import { useWorkspace } from "~/shared/workspace/workspace-context";
@@ -49,6 +50,19 @@ const TRIAGE_PERMISSION = "triage:record";
  */
 export function WorkspaceOverview() {
   const { platformSession, permissions, branchSelection } = useWorkspace();
+  const organizationIdentifier =
+    platformSession.activeContext.organizationId ?? "";
+  const organizationSetupQuery = useOrganizationSetupProgressQuery({
+    organizationId: organizationIdentifier,
+  });
+  const organizationAppLinks = getOrganizationAppLinks();
+  // The hub owns the organisation's setup, so the dashboard only says that
+  // it is unfinished and points at it. A failed check says nothing rather
+  // than nagging about something it could not read.
+  const needsOrganizationSetup =
+    !organizationSetupQuery.isPending &&
+    !organizationSetupQuery.isError &&
+    !organizationSetupQuery.data?.completedAt;
   const can = (permission: string) => permissions.includes(permission);
   const branch =
     branchSelection.status === "selected" ? branchSelection.branch : null;
@@ -56,7 +70,6 @@ export function WorkspaceOverview() {
 
   const canCheckIn = can(PATIENT_FLOW_PERMISSIONS.checkIn);
   const canReadQueues = can(PATIENT_FLOW_PERMISSIONS.readQueues);
-  const canManageSchedule = can(SCHEDULE_PERMISSIONS.manage);
   const canReviewAccess = can(SENSITIVE_RECORD_PERMISSIONS.reviewAccess);
 
   const dayBoardQuery = useDayBoard(
@@ -76,8 +89,6 @@ export function WorkspaceOverview() {
   const accessGrantsQuery = useEmergencyAccessGrants(true, canReviewAccess);
   const canOrder = can(ORDER_PERMISSIONS.create);
   const resultsInboxQuery = useResultsInbox(canOrder);
-  const calendarsQuery = useScheduleCalendars();
-  const appointmentTypesQuery = useAppointmentTypes();
 
   const queues = queueSummariesQuery.data;
   const triageWaiting = countWaiting(queues, "TRIAGE");
@@ -176,56 +187,86 @@ export function WorkspaceOverview() {
     });
   }
 
-  const setupSteps = buildSetupSteps({
-    calendars: calendarsQuery.data ?? [],
-    appointmentTypes: appointmentTypesQuery.data ?? [],
-  });
-  const setupLoading =
-    calendarsQuery.isPending || appointmentTypesQuery.isPending;
-  const isSetupComplete = setupSteps.every((step) => step.isComplete);
-  const showsSetup =
-    canManageSchedule &&
-    !calendarsQuery.isError &&
-    !appointmentTypesQuery.isError &&
-    (setupLoading || !isSetupComplete);
+  // One dashboard for everybody; what fills it is the person's role. The
+  // front desk is built to its design, and the rest of the roles keep the
+  // cards for the jobs their permissions allow until theirs are drawn.
+  const isFrontDesk = canCheckIn;
 
   return (
     <>
-      <div>
-        <h1 className="text-title font-bold tracking-tight">
-          Welcome, {platformSession.user.firstName}
-        </h1>
-        <p className="mt-2 text-lede text-muted-foreground">
-          {branch
-            ? `Here is today at ${branch.name}.`
-            : "Choose the branch you work at to see today's patients."}
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-title font-bold tracking-tight">
+            Hi, {platformSession.user.firstName}
+          </h1>
+          <p className="mt-2 text-lede text-muted-foreground">
+            {!branch
+              ? "Choose the branch you work at to see today's patients."
+              : isFrontDesk
+                ? "Manage today\u2019s appointments, patient arrivals and check-ins."
+                : `Here is today at ${branch.name}.`}
+          </p>
+        </div>
+        {branch && isFrontDesk && (
+          <div className="flex flex-wrap items-center gap-2">
+            <EmergencyIntakeAction />
+            {can(PATIENT_FLOW_PERMISSIONS.registerPatients) && (
+              <ActionLink
+                href={HEALTH_SCHEDULE_ROUTES.frontDesk}
+                linkComponent={Link}
+                size="prominent"
+                leadingIcon={<RegisterPatientIcon aria-hidden="true" />}
+              >
+                New patient
+              </ActionLink>
+            )}
+          </div>
+        )}
       </div>
+      {needsOrganizationSetup && organizationAppLinks && (
+        <NoticeBanner
+          tone="warning"
+          title="Your organisation's setup is not finished"
+          action={
+            <OrganizationSetupLink
+              href={organizationAppLinks.organizationSetup}
+              target="_blank"
+              rel="noreferrer"
+              variant="outline"
+            >
+              Continue setup
+            </OrganizationSetupLink>
+          }
+        >
+          <p>
+            Branches, departments, services and staff are set up in the
+            organisation hub. Until that is done, there is little here for your
+            team to work with.
+          </p>
+        </NoticeBanner>
+      )}
       <TourOffer />
       {branchSelection.status !== "selected" && (
         <BranchSelectionNotice branchSelection={branchSelection} />
       )}
-      {showsSetup && (
-        <SetupChecklist
-          heading="Before you see patients"
-          steps={setupSteps}
-          isLoading={setupLoading}
-          linkComponent={Link}
-        />
-      )}
-      {branch && workCards.length > 0 && (
-        <section
-          aria-labelledby="todays-work-heading"
-          className="flex flex-col gap-3"
-        >
-          <h2
-            id="todays-work-heading"
-            className="text-lg font-bold leading-snug"
+      {isFrontDesk ? (
+        <FrontDeskDashboard />
+      ) : (
+        branch &&
+        workCards.length > 0 && (
+          <section
+            aria-labelledby="todays-work-heading"
+            className="flex flex-col gap-3"
           >
-            Your work today
-          </h2>
-          <WorkCardGrid cards={workCards} linkComponent={Link} />
-        </section>
+            <h2
+              id="todays-work-heading"
+              className="text-lg font-bold leading-snug"
+            >
+              Your work today
+            </h2>
+            <WorkCardGrid cards={workCards} linkComponent={Link} />
+          </section>
+        )
       )}
     </>
   );

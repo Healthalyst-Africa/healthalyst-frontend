@@ -46,7 +46,9 @@ export function EmptyState({
         {illustration && (
           <div
             aria-hidden="true"
-            className="mb-3 w-28 max-w-full [&_svg]:h-auto [&_svg]:w-full"
+            // The illustrations are drawn for a 72 px disc; any larger
+            // and they are being upscaled past the size they were made for.
+            className="mb-3 w-[4.5rem] max-w-full [&_svg]:h-auto [&_svg]:w-full"
           >
             {illustration}
           </div>
