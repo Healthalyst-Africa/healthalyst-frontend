@@ -1,11 +1,14 @@
 import {
+  ArrivedIcon,
   CallPatientIcon,
+  ConsultationIcon,
   EmergencyIcon,
   ExpectedArrivalsIcon,
   NotTriagedIcon,
   RoutineIcon,
   SeePatientIcon,
   UrgentIcon,
+  VitalsIcon,
   WaitingPatientsIcon,
   WalkInIcon,
 } from "@okrenahealth/icons";
@@ -72,6 +75,66 @@ export const QUEUE_ENTRY_STATUS_PRESENTATION = {
   CALLED: { label: "Called", tone: "information", icon: CallPatientIcon },
   IN_SERVICE: { label: "With staff", tone: "positive", icon: SeePatientIcon },
 } as const satisfies Record<string, StatusPresentation>;
+
+/**
+ * Where a visit has got to, keyed `<queue>:<status>`, for the one column that
+ * has to say it in a few words. Built from the queue the patient is in and
+ * what is happening to them there.
+ */
+export const VISIT_STAGE_PRESENTATION = {
+  "TRIAGE:WAITING": {
+    label: "Awaiting triage",
+    tone: "warning",
+    icon: NotTriagedIcon,
+  },
+  "TRIAGE:CALLED": {
+    label: "Called for triage",
+    tone: "information",
+    icon: CallPatientIcon,
+  },
+  "TRIAGE:IN_SERVICE": {
+    label: "In triage",
+    tone: "information",
+    icon: VitalsIcon,
+  },
+  "CONSULTATION:WAITING": {
+    label: "Awaiting a doctor",
+    tone: "warning",
+    icon: WaitingPatientsIcon,
+  },
+  "CONSULTATION:CALLED": {
+    label: "Called in",
+    tone: "information",
+    icon: CallPatientIcon,
+  },
+  "CONSULTATION:IN_SERVICE": {
+    label: "In consultation",
+    tone: "positive",
+    icon: ConsultationIcon,
+  },
+  "DEPARTMENT:WAITING": {
+    label: "Awaiting a department",
+    tone: "warning",
+    icon: WaitingPatientsIcon,
+  },
+  "DEPARTMENT:CALLED": {
+    label: "Called",
+    tone: "information",
+    icon: CallPatientIcon,
+  },
+  "DEPARTMENT:IN_SERVICE": {
+    label: "With a department",
+    tone: "positive",
+    icon: SeePatientIcon,
+  },
+} as const satisfies Record<string, StatusPresentation>;
+
+/** A visit whose patient is in the building but in no queue yet. */
+export const NOT_IN_A_QUEUE_TAG = {
+  label: "Not in a queue",
+  tone: "neutral",
+  icon: ArrivedIcon,
+} as const satisfies StatusPresentation;
 
 /** Triage bands, most urgent first; a siren marks an emergency everywhere. */
 export const TRIAGE_BAND_PRESENTATION = {

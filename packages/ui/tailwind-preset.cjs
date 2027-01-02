@@ -54,6 +54,14 @@ module.exports = {
           highlight: "var(--status-highlight)",
           positive: "var(--status-positive)",
           negative: "var(--status-negative)",
+          soft: {
+            neutral: "var(--status-soft-neutral)",
+            information: "var(--status-soft-information)",
+            warning: "var(--status-soft-warning)",
+            highlight: "var(--status-soft-highlight)",
+            positive: "var(--status-soft-positive)",
+            negative: "var(--status-soft-negative)",
+          },
         },
         alert: {
           "information-surface": "var(--alert-information-surface)",
@@ -91,6 +99,13 @@ module.exports = {
           "var(--text-display)",
           { lineHeight: "var(--text-display-leading)" },
         ],
+        figure: [
+          "var(--text-figure)",
+          {
+            lineHeight: "var(--text-figure-leading)",
+            letterSpacing: "-0.5px",
+          },
+        ],
         title: [
           "var(--text-title)",
           { lineHeight: "var(--text-title-leading)" },
@@ -118,6 +133,7 @@ module.exports = {
         // Named corners from the marketing design system.
         checkbox: "0.375rem",
         field: "0.5rem",
+        tile: "0.625rem",
         card: "1.25rem",
         "card-large": "1.5rem",
         panel: "2rem",

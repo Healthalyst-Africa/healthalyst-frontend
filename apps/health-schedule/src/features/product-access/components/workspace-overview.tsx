@@ -13,9 +13,12 @@ import { RestrictedRecordIllustration } from "@okrenahealth/ui/illustrations/res
 import { StethoscopeIllustration } from "@okrenahealth/ui/illustrations/stethoscope-illustration";
 import { TestTubesIllustration } from "@okrenahealth/ui/illustrations/test-tubes-illustration";
 import { WaitingLineIllustration } from "@okrenahealth/ui/illustrations/waiting-line-illustration";
+import { RegisterPatientIcon } from "@okrenahealth/icons";
+import { ActionLink } from "@okrenahealth/ui/components/action-link";
 import { HEALTH_SCHEDULE_ROUTES } from "~/config/routes";
 import { BranchSelectionNotice } from "~/features/branch-selection/components/branch-selection-notice";
 import { TourOffer } from "~/features/guided-tours/components/tour-offer";
+import { FrontDeskDashboard } from "~/features/patient-flow/components/front-desk-dashboard";
 import { ORDER_PERMISSIONS } from "~/features/orders/config/orders";
 import { useResultsInbox } from "~/features/orders/hooks/use-orders";
 import { PATIENT_FLOW_PERMISSIONS } from "~/features/patient-flow/config/patient-flow";
@@ -189,17 +192,37 @@ export function WorkspaceOverview() {
     !appointmentTypesQuery.isError &&
     (setupLoading || !isSetupComplete);
 
+  // One dashboard for everybody; what fills it is the person's role. The
+  // front desk is built to its design, and the rest of the roles keep the
+  // cards for the jobs their permissions allow until theirs are drawn.
+  const isFrontDesk = canCheckIn;
+
   return (
     <>
-      <div>
-        <h1 className="text-title font-bold tracking-tight">
-          Welcome, {platformSession.user.firstName}
-        </h1>
-        <p className="mt-2 text-lede text-muted-foreground">
-          {branch
-            ? `Here is today at ${branch.name}.`
-            : "Choose the branch you work at to see today's patients."}
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-title font-bold tracking-tight">
+            Hi, {platformSession.user.firstName}
+          </h1>
+          <p className="mt-2 text-lede text-muted-foreground">
+            {!branch
+              ? "Choose the branch you work at to see today's patients."
+              : isFrontDesk
+                ? "Manage today\u2019s appointments, patient arrivals and check-ins."
+                : `Here is today at ${branch.name}.`}
+          </p>
+        </div>
+        {branch &&
+          isFrontDesk &&
+          can(PATIENT_FLOW_PERMISSIONS.registerPatients) && (
+            <ActionLink
+              href={HEALTH_SCHEDULE_ROUTES.frontDesk}
+              linkComponent={Link}
+              leadingIcon={<RegisterPatientIcon aria-hidden="true" />}
+            >
+              Register a new patient
+            </ActionLink>
+          )}
       </div>
       <TourOffer />
       {branchSelection.status !== "selected" && (
@@ -213,19 +236,24 @@ export function WorkspaceOverview() {
           linkComponent={Link}
         />
       )}
-      {branch && workCards.length > 0 && (
-        <section
-          aria-labelledby="todays-work-heading"
-          className="flex flex-col gap-3"
-        >
-          <h2
-            id="todays-work-heading"
-            className="text-lg font-bold leading-snug"
+      {isFrontDesk ? (
+        <FrontDeskDashboard />
+      ) : (
+        branch &&
+        workCards.length > 0 && (
+          <section
+            aria-labelledby="todays-work-heading"
+            className="flex flex-col gap-3"
           >
-            Your work today
-          </h2>
-          <WorkCardGrid cards={workCards} linkComponent={Link} />
-        </section>
+            <h2
+              id="todays-work-heading"
+              className="text-lg font-bold leading-snug"
+            >
+              Your work today
+            </h2>
+            <WorkCardGrid cards={workCards} linkComponent={Link} />
+          </section>
+        )
       )}
     </>
   );
