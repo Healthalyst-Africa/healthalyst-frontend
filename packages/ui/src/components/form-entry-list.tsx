@@ -42,12 +42,16 @@ export function FormEntryCard({
   children,
   className,
 }: {
-  /** Names what the control removes, such as "Remove Jane Doe". */
-  removeLabel: string;
-  onRemove?: () => void;
   children: ReactNode;
   className?: string;
-}) {
+} & (
+  | {
+      onRemove: () => void;
+      /** Names what the control removes, such as "Remove Jane Doe". */
+      removeLabel: string;
+    }
+  | { onRemove?: undefined; removeLabel?: undefined }
+)) {
   return (
     <div className="flex items-center gap-[17px]">
       <div
