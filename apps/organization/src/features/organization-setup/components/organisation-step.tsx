@@ -19,6 +19,12 @@ import { useOrganizationSetupDraft } from "~/features/organization-setup/hooks/u
 import { useStepValidation } from "~/features/organization-setup/hooks/use-step-validation";
 import { fieldIdentifier } from "~/features/organization-setup/utilities/organization-setup-draft";
 import { SetupStepForm } from "~/features/organization-setup/components/setup-step-form";
+import { usePlatformSession } from "~/infrastructure/auth/platform-session-provider";
+import {
+  usePlatformOrganizationQuery,
+  usePlatformOrganizationUpdateMutation,
+} from "~/features/organization-management/hooks/use-platform-organization";
+import { organisationProfileChanges } from "~/features/organization-setup/utilities/organisation-profile-changes";
 
 type TextFieldName = {
   [
@@ -35,6 +41,35 @@ export function OrganisationStep() {
   const areaChoice = useLocalGovernmentAreaChoice({
     stateCode: values.stateCode,
   });
+
+  // This step is the one place in the wizard whose answers the platform can
+  // already hold, so continuing saves them rather than only marking the step
+  // done. The rest of the wizard has nowhere to send its answers yet; see
+  // `docs/backend-requests/organisation-setup-endpoints.md`.
+  const { platformSession } = usePlatformSession();
+  const userId = platformSession?.user.id ?? "";
+  const organizationId = platformSession?.activeContext.organizationId ?? null;
+  const organizationQuery = usePlatformOrganizationQuery({
+    organizationId,
+    userId,
+  });
+  const { mutateAsync: saveOrganisation } =
+    usePlatformOrganizationUpdateMutation({
+      organizationId: organizationId ?? "",
+      userId,
+    });
+
+  async function keepOrganisation() {
+    const profile = organizationQuery.data;
+    // The sample walkthrough and any session without a loaded profile have
+    // nothing to save against; the draft still carries the answers.
+    if (!organizationId || !profile) return;
+
+    const changes = organisationProfileChanges(values, profile);
+
+    if (Object.keys(changes).length === 0) return;
+    await saveOrganisation({ entityTag: profile.entityTag, changes });
+  }
 
   function setValue<Name extends keyof OrganisationStepValues>(
     name: Name,
@@ -66,8 +101,9 @@ export function OrganisationStep() {
   return (
     <SetupStepForm
       label="Organisation details"
-      onContinue={() => {
+      onContinue={async () => {
         if (!validate(values)) return false;
+        await keepOrganisation();
         completeStep("organisation");
         return true;
       }}
