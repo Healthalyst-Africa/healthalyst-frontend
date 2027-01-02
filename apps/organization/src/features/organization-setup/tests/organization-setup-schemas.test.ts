@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { z } from "zod";
 import {
   branchesStepSchema,
   departmentsStepSchema,
@@ -12,14 +13,14 @@ import {
 import {
   collectFieldErrors,
   createEmptyDraft,
+  createEmptyInsurer,
+  createEmptyPartner,
   createSampleDraft,
   describeRegistrationNumber,
   fieldIdentifier,
 } from "~/features/organization-setup/utilities/organization-setup-draft";
 
-function errorsFor(
-  result: ReturnType<typeof organisationStepSchema.safeParse>
-) {
+function errorsFor<Values>(result: z.ZodSafeParseResult<Values>) {
   return result.success ? {} : collectFieldErrors(result.error);
 }
 
@@ -58,6 +59,36 @@ describe("organisation setup schemas", () => {
         partners: sample.partners,
       }).success
     ).toBe(true);
+  });
+
+  it("asks only for the HMO and partner fields the design marks", () => {
+    const errors = errorsFor(
+      partnersStepSchema.safeParse({
+        insurers: [createEmptyInsurer()],
+        partners: [createEmptyPartner()],
+      })
+    );
+
+    // The three the Figma design draws an asterisk against.
+    expect(errors["insurers.0.name"]).toBe(
+      "Enter the HMO or insurance provider's name."
+    );
+    expect(errors["partners.0.servicesProvided"]).toBe(
+      "Enter the services they provide."
+    );
+    expect(errors["partners.0.address"]).toBe("Enter the partner's address.");
+
+    // Everything else on this step may be left blank.
+    for (const field of [
+      "insurers.0.paymentArrangement",
+      "insurers.0.branchIdentifiers",
+      "partners.0.name",
+      "partners.0.partnerType",
+      "partners.0.arrangement",
+      "partners.0.branchIdentifiers",
+    ]) {
+      expect(errors[field]).toBeUndefined();
+    }
   });
 
   it("names every missing required organisation field", () => {

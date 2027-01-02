@@ -86,7 +86,6 @@ export function PartnersStep() {
         id={fieldIdentifier(`${prefix}.branchIdentifiers`)}
         legend="Applicable Branches"
         description={description}
-        required
         variant="card"
         options={branchOptions}
         value={value}
@@ -181,7 +180,6 @@ export function PartnersStep() {
                   id={fieldIdentifier(`${prefix}.paymentArrangement`)}
                   label="Payment Arrangement"
                   placeholder="Select payment arrangement"
-                  required
                   options={HMO_PAYMENT_ARRANGEMENT_OPTIONS}
                   value={insurer.paymentArrangement}
                   error={fieldErrors[`${prefix}.paymentArrangement`]}
@@ -248,7 +246,6 @@ export function PartnersStep() {
                 <TextField
                   id={fieldIdentifier(`${prefix}.name`)}
                   label="Partner Organisation Name"
-                  required
                   placeholder="Enter partner name"
                   value={partner.name}
                   error={fieldErrors[`${prefix}.name`]}
@@ -261,7 +258,6 @@ export function PartnersStep() {
                 id={fieldIdentifier(`${prefix}.partnerType`)}
                 label="Partner Type"
                 placeholder="Select partner type"
-                required
                 options={PARTNER_TYPE_OPTIONS}
                 value={partner.partnerType}
                 error={fieldErrors[`${prefix}.partnerType`]}
@@ -273,7 +269,6 @@ export function PartnersStep() {
                 id={fieldIdentifier(`${prefix}.arrangement`)}
                 label="Partnership Arrangement"
                 placeholder="Select arrangement"
-                required
                 options={PARTNERSHIP_ARRANGEMENT_OPTIONS}
                 value={partner.arrangement}
                 error={fieldErrors[`${prefix}.arrangement`]}

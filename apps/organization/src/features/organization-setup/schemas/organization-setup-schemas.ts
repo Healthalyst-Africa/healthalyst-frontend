@@ -18,6 +18,16 @@ function requiredChoice(label: string) {
   return z.string().min(1, { error: `Choose ${label}.` });
 }
 
+/** Text someone may leave blank, still held to its length. */
+function optionalText(label: string, maximum: number) {
+  return z
+    .string()
+    .trim()
+    .max(maximum, {
+      error: `${capitalise(label)} must be ${maximum} characters or fewer.`,
+    });
+}
+
 function capitalise(text: string) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
@@ -228,13 +238,15 @@ export const registrationNumberStepSchema = z.object({
     .regex(/^\d*$/, { error: "Enter the next number as a whole number." }),
 });
 
+// Only the provider's name is required here, and on partners only the
+// services and address: the Figma design for this step marks those fields
+// and no others, and the user chose the design over the rules this step
+// carried before.
 export const insurerSchema = z.object({
   identifier: z.string(),
   name: requiredText("the HMO or insurance provider's name", LIMITS.name),
-  paymentArrangement: requiredChoice("the payment arrangement"),
-  branchIdentifiers: z
-    .array(z.string())
-    .min(1, { error: "Choose at least one branch." }),
+  paymentArrangement: z.string(),
+  branchIdentifiers: z.array(z.string()),
   contactName: z.string().trim().max(LIMITS.name),
   email: optionalEmailAddress,
   phone: optionalPhoneNumber,
@@ -242,17 +254,15 @@ export const insurerSchema = z.object({
 
 export const partnerSchema = z.object({
   identifier: z.string(),
-  name: requiredText("the partner organisation's name", LIMITS.name),
-  partnerType: requiredChoice("the partner type"),
-  arrangement: requiredChoice("the partnership arrangement"),
+  name: optionalText("the partner organisation's name", LIMITS.name),
+  partnerType: z.string(),
+  arrangement: z.string(),
   servicesProvided: requiredText(
     "the services they provide",
     LIMITS.description
   ),
   address: requiredText("the partner's address", LIMITS.address),
-  branchIdentifiers: z
-    .array(z.string())
-    .min(1, { error: "Choose at least one branch." }),
+  branchIdentifiers: z.array(z.string()),
   contactName: z.string().trim().max(LIMITS.name),
   email: optionalEmailAddress,
   phone: optionalPhoneNumber,
