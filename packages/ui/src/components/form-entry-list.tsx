@@ -43,9 +43,6 @@ export function FormEntryCard({
   children,
   className,
 }: {
-  /** Names what the control removes, such as "Remove Jane Doe". */
-  removeLabel: string;
-  onRemove?: () => void;
   /**
    * Where the remove control sits beside the card. "middle" suits a card of
    * a line or two; "top" keeps the control in view on a tall card, where the
@@ -54,7 +51,14 @@ export function FormEntryCard({
   removePlacement?: "middle" | "top";
   children: ReactNode;
   className?: string;
-}) {
+} & (
+  | {
+      onRemove: () => void;
+      /** Names what the control removes, such as "Remove Jane Doe". */
+      removeLabel: string;
+    }
+  | { onRemove?: undefined; removeLabel?: undefined }
+)) {
   return (
     <div
       className={cn(
