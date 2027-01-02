@@ -39,17 +39,29 @@ export function FormEntryList({
 export function FormEntryCard({
   removeLabel,
   onRemove,
+  removePlacement = "middle",
   children,
   className,
 }: {
   /** Names what the control removes, such as "Remove Jane Doe". */
   removeLabel: string;
   onRemove?: () => void;
+  /**
+   * Where the remove control sits beside the card. "middle" suits a card of
+   * a line or two; "top" keeps the control in view on a tall card, where the
+   * middle of the card is a long way down the page.
+   */
+  removePlacement?: "middle" | "top";
   children: ReactNode;
   className?: string;
 }) {
   return (
-    <div className="flex items-center gap-[17px]">
+    <div
+      className={cn(
+        "flex gap-[17px]",
+        removePlacement === "top" ? "items-start" : "items-center"
+      )}
+    >
       <div
         className={cn(
           "flex min-w-0 flex-1 flex-col gap-4 rounded-xl border border-surface-form-border bg-card p-4",

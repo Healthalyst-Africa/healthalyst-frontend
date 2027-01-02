@@ -75,7 +75,7 @@ export function CheckboxGroupField({
       {options.length === 0 && emptyMessage ? (
         <p className="text-sm text-muted-foreground">{emptyMessage}</p>
       ) : variant === "card" ? (
-        <div className="grid grid-cols-2 gap-2 pt-1">
+        <div className="grid gap-4 pt-1 sm:grid-cols-2">
           {options.map((option) => {
             const isChecked = value.includes(option.value);
             const optionId = `${id}-${option.value}`;
@@ -83,8 +83,11 @@ export function CheckboxGroupField({
               <label
                 key={option.value}
                 htmlFor={optionId}
+                // At least the height of a text field, so a row of these sits
+                // level with the fields above and below it, while a long name
+                // still grows its own box rather than spilling out of it.
                 className={cn(
-                  "flex cursor-pointer items-center gap-3 rounded-field border px-4 py-3 transition-colors hover:bg-secondary",
+                  "flex min-h-14 cursor-pointer items-center gap-3 rounded-field border px-4 py-2 transition-colors hover:bg-secondary",
                   isChecked
                     ? "border-checkbox-checked bg-checkbox-checked/5"
                     : "border-input bg-card"
